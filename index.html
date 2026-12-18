@@ -1445,7 +1445,7 @@
           <button id="zoomResetBtn" class="btn btn-xs" title="Сбросить масштаб и позицию">Сброс</button>
           <button type="button" class="help-dot" aria-label="Справка: управление графиком"
             data-tip-title="Управление графиком"
-            data-tip="Колёсико мыши — масштаб времени вокруг курсора. Перетаскивание по графику — сдвиг. Вертикальное перетаскивание по правой шкале цен — ручной масштаб Y (двойной клик по шкале — Авто). Shift + перетаскивание или кнопка «Линейка» — замер % и числа баров. На смартфонах поддерживаются панорамирование и щипок (pinch-to-zoom).">?</button>
+            data-tip="Перетаскивайте график влево/вправо и вверх/вниз; перетаскивание оси цен — масштаб по вертикали; двойной клик или «Авто» — сброс. Колёсико мыши / pinch — зум времени. Shift + перетаскивание или «Линейка» — замер % и числа баров.">?</button>
         </div>
       </div>
 
@@ -1546,7 +1546,7 @@
           <span class="legend-item"><i class="legend-dot" style="background:#fb923c;"></i>Аномалия</span>
           <span class="legend-item"><i class="legend-dot" style="background:#f43f5e;"></i>Экстремум</span>
         </div>
-        <span>Колёсико — зум · Шкала справа — масштаб Y · Shift+drag — линейка</span>
+        <span>Drag — сдвиг 2D (влево/вправо/вверх/вниз) · Ось справа — масштаб Y · Shift+drag — линейка</span>
       </div>
     </section>
 
@@ -4243,10 +4243,13 @@
         const total = candles.length;
         const visibleCount = Math.max(16, Math.min(total, Math.round(state.view.visibleCount)));
         const maxOffset = Math.max(0, total - visibleCount);
-        state.view.offset = Math.max(0, Math.min(maxOffset, state.view.offset));
+        const minOffset = -Math.round(visibleCount * 0.45);
+        state.view.offset = Math.max(minOffset, Math.min(maxOffset, state.view.offset));
 
-        const endIdx = total - Math.round(state.view.offset);
-        const startIdx = Math.max(0, endIdx - visibleCount);
+        const rawEnd = total - Math.round(state.view.offset);
+        const futureGap = Math.max(0, rawEnd - total);
+        const endIdx = Math.min(total, rawEnd);
+        const startIdx = Math.max(0, rawEnd - visibleCount);
         const slice = candles.slice(startIdx, endIdx);
         if (!slice.length) return;
 
@@ -4283,8 +4286,8 @@
 
         const yPrice = (p) => padTop + (1 - (p - pMin) / priceRange) * priceH;
         const yVol = (v) => volTop + (1 - v / (vMax * 1.08)) * volH;
-        const rightPadSlots = state.view.offset < 1 ? Math.max(5, Math.min(10, Math.round(slice.length * 0.08))) : 1;
-        const barStep = plotW / (slice.length + rightPadSlots);
+        const rightPadSlots = (state.view.offset < 1 ? Math.max(5, Math.min(10, Math.round(visibleCount * 0.08))) : 1) + futureGap;
+        const barStep = plotW / Math.max(1, slice.length + rightPadSlots);
         const candleW = Math.max(2, Math.min(18, barStep * 0.68));
         const xCenter = (i) => padLeft + (i + 0.5) * barStep;
         const dec = getDecimals(state.activeSecid, slice[slice.length - 1].close);
@@ -5263,9 +5266,19 @@
       }
 
       // Pointer + Touch Pinch-to-Zoom + Right Price Axis Scaling + Ruler
+      let _drawRafPending = false;
+      function scheduleDrawChart() {
+        if (_drawRafPending) return;
+        _drawRafPending = true;
+        requestAnimationFrame(() => {
+          _drawRafPending = false;
+          drawChart();
+        });
+      }
+
       els.chartStage.addEventListener('pointerdown', (e) => {
         state.touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        els.chartStage.setPointerCapture(e.pointerId);
+        try { els.chartStage.setPointerCapture(e.pointerId); } catch (_) {}
 
         if (state.touchPoints.size === 2) {
           const pts = [...state.touchPoints.values()];
@@ -5300,6 +5313,8 @@
           }
         } else {
           state.view.dragMode = 'pan';
+          state.view.dragStartPMin = state.view.lastPMin;
+          state.view.dragStartPMax = state.view.lastPMax;
           els.chartStage.style.cursor = 'grabbing';
         }
       });
@@ -5319,7 +5334,7 @@
         }
 
         const rect = els.chartStage.getBoundingClientRect();
-        const { padRight, plotW } = getChartLayout(rect.width, rect.height);
+        const { padRight, plotW, priceH } = getChartLayout(rect.width, rect.height);
         state.view.pointerX = e.clientX - rect.left;
         state.view.pointerY = e.clientY - rect.top;
         state.view.isHovering = true;
@@ -5344,10 +5359,23 @@
           if (bp) { state.view.ruler.idx2 = bp.idx; state.view.ruler.price2 = bp.price; }
         } else if (state.view.dragMode === 'pan') {
           const dx = e.clientX - state.view.dragStartX;
+          const dy = e.clientY - state.view.dragStartY;
           const barStep = Math.max(1, plotW) / Math.max(16, state.view.visibleCount);
           state.view.offset = state.view.dragStartOffset + dx / barStep;
+          if (Math.abs(dy) >= 2 && state.view.dragStartPMax > state.view.dragStartPMin) {
+            const span = state.view.dragStartPMax - state.view.dragStartPMin;
+            const pricePerPx = span / Math.max(1, priceH);
+            const deltaPrice = dy * pricePerPx;
+            state.view.manualPMin = state.view.dragStartPMin + deltaPrice;
+            state.view.manualPMax = state.view.dragStartPMax + deltaPrice;
+            if (state.view.autoY) {
+              state.view.autoY = false;
+              els.autoScaleBtn.classList.remove('active');
+              if (state.isExpanded) syncFsControls();
+            }
+          }
         }
-        drawChart();
+        scheduleDrawChart();
       });
 
       function endPointer(e) {

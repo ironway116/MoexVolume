@@ -305,6 +305,33 @@
       line-height: 1.48;
     }
     .diag-tip strong { color: var(--text); }
+    .cert-box {
+      width: 100%; margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+      background: var(--bg-panel-2); border: 1px solid var(--warn);
+      color: var(--text); font-size: 12.5px; line-height: 1.5;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .cert-box strong { color: var(--warn-text); }
+    .cert-box ol { margin: 2px 0 2px 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .cert-box a { color: var(--accent-text); text-decoration: underline; }
+    .cert-box code { font-family: var(--mono); font-size: 11.5px; background: var(--bg-app); padding: 1px 4px; border-radius: 4px; }
+    .cert-proxy-row {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px;
+    }
+    .cert-proxy-row .input { flex: 1 1 240px; min-width: 180px; }
+    .plain-box {
+      margin-top: 6px; padding: 8px 10px; border-radius: 7px;
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px; line-height: 1.48; color: var(--text);
+    }
+    .plain-box-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--accent-text-strong); margin-bottom: 3px;
+    }
+    .plain-box-note {
+      margin-top: 4px; font-size: 11px; color: var(--text-muted); line-height: 1.38;
+    }
     .proxy-input { width: 190px; font-family: var(--mono); font-size: 12px; }
     @media (max-width: 768px) {
       .proxy-input { width: 100%; }
@@ -1240,6 +1267,19 @@
       <button id="retryLiveBtn" class="btn btn-primary">Повторить запрос</button>
       <button id="enableDemoBtn" class="btn btn-warn">Включить демо-режим</button>
     </div>
+    <div id="certGuideBox" class="cert-box">
+      <div><strong>Сертификаты НУЦ Минцифры (причина сбоя с 18.11.2026):</strong> Мосбиржа перешла на российские корневые сертификаты НУЦ Минцифры (<a href="https://www.moex.com/n106155" target="_blank" rel="noopener">moex.com/n106155</a>), которым по умолчанию не доверяют Chrome, Safari, Firefox, Android и iOS — это блокирует <code>fetch</code>, <code>XHR</code> и <code>JSONP</code> к <code>iss.moex.com</code>.</div>
+      <ol>
+        <li><strong>Без установки сертификатов (любой телефон и браузер):</strong> укажите адрес своего <code>moex_proxy.py</code> (из <code>moex_proxy_pack.zip</code>) ниже или откройте в <span id="yaBrowserHint"><strong>Яндекс.Браузере</strong> / <strong>Atom</strong> (сертификаты встроены)</span>.</li>
+        <li><strong>Установить сертификаты НУЦ Минцифры:</strong> <a href="https://www.gosuslugi.ru/crt" target="_blank" rel="noopener">gosuslugi.ru/crt</a> (официальная инструкция: <a href="https://www.moex.com/n106155" target="_blank" rel="noopener">moex.com/n106155</a>).</li>
+        <li><strong>Офлайн / учебный просмотр:</strong> нажмите <strong>«Включить демо-режим»</strong> выше.</li>
+      </ol>
+      <div class="cert-proxy-row">
+        <input id="bannerProxyInput" type="url" class="input" placeholder="Введите адрес прокси (напр. http://IP:8787/proxy или https://ваш-сервер/proxy)" spellcheck="false" autocomplete="off" />
+        <button id="bannerProxySaveBtn" type="button" class="btn btn-primary">Подключить прокси</button>
+        <button id="bannerProxyClearBtn" type="button" class="btn">Отключить</button>
+      </div>
+    </div>
     <div id="diagBox" class="diag-box" style="display:none;"></div>
   </div>
 
@@ -1685,6 +1725,11 @@
           <div class="disclaimer-bar">
             <strong>Важно:</strong> ниже приведены <strong>алгоритмические справочные сценарии</strong> на основе объёма и геометрии уровней. Они помогают структурировать наблюдение за рынком и <strong>не являются индивидуальной инвестиционной рекомендацией (ИИР)</strong>.
           </div>
+          <div class="plain-box" style="margin-bottom:8px;">
+            <div class="plain-box-title">Простыми словами (пример для новичка)</div>
+            <div>Если видите свежую поддержку <strong>290,0–292,0 ₽</strong> и цена там остановилась — можно рассматривать покупку в этом диапазоне (ориентир <strong>291,0 ₽</strong>). Цель (где продать): около ближайшего сопротивления сверху (например, <strong>298,0 ₽</strong>, +2,4%). Защита (где выйти, если ошибка): ниже <strong>288,8 ₽</strong> (−0,8%). Если цена уже 3+ раза била в уровень или пробила его — пока не входить, ждать ясности.</div>
+            <div class="plain-box-note">Расчётный пример для обучения и оценки уровней — не является персональной финансовой рекомендацией.</div>
+          </div>
           <div id="playbookContent" class="playbook-list"></div>
         </div>
 
@@ -1890,6 +1935,8 @@
         fsZonesCollapsed: false,
         fsRailMode: 'both',
         selectedScenarioKey: null, // 'zone:<id>' | 'alert:<idx>'
+        openZoneDetails: new Set(),
+        openAlertDetails: new Set(),
         popupZoneId: null,
         mobileTab: 'chart',
         corsProxyEnabled: false,
@@ -1935,6 +1982,10 @@
         chipProxy: $('chipProxy'),
         proxyEnabledChk: $('proxyEnabledChk'),
         proxyUrlInput: $('proxyUrlInput'),
+        bannerProxyInput: $('bannerProxyInput'),
+        bannerProxySaveBtn: $('bannerProxySaveBtn'),
+        bannerProxyClearBtn: $('bannerProxyClearBtn'),
+        yaBrowserHint: $('yaBrowserHint'),
         retryLiveBtn: $('retryLiveBtn'),
         enableDemoBtn: $('enableDemoBtn'),
         demoBanner: $('demoBanner'),
@@ -2827,6 +2878,22 @@
       }
 
       // Resilient multi-transport MOEX ISS loader: fetch -> JSONP -> optional CORS proxy
+      function buildProxiedUrl(rawProxy, targetUrl) {
+        const p = String(rawProxy || '').trim();
+        if (!p) return '';
+        if (p.includes('?url=') || p.includes('?u=') || p.endsWith('=')) {
+          return p + encodeURIComponent(targetUrl);
+        }
+        const noSlash = p.replace(/\/+$/, '');
+        if (/\/proxy$/i.test(noSlash)) {
+          return noSlash + '?url=' + encodeURIComponent(targetUrl);
+        }
+        if (p.includes('?')) {
+          return p + '&url=' + encodeURIComponent(targetUrl);
+        }
+        return noSlash + '/proxy?url=' + encodeURIComponent(targetUrl);
+      }
+
       async function fetchJsonWithTimeout(rawUrl, timeoutMs = 12000) {
         const url = ensureHttpsMoexUrl(rawUrl);
         state.diag.lastUrl = url;
@@ -2835,6 +2902,19 @@
         state.diag.lastProxyErr = '';
 
         state.diag.lastXhrErr = '';
+        // When user configured a proxy (e.g. moex_proxy.py), try it FIRST so devices without
+        // Russian Trusted Root CA don't stall waiting for direct TLS failures.
+        if (state.corsProxyEnabled && state.corsProxyUrl && /^https?:\/\//i.test(state.corsProxyUrl.trim())) {
+          try {
+            const proxiedUrl = buildProxiedUrl(state.corsProxyUrl, url);
+            const data = await tryFetchJson(proxiedUrl, timeoutMs);
+            state.activeTransport = 'proxy';
+            state.diag.lastProxyErr = '';
+            return data;
+          } catch (err) {
+            state.diag.lastProxyErr = err && err.message ? err.message : String(err);
+          }
+        }
         // Smart ordering: on file:// / content:// or when JSONP already won, try JSONP first!
         const proto = (typeof window !== 'undefined' && window.location && window.location.protocol) || '';
         let order = ['fetch', 'XHR', 'JSONP'];
@@ -2872,20 +2952,10 @@
           }
         }
 
-        // Optional Transport 3: user-configured CORS proxy prefix (strictly opt-in)
-        if (state.corsProxyEnabled && state.corsProxyUrl && /^https?:\/\//i.test(state.corsProxyUrl.trim())) {
-          try {
-            const prefix = state.corsProxyUrl.trim();
-            const proxiedUrl = prefix + (prefix.includes('?') || prefix.endsWith('/') ? encodeURIComponent(url) : '/' + url);
-            const data = await tryFetchJson(proxiedUrl, timeoutMs);
-            state.activeTransport = 'proxy';
-            return data;
-          } catch (err) {
-            state.diag.lastProxyErr = err && err.message ? err.message : String(err);
-          }
-        }
+        // If proxy failed above, report its error alongside direct transports.
 
-        const summary = `fetch: ${state.diag.lastFetchErr || '—'}; XHR: ${state.diag.lastXhrErr || '—'}; JSONP: ${state.diag.lastJsonpErr || '—'}`;
+        const proxyPart = (state.corsProxyEnabled && state.diag.lastProxyErr) ? `; proxy: ${state.diag.lastProxyErr}` : '';
+        const summary = `fetch: ${state.diag.lastFetchErr || '—'}; XHR: ${state.diag.lastXhrErr || '—'}; JSONP: ${state.diag.lastJsonpErr || '—'}${proxyPart} (проверьте сертификаты НУЦ Минцифры или прокси)`;
         throw new Error(summary);
       }
 
@@ -3208,6 +3278,73 @@
       }
 
       // --- Live Detailed Scenario Engine (Context + 3-step plan + Invalidation + Mistake, non-advisory) ---
+      const PLAIN_DISCLAIMER = 'Расчётный пример для обучения и оценки уровней — не является персональной финансовой рекомендацией.';
+
+      function buildPlainZoneSummary(z, allZones, currentPrice) {
+        const unit = getBoardInfo().unit;
+        const dec = getDecimals(state.activeSecid, z.mid || 100);
+        const loStr = fmtPrice(z.low, dec);
+        const hiStr = fmtPrice(z.high, dec);
+        const midStr = fmtPrice(z.mid, dec);
+        const zoneH = Math.max(z.high - z.low, Math.max(z.mid * 0.001, 1e-6));
+        const zoneHPct = z.mid > 0 ? (zoneH / z.mid) * 100 : 0.1;
+        const bufPct = Math.max(0.15, Math.min(0.6, zoneHPct * 0.35));
+        const stopDown = Math.max(0, z.low * (1 - bufPct / 100));
+        const breakUp = z.high * (1 + bufPct / 100);
+
+        const activePeers = Array.isArray(allZones) ? allZones.filter((p) => p && !p.broken && p.id !== z.id) : [];
+        const aboveZone = activePeers.filter((p) => p.low > z.high).sort((a, b) => a.low - b.low)[0] || null;
+        const belowZone = activePeers.filter((p) => p.high < z.low).sort((a, b) => b.high - a.high)[0] || null;
+
+        const targetUpVal = aboveZone ? aboveZone.low : z.high + zoneH * 2;
+        const targetDownVal = belowZone ? belowZone.high : Math.max(0, z.low - zoneH * 2);
+        const pct = (to, base) => base > 0 ? `${(((to - base) / base) * 100).toFixed(1)}%` : '0%';
+        const upPct = `+${Math.abs(((targetUpVal - z.mid) / Math.max(z.mid, 1e-6)) * 100).toFixed(1)}%`;
+        const dnStopPct = `−${Math.abs(((stopDown - z.mid) / Math.max(z.mid, 1e-6)) * 100).toFixed(1)}%`;
+        const absDist = Math.abs(z.distPct || 0);
+
+        if (z.broken) {
+          return `Уровень <strong>${loStr}–${hiStr} ${unit}</strong> уже пробит — он поменял роль. <strong>Пока не входить заранее:</strong> дождитесь возврата цены к <strong>${midStr} ${unit}</strong> и посмотрите, удержит ли он её. Если отскочит в сторону пробоя — цель около <strong>${fmtPrice(z.type === 'support' ? targetDownVal : targetUpVal, dec)} ${unit}</strong>; если вернётся обратно выше <strong>${fmtPrice(breakUp, dec)} ${unit}</strong> или ниже <strong>${fmtPrice(stopDown, dec)} ${unit}</strong> — сценарий отменяется.`;
+        }
+        if (z.touches >= 3) {
+          return `Уровень уже ослаб (${z.touches} касаний). <strong>Не покупать заранее</strong> на подходе к <strong>${loStr}–${hiStr} ${unit}</strong> — ждать, пробьёт ли цена ниже <strong>${fmtPrice(stopDown, dec)} ${unit}</strong> или уверенно отскочит выше <strong>${fmtPrice(breakUp, dec)} ${unit}</strong>.`;
+        }
+        if (z.type === 'balance') {
+          return `Здесь идёт борьба покупателей и продавцов (<strong>${loStr}–${hiStr} ${unit}</strong>). <strong>Пока не входить:</strong> ждите выхода цены за границы. Выше <strong>${fmtPrice(breakUp, dec)} ${unit}</strong> — цель около <strong>${fmtPrice(targetUpVal, dec)} ${unit}</strong> (${upPct}); ниже <strong>${fmtPrice(stopDown, dec)} ${unit}</strong> — снижение к <strong>${fmtPrice(targetDownVal, dec)} ${unit}</strong>.`;
+        }
+        if (z.type === 'support') {
+          if (absDist > 3) {
+            return `Цена пока далеко от поддержки <strong>${loStr}–${hiStr} ${unit}</strong> (${absDist.toFixed(1)}%). <strong>Пока не входить:</strong> просто отметьте диапазон — если бумага спустится к <strong>${loStr}–${hiStr} ${unit}</strong> и остановится, ориентир цели <strong>${fmtPrice(targetUpVal, dec)} ${unit}</strong> (${upPct}), защита ниже <strong>${fmtPrice(stopDown, dec)} ${unit}</strong> (${dnStopPct}).`;
+          }
+          return `Можно рассматривать <strong>покупку в зоне от ${loStr} до ${hiStr} ${unit}</strong> (ориентир <strong>${midStr} ${unit}</strong>), если цена остановится и пойдёт вверх. <strong>Цель (где продать):</strong> около <strong>${fmtPrice(targetUpVal, dec)} ${unit}</strong> (${upPct}). <strong>Защита (где выйти, если ошибка):</strong> ниже <strong>${fmtPrice(stopDown, dec)} ${unit}</strong> (${dnStopPct}).`;
+        }
+        // resistance
+        if (absDist > 3) {
+          return `Сопротивление <strong>${loStr}–${hiStr} ${unit}</strong> ещё далеко (${absDist.toFixed(1)}%). <strong>Если уже держите бумагу</strong> — ориентир для фиксации прибыли в этом диапазоне; новую покупку на подходе лучше отложить. Отмена сценария выше <strong>${fmtPrice(breakUp, dec)} ${unit}</strong>.`;
+        }
+        return `Если уже держите бумагу — <strong>можно фиксировать продажу от ${loStr} до ${hiStr} ${unit}</strong>. Новую покупку сейчас лучше отложить. Если цена уверенно закрепится выше <strong>${fmtPrice(breakUp, dec)} ${unit}</strong> (+${Math.abs(((breakUp - z.mid) / Math.max(z.mid, 1e-6)) * 100).toFixed(1)}%), сценарий отменяется.`;
+      }
+
+      function buildPlainEventSummary(kind, bar, zone, allZones, dec, unit) {
+        if (zone) return buildPlainZoneSummary(zone, allZones, bar.close);
+        const lo = fmtPrice(bar.low, dec);
+        const hi = fmtPrice(bar.high, dec);
+        const mid = fmtPrice((bar.high + bar.low) / 2, dec);
+        const rng = Math.max(bar.high - bar.low, Math.max(bar.close * 0.001, 1e-6));
+        const targetUp = fmtPrice(bar.high + rng * 1.8, dec);
+        const stopDn = fmtPrice(Math.max(0, bar.low - rng * 0.4), dec);
+        const pctUp = `+${Math.abs((((bar.high + rng * 1.8) - bar.close) / Math.max(bar.close, 1e-6)) * 100).toFixed(1)}%`;
+        if (kind === 'break') {
+          return `Уровень пробит: <strong>не догонять цену сразу</strong>. Дождитесь спокойного возврата к <strong>${lo}–${hi} ${unit}</strong> — если цена удержится, движение может продолжиться.`;
+        }
+        return `Прошёл необычно большой объём в полосе <strong>${lo}–${hi} ${unit}</strong> (ориентир <strong>${mid} ${unit}</strong>). <strong>Пока не входить в моменте:</strong> если цена закрепится выше <strong>${hi} ${unit}</strong> — ориентир цели <strong>${targetUp} ${unit}</strong> (${pctUp}), защита ниже <strong>${stopDn} ${unit}</strong>.`;
+      }
+
+      function renderPlainBox(text) {
+        if (!text) return '';
+        return `<div class="plain-box"><div class="plain-box-title">Простыми словами (для новичка)</div><div>${text}</div><div class="plain-box-note">${PLAIN_DISCLAIMER}</div></div>`;
+      }
+
       function getZoneRecommendation(z, allZones = [], currentPrice = null) {
         const absDist = Math.abs(z.distPct);
         const strongVol = z.maxRatio >= state.threshold * 1.45 || z.spikes >= 2;
@@ -3673,6 +3810,7 @@
               title: last.isExtreme ? `Экстремальный объём ${last.ratio.toFixed(2)}×` : `Всплеск объёма ${last.ratio.toFixed(2)}×`,
               detail: `Z: ${last.zScore.toFixed(2)} · Цена ${fmtPrice(last.close, dec)} ${unit} · Объём ${fmtCompact(last.volume)}`,
               time: fmtTimeNow(),
+              plain: buildPlainEventSummary('spike', last, null, zones, dec, unit),
               algo: buildEventAlgorithm('spike', { secid, tf, bar: last, zone: null, allZones: zones, dec, unit })
             });
           }
@@ -3687,6 +3825,7 @@
                 title: `Вход в зону POI (${z.rec.short})`,
                 detail: `${fmtPrice(z.low, dec)}–${fmtPrice(z.high, dec)} ${unit} · Сила ${z.maxRatio.toFixed(1)}×`,
                 time: fmtTimeNow(),
+                plain: buildPlainEventSummary('enter', last, z, zones, dec, unit),
                 algo: buildEventAlgorithm('enter', { secid, tf, bar: last, zone: z, allZones: zones, dec, unit })
               });
             }
@@ -3700,6 +3839,7 @@
                 title: `Пробой зоны POI`,
                 detail: `${fmtPrice(z.low, dec)}–${fmtPrice(z.high, dec)} ${unit} · Закрытие ${fmtPrice(last.close, dec)} ${unit}`,
                 time: fmtTimeNow(),
+                plain: buildPlainEventSummary('break', last, z, zones, dec, unit),
                 algo: buildEventAlgorithm('break', { secid, tf, bar: last, zone: z, allZones: zones, dec, unit })
               });
             }
@@ -3828,7 +3968,8 @@
                 <div class="zone-rec-detail" style="border-top:none;padding-top:0;margin-top:2px;">
                   <div><span class="ctx-tag">Что происходит:</span> ${rec.context || rec.action}</div>
                 </div>
-                <details class="rec-more">
+                ${renderPlainBox(buildPlainZoneSummary(z, zones, null))}
+                <details class="rec-more" data-zone-details="${z.id}" ${state.openZoneDetails.has(z.id) ? 'open' : ''}>
                   <summary>Пошаговый план, отмена и частая ошибка</summary>
                   <ol class="rec-steps">${(rec.steps || [rec.action]).map((s) => `<li>${s}</li>`).join('')}</ol>
                   <div class="zone-rec-detail">
@@ -3866,6 +4007,16 @@
             });
           });
         };
+        [els.zoneList, els.fsZonesList].filter(Boolean).forEach((container) => {
+          container.querySelectorAll('details.rec-more').forEach((det) => {
+            det.addEventListener('toggle', () => {
+              const zid = det.getAttribute('data-zone-details');
+              if (!zid) return;
+              if (det.open) state.openZoneDetails.add(zid);
+              else state.openZoneDetails.delete(zid);
+            });
+          });
+        });
         bindZoneCards(els.zoneList, false);
         bindZoneCards(els.fsZonesList, true);
         if (state.popupZoneId) renderZonePopup();
@@ -3883,9 +4034,10 @@
               <span class="alert-time">${a.time}</span>
             </div>
             <div style="color:var(--text-muted);font-size:11.5px;">${a.detail}</div>
+            ${a.plain ? renderPlainBox(a.plain) : ''}
             <button type="button" class="scen-jump-btn" data-jump-alert="${a.zoneId || ''}" data-secid="${a.secid}">Сценарий →</button>
             ${a.algo ? `
-              <details class="evt-algo">
+              <details class="evt-algo" data-alert-details="${a.secid}|${a.kind}|${a.zoneId || ''}|${a.time}" ${state.openAlertDetails.has(`${a.secid}|${a.kind}|${a.zoneId || ''}|${a.time}`) ? 'open' : ''}>
                 <summary>Алгоритм действий (шаги 1–4)</summary>
                 <ul class="evt-steps">
                   <li><strong class="evt-tag-trig">Триггер:</strong> ${a.algo.trigger}</li>
@@ -3904,6 +4056,14 @@
         if (state.fsRailMode === 'scenarios') renderScenariosPane();
         targets.forEach((box) => {
           box.innerHTML = markup;
+          box.querySelectorAll('details.evt-algo').forEach((det) => {
+            det.addEventListener('toggle', () => {
+              const akey = det.getAttribute('data-alert-details');
+              if (!akey) return;
+              if (det.open) state.openAlertDetails.add(akey);
+              else state.openAlertDetails.delete(akey);
+            });
+          });
           box.querySelectorAll('.scen-jump-btn').forEach((jb) => {
             jb.addEventListener('click', (ev) => {
               ev.stopPropagation();
@@ -4609,6 +4769,7 @@
           <div class="czp-rec act-${rec.tone}">
             <div class="czp-rec-title">→ ${rec.short}</div>
             <div><span style="color:var(--accent-text);font-weight:700;">Что происходит:</span> ${rec.context || rec.action}</div>
+            ${renderPlainBox(buildPlainZoneSummary(z, entry ? entry.zones : [], null))}
             <div style="margin-top:3px;font-weight:700;color:var(--bull-text);">Пошаговый план:</div>
             <ol class="rec-steps">${(rec.steps || [rec.action]).map((s) => `<li>${s}</li>`).join('')}</ol>
             <div><span class="czp-risk">Условие отмены:</span> ${rec.invalid}</div>
@@ -4759,6 +4920,10 @@
           els.proxyUrlInput.value = state.corsProxyUrl || '';
           els.proxyUrlInput.disabled = !state.corsProxyEnabled;
         }
+        if (els.bannerProxyInput) els.bannerProxyInput.value = state.corsProxyUrl || '';
+        if (els.yaBrowserHint && /YaBrowser/i.test(navigator.userAgent || '')) {
+          els.yaBrowserHint.innerHTML = '<strong>Яндекс.Браузер обнаружен</strong> (убедитесь, что в настройках включены российские сертификаты НУЦ)';
+        }
         els.withTurnoverChk.checked = state.withTurnoverOnly; els.chipWithTurnover.classList.toggle('on', state.withTurnoverOnly);
         els.onlyAnomChk.checked = state.onlyAnomalies; els.chipOnlyAnom.classList.toggle('on', state.onlyAnomalies);
         els.scanTopSelect.value = String(state.scanTopN);
@@ -4799,7 +4964,31 @@
       if (els.proxyUrlInput) {
         els.proxyUrlInput.addEventListener('change', () => {
           state.corsProxyUrl = els.proxyUrlInput.value.trim();
+          if (els.bannerProxyInput) els.bannerProxyInput.value = state.corsProxyUrl;
           saveSettings();
+        });
+      }
+      if (els.bannerProxySaveBtn && els.bannerProxyInput) {
+        els.bannerProxySaveBtn.addEventListener('click', () => {
+          const val = els.bannerProxyInput.value.trim();
+          if (!/^https?:\/\//i.test(val)) {
+            showToast('Укажите адрес прокси с http:// или https://', 'warn');
+            return;
+          }
+          state.corsProxyUrl = val;
+          state.corsProxyEnabled = true;
+          syncControls();
+          saveSettings();
+          showToast('Прокси подключён, пробуем загрузить MOEX…', 'info');
+          refreshAll(false);
+        });
+      }
+      if (els.bannerProxyClearBtn) {
+        els.bannerProxyClearBtn.addEventListener('click', () => {
+          state.corsProxyEnabled = false;
+          syncControls();
+          saveSettings();
+          showToast('Прокси отключён', 'info');
         });
       }
       els.enableDemoBtn.addEventListener('click', () => {
@@ -4976,6 +5165,7 @@
               <div class="scen-card-title">${a.secid} · ${a.title}</div>
               <div class="scen-card-sub">${a.detail} · ${a.time}</div>
               ${a.algo ? `
+                ${a.plain ? renderPlainBox(a.plain) : ''}
                 <ul class="evt-steps" style="margin-top:4px;">
                   <li><strong class="evt-tag-trig">Триггер / факт:</strong> ${a.algo.trigger}</li>
                   <li><strong class="evt-tag-now">Шаг 1 (сейчас):</strong> ${a.algo.step1}</li>
@@ -4998,6 +5188,7 @@
               <div class="scen-card-title">→ ${rec.short}</div>
               <div class="scen-card-sub">${fmtPrice(z.low, dec)}–${fmtPrice(z.high, dec)} ${unit} (${distSign}${z.distPct.toFixed(2)}%) · Пик ${z.maxRatio.toFixed(1)}× · Касаний: ${z.touches}</div>
               <div><strong class="evt-tag-trig">Что происходит:</strong> ${rec.context || rec.action}</div>
+              ${renderPlainBox(buildPlainZoneSummary(z, zones, null))}
               <ol class="rec-steps">${(rec.steps || [rec.action]).map((s) => `<li>${s}</li>`).join('')}</ol>
               <div><strong class="evt-tag-risk">Отмена / буфер:</strong> ${rec.invalid}</div>
               ${rec.mistake ? `<div><strong class="evt-tag-warn">Чего не делать:</strong> ${rec.mistake}</div>` : ''}

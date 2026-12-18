@@ -74,21 +74,7 @@
 
 ## Опционально: собственный прокси через Docker (ZimaOS / VPS)
 
-Если вы хотите поднять свой отдельный прокси-сервер для `https://iss.moex.com/`:
-
-```yaml
-services:
-  moex-proxy:
-    image: python:3.12-alpine
-    container_name: moex-proxy
-    restart: unless-stopped
-    working_dir: /app
-    volumes:
-      - /DATA/AppData/moex:/app:ro
-    ports:
-      - "8787:8787"
-    command: ["python", "-u", "moex_proxy.py", "--host", "0.0.0.0", "--port", "8787", "--insecure-moex-tls"]
-```
+Если вы хотите поднять свой отдельный прокси-сервер для `https://iss.moex.com/`: используйте MOEX-proxy.yaml
 
 После запуска введите адрес своего прокси **вручную** в настройках или баннере ошибки внутри `moex_volume_monitor.html`.
 

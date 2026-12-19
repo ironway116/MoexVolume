@@ -1208,6 +1208,209 @@
       .brand-sub { display: none; }
       .secid-name { display: none; }
     }
+  
+    
+    
+    .ruler-rr-select {
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      cursor: pointer;
+      outline: none;
+    }
+    .ruler-rr-select:focus { border-color: var(--accent); }
+    .fs-ruler-rr-select {
+      min-height: 36px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      cursor: pointer;
+      outline: none;
+    }
+    .fs-ruler-rr-select:focus { border-color: var(--accent); }
+
+    
+    .pa-target-box {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+    .pa-target-head { font-weight: 700; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 6px; }
+    .pa-target-head.bull { color: #10b981; }
+    .pa-target-head.bear { color: #ef4444; }
+    .pa-target-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11.2px; }
+    .pa-target-src { color: var(--text-muted, var(--muted)); font-size: 10.5px; }
+    .pa-target-inv { margin-top: 3px; padding-top: 3px; border-top: 1px dashed var(--border); font-size: 10.8px; color: var(--text-muted, var(--muted)); }
+
+    /* --- YTC (Lance Beggs) Overlay & Live Pattern Probability Card --- */
+    .pa-pop-badge.ytc { background: rgba(168, 85, 247, 0.18); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .pa-pop-badge.warn { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .pa-badge-sample.ytc { background: rgba(168, 85, 247, 0.18); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .ytc-plan-card {
+      margin: 6px 0 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--bg-panel, rgba(148, 163, 184, 0.06));
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.42;
+    }
+    .ytc-plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .ytc-prob-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 5px 0 7px;
+    }
+    .ytc-prob-seg-bull { background: #10b981; }
+    .ytc-prob-seg-bear { background: #ef4444; }
+    .ytc-prob-seg-alt { background: #f97316; }
+    .ytc-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 8px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .ytc-plan-kv span { color: var(--text-muted, var(--muted)); }
+    .ytc-warn-line {
+      margin-top: 6px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+      font-size: 11px;
+    }
+
+    /* --- PA / Wyckoff Overlay & Interactive Popup --- */
+    .chart-pa-popup {
+      position: absolute;
+      z-index: 42;
+      display: none;
+      width: min(320px, calc(100% - 16px));
+      max-height: calc(100% - 16px);
+      overflow-y: auto;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--modal-bg);
+      border: 1px solid var(--accent);
+      box-shadow: var(--tooltip-shadow);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.45;
+      pointer-events: auto;
+    }
+    .chart-pa-popup.visible { display: block; }
+    .pa-pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pa-pop-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pa-pop-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.01em;
+    }
+    .pa-pop-badge.bull { background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.42); }
+    .pa-pop-badge.bear { background: rgba(239, 68, 68, 0.18); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.42); }
+    .pa-pop-badge.neut { background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.42); }
+    .pa-pop-title { font-weight: 700; font-size: 13px; color: var(--text-main, var(--text)); }
+    .pa-pop-sec { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .pa-pop-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted, var(--muted)); margin-bottom: 2px; }
+    .pa-factor-list { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+    .pa-factor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.09);
+    }
+    .pa-factor-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; white-space: nowrap; }
+    .pa-factor-val.pos { color: #10b981; }
+    .pa-factor-val.neg { color: #ef4444; }
+    .pa-factor-val.base { color: var(--text-muted, var(--muted)); }
+    .pa-pop-disclaimer {
+      margin-top: 7px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      color: var(--text-muted, var(--muted));
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    /* Help Modal: PA & Wyckoff tab */
+    .pa-theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pa-theory-card {
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: var(--bg-panel, var(--surface-2, rgba(148, 163, 184, 0.06)));
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .pa-theory-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .pa-badge-sample {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .pa-badge-sample.bull { background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.42); }
+    .pa-badge-sample.bear { background: rgba(239, 68, 68, 0.18); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.42); }
+    .pa-badge-sample.neut { background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.42); }
+    .pa-badge-sample.amber { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.42); }
   </style>
 </head>
 <body>
@@ -1437,7 +1640,28 @@
             <input type="checkbox" id="showVwapChk" checked />
             VWAP
           </label>
+          <label class="toggle-chip on" id="chipPA" title="Наложение Price Action, фаз Вайкоффа и вероятностных сценариев">
+            <input type="checkbox" id="showPAChk" checked />
+            PA / Вайкофф
+          </label>
+          <button type="button" class="help-dot" aria-label="Справка: PA и Вайкофф"
+            data-tip-title="PA / Вайкофф и сценарии"
+            data-tip="Наносит на график свечные паттерны (Пин, Погл., ВБ, ЛП), события Вайкоффа (TR, SC/BC, AR, ST, Spring/UT, SOS/SOW) и две стрелки сценариев с эвристической вероятностью в %. Наведите или нажмите на любой значок на графике, чтобы увидеть простое объяснение.">?</button>
+          <label class="toggle-chip on" id="chipYTC" title="Слой YTC (Ланс Беггс): SH/SL, структура, TST/BOF/BPB/PB/CPB, сентимент закрытия и план сделки">
+            <input type="checkbox" id="showYTCChk" checked />
+            YTC (Беггс)
+          </label>
+          <button type="button" class="help-dot" aria-label="Справка: YTC (Беггс)"
+            data-tip-title="YTC (Ланс Беггс)"
+            data-tip="Отдельный слой: точки свинга SH/SL, структура рынка (тренд или боковик по правилу 4 точек), 5 сетапов (TST, BOF, BPB, PB, CPB), сентимент закрытия свечей и план Stop → Target → R:R → Entry с предупреждением ПТВП. Подписи разводятся со слоем PA / Вайкофф.">?</button>
           <button id="rulerBtn" class="btn btn-xs" title="Режим линейки (также Shift + перетаскивание)">📏 Линейка</button>
+          <select id="rulerRRSelect" class="ruler-rr-select" aria-label="Пропорция SL:TP" title="Пропорция SL:TP (1:2 означает, что цель TP в 2 раза больше стопа SL)">
+            <option value="1">1:1</option>
+            <option value="1.5">1:1.5</option>
+            <option value="2" selected>1:2</option>
+            <option value="3">1:3</option>
+            <option value="4">1:4</option>
+          </select>
           <button id="zoomInBtn" class="btn btn-icon btn-xs" title="Приблизить">+</button>
           <button id="zoomOutBtn" class="btn btn-icon btn-xs" title="Отдалить">−</button>
           <button id="autoScaleBtn" class="btn btn-xs active" title="Автоматический масштаб оси цен (двойной клик по оси)">Авто</button>
@@ -1487,7 +1711,16 @@
         <button type="button" id="fsAutoScaleBtn" class="fs-btn active" title="Автомасштаб оси Y">Авто</button>
         <button type="button" id="fsLatestBtn" class="fs-btn" title="К последним свечам">⏭</button>
         <button type="button" id="fsVwapBtn" class="fs-btn active" title="Показать/скрыть VWAP">VWAP</button>
+        <button type="button" id="fsPABtn" class="fs-btn active" title="Показать/скрыть PA, Вайкофф и сценарии">PA / Вайкофф</button>
+        <button type="button" id="fsYTCBtn" class="fs-btn active" title="Показать/скрыть слой YTC (Беггс)">YTC (Беггс)</button>
         <button type="button" id="fsRulerBtn" class="fs-btn" title="Линейка">📏</button>
+        <select id="fsRulerRRSelect" class="fs-ruler-rr-select" aria-label="Пропорция SL:TP" title="Пропорция SL:TP (1:2 означает, что цель TP в 2 раза больше стопа SL)">
+          <option value="1">1:1</option>
+          <option value="1.5">1:1.5</option>
+          <option value="2" selected>1:2</option>
+          <option value="3">1:3</option>
+          <option value="4">1:4</option>
+        </select>
         <button type="button" id="fsActionsBtn" class="fs-btn active" title="Рекомендации у меток зон">Действия</button>
         <button type="button" id="fsZonesBtn" class="fs-btn" title="Показать/скрыть правую панель зон и событий">Панель (<span id="fsZonesCount">0</span>)</button>
         <button type="button" id="fsExitBtn" class="fs-btn fs-exit" title="Выйти из полноэкранного режима">✕ Выйти</button>
@@ -1501,6 +1734,9 @@
 
           <!-- Inline Floating Popup Card when tapping/clicking a POI Zone -->
           <div id="chartZonePopup" class="chart-zone-popup" role="dialog" aria-label="Карточка зоны POI"></div>
+
+          <!-- Interactive Floating Popup Card for PA / Wyckoff Badges & Scenario Arrows -->
+          <div id="chartPaPopup" class="chart-pa-popup" role="dialog" aria-label="Пояснение PA / Вайкофф"></div>
 
           <div id="chartOverlay" class="chart-overlay-msg">
             <div id="chartOverlayText">Загрузка свечей с MOEX ISS…</div>
@@ -1699,6 +1935,8 @@
         <button type="button" class="help-tab active" role="tab" aria-selected="true" data-help-tab="glossary">Аббревиатуры и термины</button>
         <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="playbook">Сценарии: что делать</button>
         <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="calcs">Как работают расчёты</button>
+        <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="pa">PA и Вайкофф</button>
+        <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="ytc">YTC (Беггс)</button>
       </div>
       <div class="modal-body">
         <!-- Tab 1: Glossary -->
@@ -1771,6 +2009,154 @@
           </div>
           <div class="disclaimer-bar">
             Все данные загружаются напрямую из публичного API Московской биржи без подмены. При ошибке сети или CORS приложение честно показывает баннер и предлагает ручной переход в <strong>демо-режим</strong>. Сценарные подсказки не являются ИИР.
+          </div>
+        </div>
+
+        <!-- Tab 4: PA & Wyckoff Beginner Theory -->
+        <div class="help-panel" data-help-panel="pa">
+          <div class="disclaimer-bar">
+            <strong>Простыми словами:</strong> Price Action и метод Вайкоффа помогают читать «язык толпы» по свечам и объёмам — кто сейчас сильнее, покупатели или продавцы. Все метки и проценты на графике — <strong>эвристическая оценка по формуле</strong>, а не гарантия и <strong>не индивидуальная инвестиционная рекомендация (ИИР)</strong>.
+          </div>
+
+          <div class="guide-card">
+            <h3>1. Паттерны Price Action (свечные сигналы)</h3>
+            <div class="pa-theory-grid">
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample bull">Пин↑</span><span class="pa-badge-sample bear">Пин↓</span> Pin-bar (Молот / Звезда)</div>
+                Длинный хвост (тень ≥ 58% свечи) и маленькое тело (≤ 32%). <em>Аналогия:</em> мячик ударился о пол (или потолок) и резко отскочил. Показывает, что цену «оттолкнули» с уровня.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample bull">Погл.↑</span><span class="pa-badge-sample bear">Погл.↓</span> Engulfing (Поглощение)</div>
+                Свеча полностью перекрывает тело предыдущей свечи противоположного цвета на повышенном объёме (Vol/Avg ≥ 1.1×). <em>Аналогия:</em> одна команда перехватила мяч и резко повела в другую сторону.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample neut">ВБ</span> Inside Bar (Внутренний бар)</div>
+                Свеча целиком поместилась внутри диапазона предыдущей. <em>Аналогия:</em> «передышка» или сжатая пружина перед рывком — лучше ждать выхода из границ.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample amber">ЛП</span> Ложный пробой</div>
+                Хвост свечи проколол край ближайшей зоны POI, но закрытие вернулось обратно внутрь. <em>Аналогия:</em> «ловушка» — выбили стопы нетерпеливых и пошли в обратную сторону.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <h3>2. Метод Вайкоффа (фазы накопления и распределения)</h3>
+            <div class="pa-theory-grid">
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample neut">TR</span> Trading Range (Диапазон)</div>
+                Боковой «коридор» между <strong>Поддержкой TR</strong> и <strong>Сопротивлением TR</strong>, где крупные игроки спокойно набирают или раздают позицию.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample bull">SC</span><span class="pa-badge-sample bear">BC</span> Selling / Buying Climax</div>
+                Резкий всплеск объёма и широкая свеча с закрытием вдали от минимума/максимума. <em>Аналогия:</em> паническая распродажа (<strong>SC</strong>) или эйфория покупок (<strong>BC</strong>), после которой движение выдыхается.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample neut">AR</span> Automatic Rally / Reaction</div>
+                Автоматический отскок цены сразу после <strong>SC</strong> (вверх) или <strong>BC</strong> (вниз). Обычно задаёт вторую границу будущего коридора <strong>TR</strong>.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample neut">ST</span> Secondary Test (Тест)</div>
+                Повторный подход к цене <strong>SC/BC</strong>, но уже на <em>меньшем объёме</em>. Подтверждает, что паника или эйфория стихли.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample bull">Spring</span><span class="pa-badge-sample bear">UT</span> Встряска / Ложный выброс</div>
+                <strong>Spring</strong> — короткий нырок под поддержку <strong>TR</strong> с возвратом внутрь (частый бычий сигнал). <strong>UT (Upthrust)</strong> — зеркальный выброс выше сопротивления <strong>TR</strong> с возвратом вниз.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample bull">SOS</span><span class="pa-badge-sample bear">SOW</span> Признак силы / слабости</div>
+                Уверенное закрытие <em>за пределами</em> диапазона <strong>TR</strong> на повышенном объёме — <strong>SOS</strong> (вверх, признак силы) или <strong>SOW</strong> (вниз, признак слабости).
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <h3>3. Как считается вероятность в % (две стрелки сценариев)</h3>
+            <ul>
+              <li>Старт от нейтральной базы <strong>50%</strong> (шансы изначально равны).</li>
+              <li>Прибавляются или вычитаются прозрачные факторы: подтверждение <strong>PA</strong> у активной зоны POI (±8%), сила объёма Vol/Avg ≥ 2.0× (±7%), свежесть зоны (0–1 касание +6%, 3+ касаний −6%), совпадение с коротким трендом / <strong>VWAP</strong> (±6%), контекст Вайкоффа (<strong>Spring/SOS/UT/SOW</strong> ±8%, <strong>ST</strong> на малом объёме ±5%).</li>
+              <li>Итоговая вероятность <strong>основного сценария</strong> честно ограничена диапазоном <strong>35%–78%</strong> (на рынке не бывает 100%). <strong>Альтернатива / отмена</strong> = <code>100% − Основной</code> — обе ветки всегда дают в сумме ровно <strong>100%</strong>.</li>
+              <li>Нажмите на любую стрелку или пилюлю с процентом на графике, чтобы увидеть точный разбор всех сработавших факторов.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>4. Простой алгоритм для новичка</h3>
+            <ol>
+              <li>Найдите понятный коридор <strong>TR</strong> или свежую зону <strong>POI</strong> рядом с текущей ценой.</li>
+              <li>Дождитесь подтверждения (<strong>Пин</strong>, <strong>Погл.</strong>, <strong>ЛП</strong>, <strong>Spring/UT</strong> или пробой <strong>SOS/SOW</strong>) — не входите «наобум» в середине коридора.</li>
+              <li>Проверьте, совпадает ли сигнал с направлением <strong>основного сценария</strong> и куда указывает <strong>альтернатива (отмена)</strong> — там обычно ставят защиту.</li>
+              <li>Если цена уже 3+ раза била в уровень или пробила его против вас — лучше пропустить сделку и ждать новую структуру.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Tab 5: YTC (Lance Beggs) Beginner Theory -->
+        <div class="help-panel" data-help-panel="ytc">
+          <div class="disclaimer-bar">
+            <strong>Простыми словами:</strong> метод <strong>YTC (Ланс Беггс)</strong> учит не гнаться за пробоями, а ждать, пока «нетерпеливая» толпа попадёт в ловушку у понятных уровней <strong>SH / SL</strong>, и заранее планировать риск. Все метки и проценты — <strong>эвристический ориентир по истории</strong>, не гарантия и <strong>не ИИР</strong>.
+          </div>
+
+          <div class="guide-card">
+            <h3>1. Точки свинга SH / SL и структура рынка</h3>
+            <ul>
+              <li><strong>SH (Swing High)</strong> — локальный максимум: свеча выше 2 свечей слева и 2 свечей справа.</li>
+              <li><strong>SL (Swing Low)</strong> — локальный минимум: свеча ниже 2 свечей слева и 2 свечей справа.</li>
+              <li><strong>Тренд вверх:</strong> повышающиеся SH и SL (HH + HL). <strong>Тренд вниз:</strong> понижающиеся SH и SL (LH + LL).</li>
+              <li><strong>Боковик (правило 4 точек):</strong> когда последние 2 SH и 2 SL перекрываются без явного обновления в одну сторону — работайте от границ диапазона, а не из середины.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>2. Пять ключевых сетапов Ланса Беггса (YTC)</h3>
+            <div class="pa-theory-grid">
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample ytc">TST</span> Test of S/R (Тест уровня)</div>
+                Цена подходит к SH/SL или зоне POI на <em>ослабевающем импульсе</em> (маленькое тело, слабое закрытие) и отскакивает. <em>Идея:</em> пробить уровень с ходу не хватило сил.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample ytc">BOF</span> Breakout Failure (Ложный пробой)</div>
+                Короткий прокол за уровень SH/SL и быстрый возврат внутрь. Родственник <strong>Spring / UT</strong> у Вайкоффа — мы отмечаем их с разнесением подписей, чтобы не перекрывались.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-badge-sample ytc">BPB</span> Breakout Pullback (Откат после пробоя)</div>
+                Сначала цена уверенно пробила SH/SL и закрылась за ним, затем спокойно откатила и удержала старый уровень как новую опору.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-badge-sample ytc">PB</span> Pullback (Простой откат)</div>
+                Одиночная волна отката против действующего тренда (вверх/вниз) с последующим разворотом обратно по тренду.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-badge-sample ytc">CPB</span> Complex Pullback (Сложный откат)</div>
+                Двухволновый откат (A–B–C) в тренде, когда рынок вытряхивает ранних участников и снова возвращается в сторону основного движения.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <h3>3. Сентимент закрытия свечей (High / Mid / Low Close)</h3>
+            <ul>
+              <li><strong>High Close</strong> (закрытие в верхней трети свечи, ≥ 67%): сильные покупатели.</li>
+              <li><strong>Mid Close</strong> (средняя треть, 34%–66%): борьба и пауза — импульс ослабевает.</li>
+              <li><strong>Low Close</strong> (нижняя треть, ≤ 33%): сильные продавцы.</li>
+              <li>Сравнение с предыдущей свечой (например, <code>High → Mid/Low</code>) помогает заметить торможение раньше пробоя уровня.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>4. Логика сделки: Stop → Target → R:R → Entry и ПТВП</h3>
+            <ol>
+              <li><strong>Stop (Защита):</strong> сначала определите цену, где идея точно не сработала (за ближайшим SH/SL или краем зоны POI).</li>
+              <li><strong>Target (Цель):</strong> найдите ближайшую противоположную преграду (следующий SH/SL, зону POI или край TR).</li>
+              <li><strong>R:R (Риск/Прибыль):</strong> поделите потенциальную прибыль на риск. Ориентир новичка — от <code>1:1.5</code> и выше.</li>
+              <li><strong>Entry (Вход):</strong> входите только если риск и R:R вас устраивают.</li>
+              <li><strong>ПТВП (погоня за прорывом):</strong> если свеча резко «улетела» далеко от уровня/VWAP — это плохая точка входа. Лучше подождать <strong>BPB</strong> или <strong>PB</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="guide-card">
+            <h3>5. Как паттерны PA / Вайкофф и YTC влияют на вероятность (%)</h3>
+            <p>Обе ветки сценария (основной + альтернатива) всегда дают в сумме ровно <strong>100%</strong>, а основной честно ограничен диапазоном <strong>35%–78%</strong>. Старт от <strong>50%</strong>, дальше прозрачно суммируются: активные паттерны <strong>PA/Вайкофф</strong> (Pin, Погл., ЛП, Spring/UT, SOS/SOW, ST), сетапы <strong>YTC</strong> (TST, BOF, BPB, PB, CPB), <strong>сентимент закрытия</strong>, <strong>структура SH/SL и VWAP</strong>, <strong>сила объёма</strong>, <strong>свежесть POI</strong> и штраф за <strong>ПТВП</strong>. Точный вклад каждого фактора показан в карточке сценария на графике и во вкладке <strong>«Сценарии»</strong>.</p>
           </div>
         </div>
       </div>
@@ -1879,6 +2265,8 @@
         showBroken: true,
         showSma: true,
         showVwap: true,
+        showPA: true,
+        showYTC: true,
         showActions: true,
         soundEnabled: false,
         theme: 'auto',
@@ -1897,6 +2285,7 @@
         selectedZoneId: null,
         isExpanded: false,
         rulerMode: false,
+        rulerRR: 2,
 
         boardList: [],
         quotes: new Map(),
@@ -1931,6 +2320,13 @@
         pinchStartDist: 0,
         pinchStartVisible: 110,
         zoneHitBoxes: [],
+        paHitBoxes: [],
+        activePaHit: null,
+        paPinned: false,
+        paHoverKey: null,
+        paCacheKey: '',
+        paAnalysis: null,
+        ytcAnalysis: null,
         fsZonesOpen: false,
         fsZonesCollapsed: false,
         fsRailMode: 'both',
@@ -2003,6 +2399,11 @@
         showBrokenChk: $('showBrokenChk'),
         showSmaChk: $('showSmaChk'),
         showVwapChk: $('showVwapChk'),
+        showPAChk: $('showPAChk'),
+        chipPA: $('chipPA'),
+        showYTCChk: $('showYTCChk'),
+        chipYTC: $('chipYTC'),
+        chartPaPopup: $('chartPaPopup'),
         showActionsChk: $('showActionsChk'),
         soundChk: $('soundChk'),
         chipBroken: $('chipBroken'),
@@ -2024,7 +2425,10 @@
         fsAutoScaleBtn: $('fsAutoScaleBtn'),
         fsLatestBtn: $('fsLatestBtn'),
         fsVwapBtn: $('fsVwapBtn'),
+        fsPABtn: $('fsPABtn'),
+        fsYTCBtn: $('fsYTCBtn'),
         fsRulerBtn: $('fsRulerBtn'),
+        fsRulerRRSelect: $('fsRulerRRSelect'),
         fsActionsBtn: $('fsActionsBtn'),
         fsZonesBtn: $('fsZonesBtn'),
         fsZonesCount: $('fsZonesCount'),
@@ -2044,6 +2448,7 @@
         fsScenariosBody: $('fsScenariosBody'),
         chartZonePopup: $('chartZonePopup'),
         rulerBtn: $('rulerBtn'),
+        rulerRRSelect: $('rulerRRSelect'),
         autoScaleBtn: $('autoScaleBtn'),
         latestBtn: $('latestBtn'),
         activeTickerCode: $('activeTickerCode'),
@@ -2113,6 +2518,9 @@
           if (typeof saved.showBroken === 'boolean') state.showBroken = saved.showBroken;
           if (typeof saved.showSma === 'boolean') state.showSma = saved.showSma;
           if (typeof saved.showVwap === 'boolean') state.showVwap = saved.showVwap;
+          if (typeof saved.showPA === 'boolean') state.showPA = saved.showPA;
+          if (typeof saved.showYTC === 'boolean') state.showYTC = saved.showYTC;
+          if (typeof saved.rulerRR === 'number' && isFinite(saved.rulerRR) && saved.rulerRR >= 0.5 && saved.rulerRR <= 10) state.rulerRR = saved.rulerRR;
           if (typeof saved.showActions === 'boolean') state.showActions = saved.showActions;
           if (typeof saved.corsProxyEnabled === 'boolean') state.corsProxyEnabled = saved.corsProxyEnabled;
           if (typeof saved.corsProxyUrl === 'string') state.corsProxyUrl = saved.corsProxyUrl;
@@ -2130,7 +2538,7 @@
             boardKey: state.boardKey, activeSecid: state.activeSecid, tf: state.tf,
             threshold: state.threshold, lookback: state.lookback, zoneMode: state.zoneMode,
             tolerancePct: state.tolerancePct, showBroken: state.showBroken, showSma: state.showSma,
-            showVwap: state.showVwap, showActions: state.showActions, soundEnabled: state.soundEnabled,
+            showVwap: state.showVwap, showPA: state.showPA, showYTC: state.showYTC, rulerRR: state.rulerRR, showActions: state.showActions, soundEnabled: state.soundEnabled,
             corsProxyEnabled: state.corsProxyEnabled, corsProxyUrl: state.corsProxyUrl,
             theme: state.theme, refreshMs: state.refreshMs, withTurnoverOnly: state.withTurnoverOnly,
             scanTopN: state.scanTopN
@@ -2277,7 +2685,7 @@
         }
       });
       window.addEventListener('scroll', () => { if (pinnedTipBtn) positionTooltip(pinnedTipBtn); else hideTooltip(false); }, { passive: true });
-      window.addEventListener('resize', () => { if (pinnedTipBtn) positionTooltip(pinnedTipBtn); });
+      window.addEventListener('resize', () => { if (typeof hidePaPopup === 'function') hidePaPopup(true); if (pinnedTipBtn) positionTooltip(pinnedTipBtn); });
 
       // --- Glossary (Complete Audit) & Action Playbook Data ---
       const GLOSSARY_CATS = [
@@ -2343,7 +2751,20 @@
         { cat: 'tech', term: 'trades.json', exp: 'Эндпоинт ленты сделок MOEX ISS', desc: 'Источник последних реальных сделок (с дедупликацией по TRADENO) для построения субминутных графиков 15с и 30с.' },
         { cat: 'tech', term: 'TRADENO', exp: 'Уникальный номер сделки', desc: 'Идентификатор сделки в trades.json. Позволяет безопасно склеивать новые опросы без двойного учёта одного и того же объёма.' },
         { cat: 'tech', term: 'SYSTIME', exp: 'Системное время сервера MOEX', desc: 'Метка времени последнего обновления биржевого снимка котировок.' },
-        { cat: 'tech', term: 'Демо-режим', exp: 'Ручной режим предпросмотра', desc: 'Синтетический набор данных, включаемый только вручную кнопкой на баннере ошибки, если MOEX ISS недоступен. Никогда не подменяет живые данные скрыто.' }
+        { cat: 'tech', term: 'Демо-режим', exp: 'Ручной режим предпросмотра', desc: 'Синтетический набор данных, включаемый только вручную кнопкой на баннере ошибки, если MOEX ISS недоступен. Никогда не подменяет живые данные скрыто.' },
+        // YTC (Ланс Беггс) и структура рынка
+        { cat: 'zones', term: 'YTC', exp: 'Your Trading Coach (Ланс Беггс)', desc: 'Методика чтения рынка по структуре свингов (SH/SL), ловушкам толпы и сентименту закрытия свечей без запаздывающих индикаторов.' },
+        { cat: 'zones', term: 'SH', exp: 'Swing High (Максимум свинга)', desc: 'Локальный пик по правилу 2 свечей слева и 2 свечей справа ниже вершины. Используется для структуры, целей и стопов.' },
+        { cat: 'zones', term: 'SL', exp: 'Swing Low (Минимум свинга)', desc: 'Локальная впадина по правилу 2 свечей слева и 2 свечей справа выше дна. Опора для тренда, целей и защиты позиции.' },
+        { cat: 'zones', term: '4-point rule', exp: 'Правило 4 точек (боковик)', desc: 'Если последние 2 SH и 2 SL перекрываются без явного обновления в одну сторону, рынок считается в боковике (торговом диапазоне).' },
+        { cat: 'zones', term: 'TST', exp: 'Test of Support/Resistance', desc: 'Сетап YTC: тест уровня SH/SL или зоны POI после ослабления импульса — сигнал возможного отскока от уровня.' },
+        { cat: 'zones', term: 'BOF', exp: 'Breakout Failure (Ложный пробой)', desc: 'Сетап YTC: прокол за уровень SH/SL с быстрым возвратом внутрь. По смыслу близок к Spring/UT у Вайкоффа.' },
+        { cat: 'zones', term: 'BPB', exp: 'Breakout Pullback (Откат после пробоя)', desc: 'Сетап YTC: спокойный возврат цены к уже пробитому уровню и удержание его как новой опоры перед продолжением.' },
+        { cat: 'zones', term: 'PB', exp: 'Pullback (Простой откат)', desc: 'Сетап YTC: одиночная коррекционная волна против тренда с разворотом обратно по направлению тренда.' },
+        { cat: 'zones', term: 'CPB', exp: 'Complex Pullback (Сложный откат)', desc: 'Сетап YTC: двухволновый откат (A–B–C) в тренде, снимающий ранние стопы перед продолжением движения.' },
+        { cat: 'tech', term: 'ПТВП', exp: 'Погоня за прорывом (ловушка)', desc: 'Предупреждение YTC против входа на сильно вытянутой свече вдали от уровня/VWAP — лучше дождаться отката BPB или PB.' },
+        { cat: 'tech', term: 'R:R', exp: 'Risk / Reward (Риск к прибыли)', desc: 'Отношение потенциальной прибыли до цели к риску до стопа (например, 1:2.0). Логика YTC: Stop → Target → R:R → Entry.' },
+        { cat: 'data', term: 'High/Mid/Low Close', exp: 'Сентимент закрытия свечи', desc: 'Оценка, где закрылась свеча внутри своего диапазона: верхняя треть (High — сила покупателей), середина (Mid — пауза), нижняя (Low — сила продавцов).' }
       ];
 
       const PLAYBOOK_ITEMS = [
@@ -4223,8 +4644,988 @@
         return { w, h };
       }
 
+
+      // --- PA & Wyckoff Rule-Based Detector, Scenario Projection & Interactive Popup ---
+      const PA_INFO = {
+        pin_bull: {
+          badge: 'Пин↑', tone: 'bull', title: 'Pin-bar бычий (Молот)',
+          meaning: 'Свеча с длинным нижним хвостом и маленьким телом. Продавцы пытались продавить цену ниже, но покупатели резко выкупили весь провал — как мячик, отскочивший от пола.',
+          next: 'Часто сигнализирует о защите поддержки и возможном отскоке вверх, особенно рядом с зоной POI или границей TR.'
+        },
+        pin_bear: {
+          badge: 'Пин↓', tone: 'bear', title: 'Pin-bar медвежий (Падающая звезда)',
+          meaning: 'Свеча с длинным верхним хвостом и маленьким телом. Покупатели толкнули цену вверх, но наверху её встретили сильные продажи.',
+          next: 'Часто указывает на усталость роста и риск отката вниз, особенно у сопротивления или верхней границы TR.'
+        },
+        eng_bull: {
+          badge: 'Погл.↑', tone: 'bull', title: 'Бычье поглощение (Engulfing)',
+          meaning: 'Зелёное тело полностью перекрыло предыдущую красную свечу на повышенном объёме. Покупатели перехватили инициативу.',
+          next: 'Увеличивает шанс продолжения подъёма к ближайшему сопротивлению или верхней границе диапазона.'
+        },
+        eng_bear: {
+          badge: 'Погл.↓', tone: 'bear', title: 'Медвежье поглощение (Engulfing)',
+          meaning: 'Красное тело полностью перекрыло предыдущую зелёную свечу на повышенном объёме. Продавцы забрали контроль.',
+          next: 'Увеличивает шанс снижения к ближайшей поддержке или нижней границе диапазона.'
+        },
+        ib: {
+          badge: 'ВБ', tone: 'neut', title: 'Inside Bar (Внутренний бар)',
+          meaning: 'Свеча полностью уместилась внутри максимума и минимума предыдущей. Рынок взял паузу и «сжимает пружину».',
+          next: 'Часто предшествует импульсу в сторону выхода за границы материнской свечи — лучше ждать пробоя.'
+        },
+        lp_bull: {
+          badge: 'ЛП↑', tone: 'bull', title: 'Ложный пробой поддержки',
+          meaning: 'Хвост свечи проколол нижний край зоны POI, но закрытие вернулось внутрь/выше. Нетерпеливых продавцов поймали в ловушку.',
+          next: 'Часто запускает возврат и отскок вверх к противоположной границе.'
+        },
+        lp_bear: {
+          badge: 'ЛП↓', tone: 'bear', title: 'Ложный пробой сопротивления',
+          meaning: 'Хвост свечи проколол верхний край зоны POI, но закрытие вернулось внутрь/ниже. Пробой не удержался.',
+          next: 'Часто приводит к откату вниз внутрь диапазона.'
+        },
+        tr_sup: {
+          badge: 'TR', tone: 'neut', title: 'Поддержка торгового диапазона (TR)',
+          meaning: 'Нижняя граница бокового коридора, где цена уже находила спрос. Внутри TR крупные участники обычно накапливают или распределяют позицию.',
+          next: 'Отскок или Spring от этой линии поддерживает сценарий вверх; уверенный пробой вниз (SOW) отменяет его.'
+        },
+        tr_res: {
+          badge: 'TR', tone: 'neut', title: 'Сопротивление торгового диапазона (TR)',
+          meaning: 'Верхняя граница бокового коридора, где ранее появлялось предложение и тормозило рост.',
+          next: 'Уверенный пробой вверх на объёме (SOS) — сигнал силы; ложный выброс (UT) часто возвращает цену к нижней границе.'
+        },
+        sc: {
+          badge: 'SC', tone: 'bull', title: 'Selling Climax (Кульминация продаж)',
+          meaning: 'Широкая свеча вниз на всплеске объёма с закрытием заметно выше минимума. Паника достигает пика — толпа продаёт, а крупные деньги принимают объём.',
+          next: 'Обычно за SC следует автоматический отскок (AR), после которого начинает формироваться боковой коридор TR.'
+        },
+        bc: {
+          badge: 'BC', tone: 'bear', title: 'Buying Climax (Кульминация покупок)',
+          meaning: 'Широкая свеча вверх на всплеске объёма с закрытием заметно ниже максимума. Эйфория покупателей выдыхается об встречное предложение.',
+          next: 'Обычно за BC следует автоматический откат (AR) и переход цены в боковой коридор TR.'
+        },
+        ar: {
+          badge: 'AR', tone: 'neut', title: 'Automatic Rally / Reaction',
+          meaning: 'Быстрый отскок цены после кульминации SC (вверх) или BC (вниз). Рынок сбрасывает перенапряжение.',
+          next: 'Часто задаёт противоположную границу торгового диапазона (TR).'
+        },
+        st: {
+          badge: 'ST', tone: 'neut', title: 'Secondary Test (Вторичный тест)',
+          meaning: 'Повторный подход цены к области SC/BC, но уже на более слабом объёме. Давление прошлой волны заметно снизилось.',
+          next: 'Успешный тест подтверждает устойчивость диапазона TR и повышает шанс разворота от границы.'
+        },
+        spring: {
+          badge: 'Spring', tone: 'bull', title: 'Spring (Медвежья ловушка / встряска)',
+          meaning: 'Цена на короткое время опустилась ниже поддержки TR, сняла стопы и вернулась обратно внутрь диапазона.',
+          next: 'Один из самых сильных бычьих сигналов Вайкоффа: часто ведёт к походу к верхней границе TR и попытке SOS.'
+        },
+        ut: {
+          badge: 'UT', tone: 'bear', title: 'Upthrust (Ложный выброс вверх)',
+          meaning: 'Цена на короткое время выскочила выше сопротивления TR, но не удержалась и закрылась обратно внутри диапазона.',
+          next: 'Медвежий сигнал слабости: часто приводит к снижению к поддержке TR.'
+        },
+        sos: {
+          badge: 'SOS', tone: 'bull', title: 'Sign of Strength (Признак силы)',
+          meaning: 'Уверенное закрытие выше сопротивления TR на повышенном объёме. Покупатели пересилили продавцов.',
+          next: 'Часто открывает путь к продолжению роста (иногда через короткий откат/ретест верхней границы TR).'
+        },
+        sow: {
+          badge: 'SOW', tone: 'bear', title: 'Sign of Weakness (Признак слабости)',
+          meaning: 'Уверенное закрытие ниже поддержки TR на повышенном объёме. Продавцы продавили нижнюю границу коридора.',
+          next: 'Часто ведёт к продолжению снижения (иногда после слабого возврата к пробитой границе снизу).'
+        },
+        sh: {
+          badge: 'SH', tone: 'bear', title: 'Swing High (Максимум свинга)',
+          meaning: 'Локальная вершина по правилу 2 свечей слева и 2 свечей справа ниже максимума. Указывает точку, где покупатели остановились.',
+          next: 'Служит сопротивлением, ориентиром цели для покупок или уровнем защиты (стопа) для продаж.'
+        },
+        sl: {
+          badge: 'SL', tone: 'bull', title: 'Swing Low (Минимум свинга)',
+          meaning: 'Локальное дно по правилу 2 свечей слева и 2 свечей справа выше минимума. Указывает точку, где продавцы остановились.',
+          next: 'Служит поддержкой, ориентиром цели для продаж или уровнем защиты (стопа) для покупок.'
+        },
+        tst_bull: {
+          badge: 'TST↑', tone: 'ytc', title: 'YTC: TST — тест поддержки',
+          meaning: 'Цена подошла к уровню SL/POI на ослабевающем импульсе (уменьшение тела или нейтральное закрытие) и показала реакцию вверх.',
+          next: 'Классический вход на отскок от поддержки с коротким стопом за минимумом теста.'
+        },
+        tst_bear: {
+          badge: 'TST↓', tone: 'ytc', title: 'YTC: TST — тест сопротивления',
+          meaning: 'Цена подошла к уровню SH/POI на ослабевающем импульсе и встретила продавцов.',
+          next: 'Возможен откат вниз от уровня сопротивления с защитой выше максимума теста.'
+        },
+        bof_bull: {
+          badge: 'BOF↑', tone: 'ytc', title: 'YTC: BOF — ложный пробой вниз',
+          meaning: 'Короткий прокол ниже поддержки SL/POI и быстрый возврат вверх. По смыслу близок к Spring Вайкоффа (на графике подписи разводятся).',
+          next: 'Часто запускает разворот вверх на стопах тех, кто продавал пробой.'
+        },
+        bof_bear: {
+          badge: 'BOF↓', tone: 'ytc', title: 'YTC: BOF — ложный пробой вверх',
+          meaning: 'Короткий прокол выше сопротивления SH/POI и быстрый возврат вниз. По смыслу близок к UT (Upthrust) Вайкоффа.',
+          next: 'Часто ведёт к снижению к ближайшей поддержке SL.'
+        },
+        bpb_bull: {
+          badge: 'BPB↑', tone: 'ytc', title: 'YTC: BPB — откат после пробоя вверх',
+          meaning: 'После уверенного пробоя уровня SH цена вернулась на спокойном откате и удержала старое сопротивление как новую поддержку.',
+          next: 'Один из самых надёжных сетапов продолжения вверх без погони за свечой.'
+        },
+        bpb_bear: {
+          badge: 'BPB↓', tone: 'ytc', title: 'YTC: BPB — откат после пробоя вниз',
+          meaning: 'После пробоя уровня SL цена откатила вверх, но не смогла вернуться выше и удержала уровень как сопротивление.',
+          next: 'Часто открывает продолжение движения вниз.'
+        },
+        pb_bull: {
+          badge: 'PB↑', tone: 'ytc', title: 'YTC: PB — простой откат вверх',
+          meaning: 'Короткая коррекция против восходящего тренда, после которой покупатели снова берут контроль (сильное закрытие свечи).',
+          next: 'Поддерживает продолжение тренда вверх к следующему уровню SH.'
+        },
+        pb_bear: {
+          badge: 'PB↓', tone: 'ytc', title: 'YTC: PB — простой откат вниз',
+          meaning: 'Короткий отскок против нисходящего тренда, после которого продавцы снова давят вниз.',
+          next: 'Поддерживает продолжение тренда вниз к следующему уровню SL.'
+        },
+        cpb_bull: {
+          badge: 'CPB↑', tone: 'ytc', title: 'YTC: CPB — сложный откат (2 волны)',
+          meaning: 'Двухволновый откат (A–B–C) в восходящем тренде, который вытряхнул ранних покупателей и снова повернул вверх.',
+          next: 'Даёт более зрелую точку продолжения тренда, часто с хорошим R:R.'
+        },
+        cpb_bear: {
+          badge: 'CPB↓', tone: 'ytc', title: 'YTC: CPB — сложный откат (2 волны)',
+          meaning: 'Двухволновый отскок (A–B–C) в нисходящем тренде перед новой волной снижения.',
+          next: 'Поддерживает продолжение нисходящего движения к ближайшему SL.'
+        },
+        ptvp: {
+          badge: 'ПТВП', tone: 'warn', title: 'Предупреждение ПТВП (погоня за прорывом)',
+          meaning: 'Цена только что сильно вытянулась вдали от ближайшего уровня SH/SL или VWAP. Вход прямо сейчас — частая ловушка новичка.',
+          next: 'Лучше НЕ догонять движение, а дождаться спокойного отката BPB или PB.'
+        },
+        ytc_struct: {
+          badge: 'YTC', tone: 'ytc', title: 'Структура рынка (SH / SL)',
+          meaning: 'Определяется по взаимному расположению локальных максимумов (SH) и минимумов (SL) по правилу 2 свечей слева и справа, включая правило 4 точек для боковика.',
+          next: 'В тренде приоритет у PB/CPB/BPB, в боковике — у TST и BOF от границ диапазона.'
+        },
+        ytc_plan: {
+          badge: 'R:R', tone: 'ytc', title: 'План сделки: Stop → Target → R:R → Entry',
+          meaning: 'Сначала задаётся точка отмены (Stop), затем ближайшая цель (Target), считается соотношение риск/прибыль (R:R), и только потом оценивается вход.',
+          next: 'Комфортный ориентир — R:R от 1:1.5 и выше при отсутствии предупреждения ПТВП.'
+        }
+      };
+
+      function analyzePAWyckoff(candles, zones) {
+        const events = [];
+        let tr = null;
+        if (!candles || candles.length < 18) return { events, tr, projection: null };
+
+        const n = candles.length;
+        const avgRangeWin = Math.min(20, Math.max(5, Math.floor(n / 3)));
+        const avgRange = [];
+        for (let i = 0; i < n; i++) {
+          const s = Math.max(0, i - avgRangeWin + 1);
+          let sum = 0;
+          for (let j = s; j <= i; j++) sum += Math.max(0, candles[j].high - candles[j].low);
+          avgRange.push(sum / (i - s + 1));
+        }
+        const activeZones = (zones || []).filter((z) => !z.broken);
+
+        // 1. Price Action patterns across candles (priority keeps chart readable)
+        for (let i = 1; i < n; i++) {
+          const c = candles[i];
+          const prev = candles[i - 1];
+          const rng = Math.max(1e-9, c.high - c.low);
+          const body = Math.abs(c.close - c.open);
+          const upperWick = c.high - Math.max(c.open, c.close);
+          const lowerWick = Math.min(c.open, c.close) - c.low;
+          const volR = Number(c.volRatio) || 1;
+          const bodyPct = (body / rng) * 100;
+          const lwPct = (lowerWick / rng) * 100;
+          const uwPct = (upperWick / rng) * 100;
+
+          let best = null;
+
+          // False breakout (ЛП) against nearby active POI zone
+          for (const z of activeZones) {
+            if (i < z.originIdx) continue;
+            if (z.side === 'support' && c.low < z.low && c.close > z.low && c.close >= c.open * 0.996) {
+              best = {
+                key: `lp_bull_${i}`, idx: i, type: 'lp_bull', category: 'pa', side: 'below', priority: 9,
+                why: `Хвост проколол поддержку ${fmtPrice(z.low, getDecimals(state.activeSecid, c.close))} ₽ (мин. ${fmtPrice(c.low, getDecimals(state.activeSecid, c.close))}), закрытие вернулось выше (${fmtPrice(c.close, getDecimals(state.activeSecid, c.close))}), Vol/Avg ${volR.toFixed(2)}×.`
+              };
+              break;
+            }
+            if (z.side === 'resistance' && c.high > z.high && c.close < z.high && c.close <= c.open * 1.004) {
+              best = {
+                key: `lp_bear_${i}`, idx: i, type: 'lp_bear', category: 'pa', side: 'above', priority: 9,
+                why: `Хвост проколол сопротивление ${fmtPrice(z.high, getDecimals(state.activeSecid, c.close))} ₽ (макс. ${fmtPrice(c.high, getDecimals(state.activeSecid, c.close))}), закрытие вернулось ниже (${fmtPrice(c.close, getDecimals(state.activeSecid, c.close))}), Vol/Avg ${volR.toFixed(2)}×.`
+              };
+              break;
+            }
+          }
+
+          // Pin-bar (rejection wick >= 58%, body <= 32%)
+          if (!best && rng > avgRange[i] * 0.55 && bodyPct <= 32) {
+            if (lwPct >= 58 && lwPct > uwPct * 1.4) {
+              best = {
+                key: `pin_bull_${i}`, idx: i, type: 'pin_bull', category: 'pa', side: 'below', priority: 7,
+                why: `Нижний хвост ${lwPct.toFixed(0)}% диапазона (≥ 58%), тело ${bodyPct.toFixed(0)}% (≤ 32%), Vol/Avg ${volR.toFixed(2)}×.`
+              };
+            } else if (uwPct >= 58 && uwPct > lwPct * 1.4) {
+              best = {
+                key: `pin_bear_${i}`, idx: i, type: 'pin_bear', category: 'pa', side: 'above', priority: 7,
+                why: `Верхний хвост ${uwPct.toFixed(0)}% диапазона (≥ 58%), тело ${bodyPct.toFixed(0)}% (≤ 32%), Vol/Avg ${volR.toFixed(2)}×.`
+              };
+            }
+          }
+
+          // Engulfing with Vol/Avg >= 1.1
+          if (!best && volR >= 1.1) {
+            const pOpen = prev.open, pClose = prev.close;
+            const prevBull = pClose > pOpen, prevBear = pClose < pOpen;
+            const curBull = c.close > c.open, curBear = c.close < c.open;
+            if (prevBear && curBull && c.open <= pClose && c.close >= pOpen && body > Math.abs(pClose - pOpen) * 1.05) {
+              best = {
+                key: `eng_bull_${i}`, idx: i, type: 'eng_bull', category: 'pa', side: 'below', priority: 8,
+                why: `Бычье тело перекрыло предыдущую красную свечу; объём Vol/Avg ${volR.toFixed(2)}× (≥ 1.10×).`
+              };
+            } else if (prevBull && curBear && c.open >= pClose && c.close <= pOpen && body > Math.abs(pClose - pOpen) * 1.05) {
+              best = {
+                key: `eng_bear_${i}`, idx: i, type: 'eng_bear', category: 'pa', side: 'above', priority: 8,
+                why: `Медвежье тело перекрыло предыдущую зелёную свечу; объём Vol/Avg ${volR.toFixed(2)}× (≥ 1.10×).`
+              };
+            }
+          }
+
+          // Inside Bar
+          if (!best && c.high <= prev.high && c.low >= prev.low && (prev.high - prev.low) > avgRange[i] * 1.15 && (c.high - c.low) > avgRange[i] * 0.25) {
+            best = {
+              key: `ib_${i}`, idx: i, type: 'ib', category: 'pa', side: 'above', priority: 4,
+              why: `Диапазон [${fmtPrice(c.low, getDecimals(state.activeSecid, c.close))} – ${fmtPrice(c.high, getDecimals(state.activeSecid, c.close))}] целиком внутри предыдущей свечи.`
+            };
+          }
+
+          if (best) events.push(best);
+        }
+
+        // 2. Wyckoff Trading Range (TR) & Events in recent window
+        const lookStart = Math.max(2, n - Math.min(68, Math.max(30, Math.floor(n * 0.6))));
+        const climaxThr = Math.max(1.5, state.threshold * 0.8);
+        let climax = null;
+        for (let i = lookStart; i < n - 4; i++) {
+          const c = candles[i];
+          const rng = Math.max(1e-9, c.high - c.low);
+          const volR = Number(c.volRatio) || 1;
+          if (volR >= climaxThr && rng >= avgRange[i] * 1.15) {
+            const closePos = (c.close - c.low) / rng;
+            const isSC = c.close <= c.open && closePos >= 0.25;
+            const isBC = c.close >= c.open && closePos <= 0.75;
+            if ((isSC || isBC) && (!climax || volR > climax.volR)) {
+              climax = { idx: i, kind: isSC ? 'sc' : 'bc', volR, closePos, price: isSC ? c.low : c.high };
+            }
+          }
+        }
+
+        const dec = getDecimals(state.activeSecid, candles[n - 1].close);
+        if (climax) {
+          const ci = climax.idx;
+          const cc = candles[ci];
+          events.push({
+            key: `wy_${climax.kind}_${ci}`, idx: ci, type: climax.kind, category: 'wy',
+            side: climax.kind === 'sc' ? 'below' : 'above', priority: 12,
+            why: `Широкий спред (${fmtPrice(cc.high - cc.low, dec)} ₽) на объёме Vol/Avg ${climax.volR.toFixed(2)}×; закрытие на ${(climax.closePos * 100).toFixed(0)}% от минимума свечи.`
+          });
+
+          // AR: strongest counter-move within 1..10 bars after climax
+          let arIdx = -1, arExtreme = climax.kind === 'sc' ? -Infinity : Infinity;
+          for (let j = ci + 1; j < Math.min(n - 2, ci + 11); j++) {
+            if (climax.kind === 'sc' && candles[j].high > arExtreme) { arExtreme = candles[j].high; arIdx = j; }
+            if (climax.kind === 'bc' && candles[j].low < arExtreme) { arExtreme = candles[j].low; arIdx = j; }
+          }
+          if (arIdx > ci) {
+            const trLow = climax.kind === 'sc' ? cc.low : arExtreme;
+            const trHigh = climax.kind === 'sc' ? arExtreme : cc.high;
+            if (trHigh > trLow) {
+              tr = { startIdx: ci, endIdx: n - 1, low: trLow, high: trHigh, mid: (trLow + trHigh) / 2, kind: climax.kind === 'sc' ? 'accum' : 'distrib' };
+              events.push({
+                key: `wy_ar_${arIdx}`, idx: arIdx, type: 'ar', category: 'wy',
+                side: climax.kind === 'sc' ? 'above' : 'below', priority: 10,
+                why: `Автоматическая реакция после ${climax.kind.toUpperCase()}: сформировала границу TR около ${fmtPrice(arExtreme, dec)} ₽.`
+              });
+            }
+          }
+        }
+
+        // Fallback TR from recent consolidation window if no climax formed a valid range
+        if (!tr) {
+          const wStart = Math.max(0, n - 42);
+          const wEnd = Math.max(wStart + 10, n - 2);
+          const lows = candles.slice(wStart, wEnd).map((c) => c.low).sort((a, b) => a - b);
+          const highs = candles.slice(wStart, wEnd).map((c) => c.high).sort((a, b) => a - b);
+          const pLow = lows[Math.floor(lows.length * 0.08)];
+          const pHigh = highs[Math.floor(highs.length * 0.92)];
+          if (pHigh > pLow) {
+            tr = { startIdx: wStart, endIdx: n - 1, low: pLow, high: pHigh, mid: (pLow + pHigh) / 2, kind: 'range' };
+          }
+        }
+
+        // ST, Spring / UT, SOS / SOW relative to TR
+        if (tr) {
+          const trSpan = Math.max(1e-9, tr.high - tr.low);
+          let stDone = false;
+          const scanFrom = Math.max(tr.startIdx + 2, n - 35);
+          for (let i = scanFrom; i < n; i++) {
+            const c = candles[i];
+            const volR = Number(c.volRatio) || 1;
+
+            // ST near climax edge on lower volume
+            if (!stDone && climax && i > climax.idx + 3) {
+              const dist = climax.kind === 'sc' ? Math.abs(c.low - tr.low) : Math.abs(c.high - tr.high);
+              if (dist <= trSpan * 0.22 && volR < climax.volR * 0.88) {
+                stDone = true;
+                events.push({
+                  key: `wy_st_${i}`, idx: i, type: 'st', category: 'wy',
+                  side: climax.kind === 'sc' ? 'below' : 'above', priority: 10,
+                  why: `Повторный тест области ${climax.kind.toUpperCase()} на сниженном объёме (Vol/Avg ${volR.toFixed(2)}× против ${climax.volR.toFixed(2)}×).`
+                });
+                continue;
+              }
+            }
+
+            // Spring (dip below TR low, close back inside)
+            if (c.low < tr.low && c.close > tr.low && c.close < tr.high) {
+              events.push({
+                key: `wy_spring_${i}`, idx: i, type: 'spring', category: 'wy', side: 'below', priority: 13,
+                why: `Нырок под поддержку TR ${fmtPrice(tr.low, dec)} ₽ (мин. ${fmtPrice(c.low, dec)}) с закрытием обратно внутри диапазона (${fmtPrice(c.close, dec)}), Vol/Avg ${volR.toFixed(2)}×.`
+              });
+              continue;
+            }
+            // UT (poke above TR high, close back inside)
+            if (c.high > tr.high && c.close < tr.high && c.close > tr.low) {
+              events.push({
+                key: `wy_ut_${i}`, idx: i, type: 'ut', category: 'wy', side: 'above', priority: 13,
+                why: `Выброс выше сопротивления TR ${fmtPrice(tr.high, dec)} ₽ (макс. ${fmtPrice(c.high, dec)}) с закрытием обратно внутри диапазона (${fmtPrice(c.close, dec)}), Vol/Avg ${volR.toFixed(2)}×.`
+              });
+              continue;
+            }
+            // SOS / SOW decisive breakout with elevated volume
+            if (i >= n - 18 && volR >= 1.2) {
+              if (c.close > tr.high && candles[i - 1].close <= tr.high) {
+                events.push({
+                  key: `wy_sos_${i}`, idx: i, type: 'sos', category: 'wy', side: 'above', priority: 14,
+                  why: `Уверенное закрытие (${fmtPrice(c.close, dec)} ₽) выше сопротивления TR (${fmtPrice(tr.high, dec)}) на объёме Vol/Avg ${volR.toFixed(2)}×.`
+                });
+              } else if (c.close < tr.low && candles[i - 1].close >= tr.low) {
+                events.push({
+                  key: `wy_sow_${i}`, idx: i, type: 'sow', category: 'wy', side: 'below', priority: 14,
+                  why: `Уверенное закрытие (${fmtPrice(c.close, dec)} ₽) ниже поддержки TR (${fmtPrice(tr.low, dec)}) на объёме Vol/Avg ${volR.toFixed(2)}×.`
+                });
+              }
+            }
+          }
+        }
+
+        // Keep at most 1 highest-priority event per bar, plus thin out low-priority clutter
+        const byIdx = new Map();
+        for (const ev of events) {
+          const prevEv = byIdx.get(ev.idx);
+          if (!prevEv || ev.priority > prevEv.priority) byIdx.set(ev.idx, ev);
+        }
+        const sorted = [...byIdx.values()].sort((a, b) => a.idx - b.idx);
+        const filtered = [];
+        const lastByType = new Map();
+        for (const ev of sorted) {
+          const minGap = ev.type === 'ib' ? 9 : 5;
+          const prevIdx = lastByType.has(ev.type) ? lastByType.get(ev.type) : -999;
+          if (ev.idx - prevIdx < minGap) {
+            if (ev.priority > (filtered[filtered.length - 1]?.priority || 0)) {
+              filtered.push(ev);
+              lastByType.set(ev.type, ev.idx);
+            }
+            continue;
+          }
+          filtered.push(ev);
+          lastByType.set(ev.type, ev.idx);
+        }
+
+        const avgR = avgRange[n - 1] || 1;
+        const ytc = analyzeYTC(candles, zones, { events: filtered, tr, avgR });
+        // Compute two-branch heuristic scenario projection using BOTH PA/Wyckoff and YTC patterns
+        const projection = computeScenarioProjection(candles, zones, { events: filtered, tr, avgR }, ytc);
+        return { events: filtered, tr, ytc, projection };
+      }
+
+
+      function getCloseSentiment(c) {
+        const rng = Math.max(1e-9, c.high - c.low);
+        const pos = (c.close - c.low) / rng;
+        if (pos >= 0.67) return { code: 'High', label: 'High Close (сильное вверх)', score: 1, pos };
+        if (pos <= 0.33) return { code: 'Low', label: 'Low Close (сильное вниз)', score: -1, pos };
+        return { code: 'Mid', label: 'Mid Close (пауза)', score: 0, pos };
+      }
+
+      function analyzeYTC(candles, zones, paData) {
+        const swings = [];
+        const events = [];
+        let structure = { code: 'sideways', label: 'Боковик (4-point rule)', desc: 'Недостаточно данных для явного тренда.' };
+        let plan = null;
+        let ptvp = null;
+        if (!candles || candles.length < 18) return { swings, events, structure, plan, ptvp, sentiment: null };
+
+        const n = candles.length;
+        const dec = getDecimals(state.activeSecid, candles[n - 1].close);
+        const avgR = Math.max(paData?.avgR || 0, candles[n - 1].close * 0.0025);
+
+        // 1. Fractal SH / SL (2 candles left, 2 candles right)
+        for (let i = 2; i < n - 2; i++) {
+          const c = candles[i];
+          const isSH = c.high > candles[i - 1].high && c.high > candles[i - 2].high && c.high >= candles[i + 1].high && c.high >= candles[i + 2].high;
+          const isSL = c.low < candles[i - 1].low && c.low < candles[i - 2].low && c.low <= candles[i + 1].low && c.low <= candles[i + 2].low;
+          if (isSH) swings.push({ idx: i, type: 'sh', price: c.high });
+          if (isSL) swings.push({ idx: i, type: 'sl', price: c.low });
+        }
+
+        // 2. Market structure (uptrend / downtrend / 4-point sideways rule)
+        const shs = swings.filter((s) => s.type === 'sh');
+        const sls = swings.filter((s) => s.type === 'sl');
+        if (shs.length >= 2 && sls.length >= 2) {
+          const h1 = shs[shs.length - 2].price, h2 = shs[shs.length - 1].price;
+          const l1 = sls[sls.length - 2].price, l2 = sls[sls.length - 1].price;
+          if (h2 > h1 * 1.001 && l2 > l1 * 1.001) {
+            structure = { code: 'up', label: 'Тренд вверх (HH+HL)', desc: `SH вырос ${fmtPrice(h1, dec)}→${fmtPrice(h2, dec)}, SL вырос ${fmtPrice(l1, dec)}→${fmtPrice(l2, dec)}.` };
+          } else if (h2 < h1 * 0.999 && l2 < l1 * 0.999) {
+            structure = { code: 'down', label: 'Тренд вниз (LH+LL)', desc: `SH снизился ${fmtPrice(h1, dec)}→${fmtPrice(h2, dec)}, SL снизился ${fmtPrice(l1, dec)}→${fmtPrice(l2, dec)}.` };
+          } else {
+            structure = { code: 'sideways', label: 'Боковик (правило 4 точек)', desc: `Последние SH (${fmtPrice(h1, dec)} / ${fmtPrice(h2, dec)}) и SL (${fmtPrice(l1, dec)} / ${fmtPrice(l2, dec)}) перекрываются без явного тренда.` };
+          }
+        }
+
+        // 3. Candle close sentiment comparison on latest 2 candles
+        const last = candles[n - 1];
+        const prev = candles[n - 2];
+        const sCur = getCloseSentiment(last);
+        const sPrev = getCloseSentiment(prev);
+        let shiftText = 'Без смены сентимента';
+        if (sCur.score > sPrev.score) shiftText = `Усиление вверх (${sPrev.code} → ${sCur.code})`;
+        else if (sCur.score < sPrev.score) shiftText = `Ослабление/давление вниз (${sPrev.code} → ${sCur.code})`;
+        const sentiment = { cur: sCur, prev: sPrev, shiftText };
+
+        // 4. Five YTC Setups (TST, BOF, BPB, PB, CPB) in recent window
+        const startScan = Math.max(4, n - 38);
+        const activeZones = (zones || []).filter((z) => !z.broken);
+        const paTypesAt = new Map();
+        for (const e of (paData?.events || [])) paTypesAt.set(e.idx, e.type);
+
+        for (let i = startScan; i < n; i++) {
+          const c = candles[i];
+          const p = candles[i - 1];
+          const p2 = candles[i - 2];
+          const sc = getCloseSentiment(c);
+          const sp = getCloseSentiment(p);
+          const priorSH = [...shs].reverse().find((s) => s.idx < i - 1);
+          const priorSL = [...sls].reverse().find((s) => s.idx < i - 1);
+          const body = Math.abs(c.close - c.open);
+          const prevBody = Math.abs(p.close - p.open);
+          const paHere = paTypesAt.get(i);
+
+          // BOF (Breakout Failure — false breakout of prior SH/SL)
+          if (priorSL && c.low < priorSL.price && c.close > priorSL.price && sc.score >= 0) {
+            const wyNote = (paHere === 'spring' || paTypesAt.get(i - 1) === 'spring') ? ' Связано с Spring Вайкоффа.' : '';
+            events.push({
+              key: `ytc_bof_bull_${i}`, idx: i, type: 'bof_bull', side: 'below', priority: 12,
+              why: `Ложный пробой SL ${fmtPrice(priorSL.price, dec)} ₽ (мин. ${fmtPrice(c.low, dec)}), возврат закрытия на ${fmtPrice(c.close, dec)} (${sc.code} Close).${wyNote}`
+            });
+            continue;
+          }
+          if (priorSH && c.high > priorSH.price && c.close < priorSH.price && sc.score <= 0) {
+            const wyNote = (paHere === 'ut' || paTypesAt.get(i - 1) === 'ut') ? ' Связано с UT Вайкоффа.' : '';
+            events.push({
+              key: `ytc_bof_bear_${i}`, idx: i, type: 'bof_bear', side: 'above', priority: 12,
+              why: `Ложный пробой SH ${fmtPrice(priorSH.price, dec)} ₽ (макс. ${fmtPrice(c.high, dec)}), возврат закрытия на ${fmtPrice(c.close, dec)} (${sc.code} Close).${wyNote}`
+            });
+            continue;
+          }
+
+          // BPB (Breakout Pullback — retest of recently broken SH/SL)
+          if (priorSH && i >= 4) {
+            const brokeUp = candles.slice(Math.max(0, i - 5), i).some((bar) => bar.close > priorSH.price * 1.001);
+            if (brokeUp && c.low <= priorSH.price * 1.004 && c.low >= priorSH.price * 0.992 && c.close > priorSH.price && sc.score >= 0) {
+              events.push({
+                key: `ytc_bpb_bull_${i}`, idx: i, type: 'bpb_bull', side: 'below', priority: 11,
+                why: `Откат к пробитому SH ${fmtPrice(priorSH.price, dec)} ₽ удержался как поддержка (${sc.code} Close).`
+              });
+              continue;
+            }
+          }
+          if (priorSL && i >= 4) {
+            const brokeDn = candles.slice(Math.max(0, i - 5), i).some((bar) => bar.close < priorSL.price * 0.999);
+            if (brokeDn && c.high >= priorSL.price * 0.996 && c.high <= priorSL.price * 1.008 && c.close < priorSL.price && sc.score <= 0) {
+              events.push({
+                key: `ytc_bpb_bear_${i}`, idx: i, type: 'bpb_bear', side: 'above', priority: 11,
+                why: `Откат к пробитому SL ${fmtPrice(priorSL.price, dec)} ₽ удержался как сопротивление (${sc.code} Close).`
+              });
+              continue;
+            }
+          }
+
+          // TST (Test of S/R on weakening momentum)
+          const nearSup = (priorSL && Math.abs(c.low - priorSL.price) <= avgR * 0.45 && c.close > priorSL.price)
+            || activeZones.some((z) => z.side === 'support' && c.low <= z.high && c.low >= z.low - avgR * 0.3 && c.close >= z.mid);
+          if (nearSup && sp.score <= 0 && (body <= prevBody * 0.95 || sc.score > sp.score)) {
+            events.push({
+              key: `ytc_tst_bull_${i}`, idx: i, type: 'tst_bull', side: 'below', priority: 9,
+              why: `Тест поддержки при ослаблении давления продавцов (${sp.code} → ${sc.code} Close).`
+            });
+            continue;
+          }
+          const nearRes = (priorSH && Math.abs(c.high - priorSH.price) <= avgR * 0.45 && c.close < priorSH.price)
+            || activeZones.some((z) => z.side === 'resistance' && c.high >= z.low && c.high <= z.high + avgR * 0.3 && c.close <= z.mid);
+          if (nearRes && sp.score >= 0 && (body <= prevBody * 0.95 || sc.score < sp.score)) {
+            events.push({
+              key: `ytc_tst_bear_${i}`, idx: i, type: 'tst_bear', side: 'above', priority: 9,
+              why: `Тест сопротивления при ослаблении давления покупателей (${sp.code} → ${sc.code} Close).`
+            });
+            continue;
+          }
+
+          // CPB (Complex 2-wave pullback in trend) vs PB (Simple pullback)
+          if (structure.code === 'up') {
+            const twoWave = p2.close < p2.open && p.close > p.open && c.close > p.close && c.low >= p2.low * 0.996 && sc.score >= 1;
+            const oneWave = p.close < p.open && c.close > c.open && c.close > p.high && sc.score >= 1;
+            if (twoWave) {
+              events.push({ key: `ytc_cpb_bull_${i}`, idx: i, type: 'cpb_bull', side: 'below', priority: 8, why: `Двухволновый откат (A–B–C) в тренде вверх с возвратом ${sc.code} Close.` });
+            } else if (oneWave) {
+              events.push({ key: `ytc_pb_bull_${i}`, idx: i, type: 'pb_bull', side: 'below', priority: 7, why: `Простой откат в тренде вверх; сильное закрытие ${sc.code} Close.` });
+            }
+          } else if (structure.code === 'down') {
+            const twoWave = p2.close > p2.open && p.close < p.open && c.close < p.close && c.high <= p2.high * 1.004 && sc.score <= -1;
+            const oneWave = p.close > p.open && c.close < c.open && c.close < p.low && sc.score <= -1;
+            if (twoWave) {
+              events.push({ key: `ytc_cpb_bear_${i}`, idx: i, type: 'cpb_bear', side: 'above', priority: 8, why: `Двухволновый отскок (A–B–C) в тренде вниз с возвратом ${sc.code} Close.` });
+            } else if (oneWave) {
+              events.push({ key: `ytc_pb_bear_${i}`, idx: i, type: 'pb_bear', side: 'above', priority: 7, why: `Простой отскок в тренде вниз; закрытие ${sc.code} Close.` });
+            }
+          }
+        }
+
+        // Thin repeated identical YTC setup badges (min gap 6 bars)
+        const sorted = events.sort((a, b) => a.idx - b.idx);
+        const kept = [];
+        const lastTypeIdx = new Map();
+        for (const ev of sorted) {
+          const prevI = lastTypeIdx.has(ev.type) ? lastTypeIdx.get(ev.type) : -999;
+          if (ev.idx - prevI < 6) continue;
+          kept.push(ev);
+          lastTypeIdx.set(ev.type, ev.idx);
+        }
+
+        // 5. ПТВП Warning (overextended breakout candle far from VWAP / nearest SH or SL)
+        const lastRng = last.high - last.low;
+        const vwap = Number(last.vwapCum);
+        const distVwap = (isFinite(vwap) && vwap > 0) ? Math.abs(last.close - vwap) : 0;
+        if (lastRng > avgR * 1.45 && distVwap > avgR * 1.8) {
+          ptvp = {
+            idx: n - 1,
+            dir: last.close >= last.open ? 'up' : 'down',
+            why: `Свеча вытянута (${fmtPrice(lastRng, dec)} ₽ ≈ ${(lastRng / avgR).toFixed(1)}× нормы) и далеко от VWAP (${fmtPrice(distVwap, dec)} ₽). Риск поймать ловушку прорыва ПТВП — лучше ждать откат BPB/PB.`
+          };
+        }
+
+        // 6. Trade Planning Logic: Stop -> Target -> R:R -> Entry
+        const latestSetup = kept.length ? kept[kept.length - 1] : null;
+        const biasUp = latestSetup ? latestSetup.type.endsWith('bull') : (structure.code === 'up' || sCur.score >= 0);
+        const nearSL = [...sls].reverse().find((s) => s.price < last.close);
+        const nearSH = [...shs].reverse().find((s) => s.price > last.close);
+        const entry = last.close;
+        const stop = biasUp
+          ? Math.min(entry - avgR * 0.8, nearSL ? nearSL.price - avgR * 0.15 : entry - avgR * 1.2)
+          : Math.max(entry + avgR * 0.8, nearSH ? nearSH.price + avgR * 0.15 : entry + avgR * 1.2);
+        const target = biasUp
+          ? Math.max(entry + avgR * 1.4, nearSH ? nearSH.price : (paData?.tr?.high > entry ? paData.tr.high : entry + avgR * 2.2))
+          : Math.min(entry - avgR * 1.4, nearSL ? nearSL.price : (paData?.tr?.low < entry ? paData.tr.low : entry - avgR * 2.2));
+        const risk = Math.max(1e-9, Math.abs(entry - stop));
+        const reward = Math.max(1e-9, Math.abs(target - entry));
+        const rr = reward / risk;
+
+        plan = {
+          dir: biasUp ? 'up' : 'down',
+          entry, stop, target, rr, dec,
+          setupLabel: latestSetup ? PA_INFO[latestSetup.type].badge : structure.label,
+          quality: rr >= 1.5 ? 'Комфортный R:R' : (rr >= 1.1 ? 'Умеренный R:R' : 'Слабый R:R (пропустить)'),
+          ptvpWarn: !!ptvp
+        };
+
+        return { swings: swings.slice(-14), events: kept, structure, plan, ptvp, sentiment };
+      }
+
+      function computeScenarioProjection(candles, zones, paData, ytcData) {
+        const n = candles.length;
+        if (n < 10) return null;
+        const last = candles[n - 1];
+        const dec = getDecimals(state.activeSecid, last.close);
+        const recentPA = (paData.events || []).filter((e) => e.idx >= n - 14);
+        const recentYTC = (ytcData?.events || []).filter((e) => e.idx >= n - 14);
+        const activeZones = (zones || []).filter((z) => !z.broken);
+
+        let score = 0;
+        const rawFactors = [];
+        const addF = (delta, text) => { score += delta; rawFactors.push({ delta, text }); };
+
+        // 1. PA confirmation near active POI
+        const lastPA = [...recentPA].reverse().find((e) => e.category === 'pa' && ['pin_bull', 'pin_bear', 'eng_bull', 'eng_bear', 'lp_bull', 'lp_bear'].includes(e.type));
+        if (lastPA) {
+          const bull = lastPA.type.endsWith('bull');
+          addF(bull ? 8 : -8, `PA: ${PA_INFO[lastPA.type].badge} (${bull ? 'бычье' : 'медвежье'} подтверждение)`);
+        }
+
+        // 2. Wyckoff context
+        const lastWy = [...recentPA].reverse().find((e) => e.category === 'wy');
+        if (lastWy) {
+          if (lastWy.type === 'spring' || lastWy.type === 'sos') addF(8, `Вайкофф: ${PA_INFO[lastWy.type].badge} (бычий сигнал)`);
+          else if (lastWy.type === 'ut' || lastWy.type === 'sow') addF(-8, `Вайкофф: ${PA_INFO[lastWy.type].badge} (медвежий сигнал)`);
+          else if (lastWy.type === 'st') {
+            const bullCtx = paData.tr && Math.abs(last.close - paData.tr.low) < Math.abs(last.close - paData.tr.high);
+            addF(bullCtx ? 5 : -5, `Вайкофф: ST на сниженном объёме`);
+          }
+        }
+
+        // 3. YTC (Lance Beggs) setups
+        const lastYTC = [...recentYTC].reverse()[0];
+        if (lastYTC) {
+          const bull = lastYTC.type.endsWith('bull');
+          const wt = lastYTC.type.startsWith('bof') || lastYTC.type.startsWith('bpb') ? 7 : 6;
+          addF(bull ? wt : -wt, `YTC: ${PA_INFO[lastYTC.type].badge} (${bull ? 'вверх' : 'вниз'})`);
+        }
+
+        // 4. Candle close sentiment (High/Mid/Low Close)
+        if (ytcData?.sentiment?.cur) {
+          const sc = ytcData.sentiment.cur;
+          if (sc.score !== 0) addF(sc.score * 4, `Сентимент: ${sc.code} Close (${sc.score > 0 ? 'сила вверх' : 'давление вниз'})`);
+        }
+
+        // 5. Volume strength on latest 4 bars
+        const maxVolBar = candles.slice(Math.max(0, n - 4)).reduce((a, b) => ((Number(b.volRatio) || 0) > (Number(a.volRatio) || 0) ? b : a), last);
+        const maxVolR = Number(maxVolBar.volRatio) || 1;
+        if (maxVolR >= 2.0) {
+          const bullBar = maxVolBar.close >= maxVolBar.open;
+          addF(bullBar ? 7 : -7, `Объём Vol/Avg ${maxVolR.toFixed(1)}× (${bullBar ? 'покупка' : 'продажа'})`);
+        }
+
+        // 6. Nearest active POI zone freshness
+        let nearZ = null, nearDist = Infinity;
+        for (const z of activeZones) {
+          const d = Math.abs(last.close - z.mid) / Math.max(1e-9, last.close);
+          if (d < nearDist) { nearDist = d; nearZ = z; }
+        }
+        if (nearZ && nearDist <= 0.035) {
+          const isSup = nearZ.side === 'support';
+          const touches = Number(nearZ.touches) || 1;
+          if (touches <= 1) addF(isSup ? 6 : -6, `${isSup ? 'Свежая поддержка' : 'Свежее сопротивление'} (${touches} кас.)`);
+          else if (touches >= 3) addF(isSup ? -6 : 6, `Истощённый уровень (${touches} кас. — риск пробоя)`);
+        }
+
+        // 7. Short trend / SH-SL structure & VWAP alignment
+        const vwap = Number(last.vwapCum);
+        const prev10 = candles[Math.max(0, n - 12)];
+        if (isFinite(vwap) && vwap > 0) {
+          const aboveVwap = last.close >= vwap;
+          const upSlope = last.close >= prev10.close;
+          if (aboveVwap && upSlope) addF(5, 'Выше VWAP + наклон вверх');
+          else if (!aboveVwap && !upSlope) addF(-5, 'Ниже VWAP + наклон вниз');
+        }
+        if (ytcData?.structure?.code === 'up') addF(4, 'Структура YTC: тренд вверх');
+        else if (ytcData?.structure?.code === 'down') addF(-4, 'Структура YTC: тренд вниз');
+
+        // Determine primary direction
+        const dir = score >= 0 ? 'up' : 'down';
+        let magScore = Math.abs(score);
+
+        // 8. ПТВП penalty (reduces confidence of chasing extended move)
+        let ptvpPenalty = false;
+        if (ytcData?.ptvp && ytcData.ptvp.dir === dir) {
+          magScore = Math.max(-15, magScore - 6);
+          ptvpPenalty = true;
+        }
+
+        const rawProb = 50 + magScore;
+        const primaryProb = Math.max(35, Math.min(78, Math.round(rawProb)));
+        const altProb = 100 - primaryProb;
+
+        const factors = [{ val: '50%', cls: 'base', text: 'База (нейтральный старт)' }];
+        for (const f of rawFactors) {
+          const aligned = (dir === 'up' && f.delta > 0) || (dir === 'down' && f.delta < 0);
+          factors.push({ val: `${aligned ? '+' : '−'}${Math.abs(f.delta)}%`, cls: aligned ? 'pos' : 'neg', text: f.text });
+        }
+        if (ptvpPenalty) {
+          factors.push({ val: '−6%', cls: 'neg', text: 'Предупреждение ПТВП (погоня за прорывом)' });
+        }
+        if (Math.abs(rawProb - primaryProb) > 0.01) {
+          factors.push({ val: `${primaryProb}%`, cls: 'base', text: 'Ограничение честности (35%–78%)' });
+        }
+
+        // Price targets (Цель 1 & Цель 2 + Отмена/SL from real SH/SL, TR, VWAP, POI levels)
+        const step = Math.max(paData.avgR || last.close * 0.004, last.close * 0.003);
+        const minGap = Math.max(last.close * 0.0025, step * 0.45);
+        const candsUp = [];
+        const candsDn = [];
+        const pushCand = (price, srcName, prio, note) => {
+          if (!isFinite(price) || price <= 0) return;
+          const d = price - last.close;
+          if (d >= minGap) candsUp.push({ price, src: srcName, prio, note });
+          else if (-d >= minGap) candsDn.push({ price, src: srcName, prio, note });
+        };
+
+        for (const z of activeZones) {
+          pushCand(z.side === 'resistance' ? z.low : z.mid, 'POI', 4, `Зона POI ${fmtPrice(z.low, dec)}–${fmtPrice(z.high, dec)} ₽`);
+        }
+        if (paData?.tr) {
+          pushCand(paData.tr.high, 'TR', 3, `Верхняя граница диапазона TR (${fmtPrice(paData.tr.high, dec)} ₽)`);
+          pushCand(paData.tr.low, 'TR', 3, `Нижняя граница диапазона TR (${fmtPrice(paData.tr.low, dec)} ₽)`);
+        }
+        for (const sw of (ytcData?.swings || [])) {
+          pushCand(sw.price, sw.type === 'sh' ? 'SH' : 'SL', 3, `${sw.type === 'sh' ? 'Максимум' : 'Минимум'} свинга ${sw.type.toUpperCase()} (${fmtPrice(sw.price, dec)} ₽)`);
+        }
+        if (isFinite(vwap) && vwap > 0) {
+          pushCand(vwap, 'VWAP', 2, `Средневзвешенная цена VWAP (${fmtPrice(vwap, dec)} ₽)`);
+        }
+
+        const dedupeSorted = (arr, ascending) => {
+          arr.sort((a, b) => ascending ? (a.price - b.price) : (b.price - a.price));
+          const out = [];
+          for (const item of arr) {
+            const prev = out[out.length - 1];
+            if (prev && Math.abs(item.price - prev.price) <= minGap * 0.85) {
+              if (item.prio > prev.prio) out[out.length - 1] = item;
+              continue;
+            }
+            out.push(item);
+          }
+          return out;
+        };
+
+        const ups = dedupeSorted(candsUp, true);
+        const dns = dedupeSorted(candsDn, false);
+
+        const mkT = (price, srcName, note) => ({
+          price,
+          src: srcName,
+          note,
+          delta: price - last.close,
+          pct: ((price - last.close) / Math.max(1e-9, last.close)) * 100
+        });
+
+        const upT1 = ups[0]
+          ? mkT(ups[0].price, ups[0].src, ups[0].note)
+          : mkT(last.close + step * 1.8, 'Проекция', 'Расчётная проекция +1.8× среднего диапазона свечи');
+        const upT2Raw = ups.find((c) => c.price >= upT1.price + minGap * 1.4);
+        const upT2 = upT2Raw
+          ? mkT(upT2Raw.price, upT2Raw.src, upT2Raw.note)
+          : mkT(Math.max(upT1.price + step * 1.5, last.close + step * 3.4), 'Проекция', 'Расширенная проекция диапазона (следующий ориентир вверх)');
+
+        const dnT1 = dns[0]
+          ? mkT(dns[0].price, dns[0].src, dns[0].note)
+          : mkT(last.close - step * 1.8, 'Проекция', 'Расчётная проекция −1.8× среднего диапазона свечи');
+        const dnT2Raw = dns.find((c) => c.price <= dnT1.price - minGap * 1.4);
+        const dnT2 = dnT2Raw
+          ? mkT(dnT2Raw.price, dnT2Raw.src, dnT2Raw.note)
+          : mkT(Math.min(dnT1.price - step * 1.5, last.close - step * 3.4), 'Проекция', 'Расширенная проекция диапазона (следующий ориентир вниз)');
+
+        const upInvalid = dns[0]
+          ? mkT(dns[0].price, dns[0].src, `Закрепление ниже ${dns[0].src} (${fmtPrice(dns[0].price, dec)} ₽)`)
+          : mkT(last.close - step * 1.4, 'SL-ориентир', `Уход ниже ${fmtPrice(last.close - step * 1.4, dec)} ₽`);
+        const dnInvalid = ups[0]
+          ? mkT(ups[0].price, ups[0].src, `Закрепление выше ${ups[0].src} (${fmtPrice(ups[0].price, dec)} ₽)`)
+          : mkT(last.close + step * 1.4, 'SL-ориентир', `Уход выше ${fmtPrice(last.close + step * 1.4, dec)} ₽`);
+
+        const primaryTargets = dir === 'up'
+          ? { t1: upT1, t2: upT2, invalidation: upInvalid }
+          : { t1: dnT1, t2: dnT2, invalidation: dnInvalid };
+        const altTargets = dir === 'up'
+          ? { t1: dnT1, t2: dnT2, invalidation: dnInvalid }
+          : { t1: upT1, t2: upT2, invalidation: upInvalid };
+
+        const primaryTarget = primaryTargets.t2.price;
+        const altTarget = altTargets.t2.price;
+        return {
+          dir,
+          primaryProb,
+          altProb,
+          primaryTarget,
+          altTarget,
+          primaryTargets,
+          altTargets,
+          primaryPct: primaryTargets.t2.pct,
+          altPct: altTargets.t2.pct,
+          primaryLabel: `Основной ${primaryProb}% ${dir === 'up' ? '↑' : '↓'}`,
+          altLabel: `Отмена ${altProb}% ${dir === 'up' ? '↓' : '↑'}`,
+          factors,
+          disclaimer: 'Эвристическая оценка по PA/Вайкофф, YTC, сентименту и объёму. Вероятностный ориентир, не гарантия и не ИИР.',
+          dec
+        };
+      }
+
+      function getPaAnalysisCached(candles, zones) {
+        const last = candles[candles.length - 1];
+        const key = `${state.activeSecid}|${state.tf}|${candles.length}|${last ? last.time : ''}|${last ? last.close : ''}|${zones.length}|${state.threshold}`;
+        if (state.paCacheKey === key && state.paAnalysis) return state.paAnalysis;
+        const res = analyzePAWyckoff(candles, zones);
+        state.paCacheKey = key;
+        state.paAnalysis = res;
+        return res;
+      }
+
+      function showPaPopup(hit, px, py, pin) {
+        if (!els.chartPaPopup || !hit) return;
+        state.activePaHit = hit;
+        if (pin) state.paPinned = true;
+
+        let html = '';
+        if (hit.kind === 'target') {
+          const badgeTone = hit.dir === 'up' ? 'bull' : 'bear';
+          const t = hit.target;
+          const sign = t.delta >= 0 ? '+' : '';
+          html = `
+            <div class="pa-pop-head">
+              <div class="pa-pop-title-wrap">
+                <span class="pa-pop-badge ${badgeTone}">${escapeHtml(hit.titleTag)}</span>
+                <span class="pa-pop-title">${fmtPrice(t.price, hit.dec)} ₽ (${sign}${t.pct.toFixed(2)}%)</span>
+              </div>
+              <button type="button" class="czp-close" id="paPopCloseBtn" aria-label="Закрыть">×</button>
+            </div>
+            <div class="pa-pop-sec" style="margin-top:4px;">
+              <div class="pa-pop-label">Куда и почему именно сюда</div>
+              <div>Опора: <strong>${escapeHtml(t.src)}</strong> — ${escapeHtml(t.note)}. Дистанция от текущей цены: <strong>${sign}${fmtPrice(t.delta, hit.dec)} ₽ (${sign}${t.pct.toFixed(2)}%)</strong>.</div>
+            </div>
+            <div class="pa-pop-sec">
+              <div class="pa-pop-label">Где идея ломается (отмена / SL)</div>
+              <div>${escapeHtml(hit.inv.note)} (${hit.inv.delta >= 0 ? '+' : ''}${hit.inv.pct.toFixed(2)}%).</div>
+            </div>
+            <div class="pa-pop-disclaimer">Вероятностный ценовой ориентир по уровням графика, не гарантия и не ИИР.</div>
+          `;
+        } else if (hit.kind === 'scenario') {
+          const isMain = hit.branch === 'primary';
+          const badgeTone = hit.dir === 'up' ? 'bull' : 'bear';
+          const prob = isMain ? hit.proj.primaryProb : hit.proj.altProb;
+          const bTgts = isMain ? hit.proj.primaryTargets : hit.proj.altTargets;
+          const oDir = hit.dir === 'up' ? 'down' : 'up';
+          const oTgts = isMain ? hit.proj.altTargets : hit.proj.primaryTargets;
+          const oProb = isMain ? hit.proj.altProb : hit.proj.primaryProb;
+          const fmtT = (t) => `${fmtPrice(t.price, hit.proj.dec)} ₽ (${t.delta >= 0 ? '+' : ''}${fmtPrice(t.delta, hit.proj.dec)}, ${t.pct >= 0 ? '+' : ''}${t.pct.toFixed(2)}%)`;
+          const renderBox = (lbl, d, p, tg) => `
+            <div class="pa-target-box">
+              <div class="pa-target-head ${d === 'up' ? 'bull' : 'bear'}">
+                <span>${lbl}: ${d === 'up' ? 'Вверх ↑' : 'Вниз ↓'}</span>
+                <span>${p}%</span>
+              </div>
+              <div class="pa-target-row"><span><strong>Цель 1:</strong> ${fmtT(tg.t1)}</span><span class="pa-target-src">${escapeHtml(tg.t1.src)}</span></div>
+              <div class="pa-target-row"><span><strong>Цель 2:</strong> ${fmtT(tg.t2)}</span><span class="pa-target-src">${escapeHtml(tg.t2.src)}</span></div>
+              <div class="pa-target-inv"><strong>Отмена / SL:</strong> ${escapeHtml(tg.invalidation.note)}</div>
+            </div>
+          `;
+          html = `
+            <div class="pa-pop-head">
+              <div class="pa-pop-title-wrap">
+                <span class="pa-pop-badge ${badgeTone}">${isMain ? 'Основной' : 'Альтернатива'} ${prob}%</span>
+                <span class="pa-pop-title">${hit.dir === 'up' ? 'Сценарий вверх' : 'Сценарий вниз'}</span>
+              </div>
+              <button type="button" class="czp-close" id="paPopCloseBtn" aria-label="Закрыть">×</button>
+            </div>
+            <div>В сумме обе ветки всегда дают <strong>${hit.proj.primaryProb}% + ${hit.proj.altProb}% = 100%</strong>.</div>
+            ${renderBox(isMain ? 'Основной' : 'Альтернатива', hit.dir, prob, bTgts)}
+            ${renderBox(isMain ? 'Альтернатива' : 'Основной', oDir, oProb, oTgts)}
+            <div class="pa-pop-sec">
+              <div class="pa-pop-label">Разбор факторов (как получился процент)</div>
+              <div class="pa-factor-list">
+                ${hit.proj.factors.map((f) => `<div class="pa-factor-row"><span>${escapeHtml(f.text)}</span><span class="pa-factor-val ${f.cls}">${escapeHtml(f.val)}</span></div>`).join('')}
+              </div>
+            </div>
+            <div class="pa-pop-disclaimer">${escapeHtml(hit.proj.disclaimer)}</div>
+          `;
+        } else {
+          const info = PA_INFO[hit.type] || { badge: hit.label, tone: 'neut', title: hit.label, meaning: '', next: '' };
+          html = `
+            <div class="pa-pop-head">
+              <div class="pa-pop-title-wrap">
+                <span class="pa-pop-badge ${info.tone}">${escapeHtml(info.badge)}</span>
+                <span class="pa-pop-title">${escapeHtml(info.title)}</span>
+              </div>
+              <button type="button" class="czp-close" id="paPopCloseBtn" aria-label="Закрыть">×</button>
+            </div>
+            <div class="pa-pop-sec" style="margin-top:4px;">
+              <div class="pa-pop-label">Расшифровка и простыми словами</div>
+              <div>${escapeHtml(info.meaning)}</div>
+            </div>
+            <div class="pa-pop-sec">
+              <div class="pa-pop-label">Почему появилось здесь</div>
+              <div>${escapeHtml(hit.why)}</div>
+            </div>
+            <div class="pa-pop-sec">
+              <div class="pa-pop-label">Что обычно происходит дальше</div>
+              <div>${escapeHtml(info.next)}</div>
+            </div>
+            <div class="pa-pop-disclaimer">Эвристическая метка по истории цены и объёма — не гарантия и не ИИР.</div>
+          `;
+        }
+
+        els.chartPaPopup.innerHTML = html;
+        els.chartPaPopup.classList.add('visible');
+
+        const closeBtn = $('paPopCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', (ev) => { ev.stopPropagation(); hidePaPopup(true); });
+
+        // Viewport-clamped positioning inside #chartStage
+        const stageW = els.chartStage.clientWidth || 640;
+        const stageH = els.chartStage.clientHeight || 360;
+        const popW = els.chartPaPopup.offsetWidth || 300;
+        const popH = els.chartPaPopup.offsetHeight || 190;
+        let left = (px || stageW * 0.5) + 12;
+        if (left + popW > stageW - 8) left = (px || stageW * 0.5) - popW - 12;
+        left = Math.max(8, Math.min(stageW - popW - 8, left));
+        let top = (py || stageH * 0.4) - 18;
+        top = Math.max(8, Math.min(stageH - popH - 8, top));
+        els.chartPaPopup.style.left = `${Math.round(left)}px`;
+        els.chartPaPopup.style.top = `${Math.round(top)}px`;
+      }
+
+      function hidePaPopup(force) {
+        if (!els.chartPaPopup) return;
+        if (state.paPinned && !force) return;
+        state.activePaHit = null;
+        state.paPinned = false;
+        state.paHoverKey = null;
+        els.chartPaPopup.classList.remove('visible');
+      }
+
+      function hitTestPa(px, py) {
+        for (let i = state.paHitBoxes.length - 1; i >= 0; i--) {
+          const b = state.paHitBoxes[i];
+          if (px >= b.x1 - 3 && px <= b.x2 + 3 && py >= b.y1 - 3 && py <= b.y2 + 3) return b;
+        }
+        return null;
+      }
+
+      function drawPaArrow(x1, y1, x2, y2, midX, midY, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(midX, midY);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Arrowhead
+        const ang = Math.atan2(y2 - midY, x2 - midX);
+        const len = 7.5;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - len * Math.cos(ang - 0.45), y2 - len * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - len * Math.cos(ang + 0.45), y2 - len * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       function drawChart() {
         state.zoneHitBoxes = [];
+        state.paHitBoxes = [];
         if (state.isExpanded) syncFsControls();
         const { w, h } = resizeCanvas();
         const pal = getChartPalette();
@@ -4286,8 +5687,13 @@
 
         const yPrice = (p) => padTop + (1 - (p - pMin) / priceRange) * priceH;
         const yVol = (v) => volTop + (1 - v / (vMax * 1.08)) * volH;
-        const rightPadSlots = (state.view.offset < 1 ? Math.max(5, Math.min(10, Math.round(visibleCount * 0.08))) : 1) + futureGap;
+        const baseRightSlots = (state.showPA || state.showYTC) ? Math.max(13, Math.min(18, Math.round(visibleCount * 0.14))) : Math.max(5, Math.min(10, Math.round(visibleCount * 0.08)));
+        const rightPadSlots = (state.view.offset < 1 ? baseRightSlots : 1) + futureGap;
         const barStep = plotW / Math.max(1, slice.length + rightPadSlots);
+        state.view.lastChartGeom = {
+          startIdx, endIdx, sliceLen: slice.length, total,
+          rightPadSlots, barStep, padLeft, padRight, padTop, plotW, priceH, pMin, pMax
+        };
         const candleW = Math.max(2, Math.min(18, barStep * 0.68));
         const xCenter = (i) => padLeft + (i + 0.5) * barStep;
         const dec = getDecimals(state.activeSecid, slice[slice.length - 1].close);
@@ -4416,6 +5822,321 @@
         }
         ctx.restore();
 
+        // --- PA / Wyckoff Overlay & Two-Branch Scenario Projection ---
+        const sharedPlaced = [];
+        const pa = (state.showPA || state.showYTC) ? getPaAnalysisCached(candles, zones) : null;
+        if (state.showPA && pa) {
+          const isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light';
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padLeft, padTop, plotW, priceH);
+          ctx.clip();
+
+          // Wyckoff Trading Range (TR) shaded band
+          if (pa.tr) {
+            const tx1 = Math.max(padLeft, xCenter(pa.tr.startIdx - startIdx) - barStep * 0.4);
+            const tx2 = Math.min(w - padRight, xCenter(slice.length - 1) + barStep * 1.2);
+            const tyTop = yPrice(pa.tr.high);
+            const tyBot = yPrice(pa.tr.low);
+            if (tx2 > tx1 && tyBot > tyTop) {
+              ctx.fillStyle = isDarkTheme ? 'rgba(59, 130, 246, 0.06)' : 'rgba(37, 99, 235, 0.06)';
+              ctx.fillRect(tx1, tyTop, tx2 - tx1, tyBot - tyTop);
+              ctx.strokeStyle = isDarkTheme ? 'rgba(96, 165, 250, 0.45)' : 'rgba(37, 99, 235, 0.45)';
+              ctx.lineWidth = 1;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(tx1, tyTop); ctx.lineTo(tx2, tyTop);
+              ctx.moveTo(tx1, tyBot); ctx.lineTo(tx2, tyBot);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              ctx.font = 'bold 10.5px system-ui, -apple-system, sans-serif';
+              const drawTrPill = (txt, pyLine, type, why) => {
+                const tw = ctx.measureText(txt).width + 10;
+                const ph = 16;
+                const pxPill = Math.max(padLeft + 4, Math.min(w - padRight - tw - 4, tx1 + 6));
+                const pyPill = type === 'tr_res' ? Math.max(padTop + 2, pyLine - ph - 2) : Math.min(padTop + priceH - ph - 2, pyLine + 2);
+                ctx.fillStyle = isDarkTheme ? 'rgba(30, 58, 138, 0.85)' : 'rgba(219, 234, 254, 0.95)';
+                ctx.fillRect(pxPill, pyPill, tw, ph);
+                ctx.strokeStyle = isDarkTheme ? 'rgba(96, 165, 250, 0.7)' : 'rgba(37, 99, 235, 0.6)';
+                ctx.strokeRect(pxPill, pyPill, tw, ph);
+                ctx.fillStyle = isDarkTheme ? '#bfdbfe' : '#1e3a8a';
+                ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+                ctx.fillText(txt, pxPill + 5, pyPill + ph / 2 + 0.5);
+                state.paHitBoxes.push({
+                  key: `tr_${type}`, kind: 'badge', type, label: txt, why,
+                  x1: pxPill, y1: pyPill, x2: pxPill + tw, y2: pyPill + ph
+                });
+              };
+              drawTrPill(`Сопротивление TR ${fmtPrice(pa.tr.high, dec)}`, tyTop, 'tr_res',
+                `Верхняя граница диапазона TR построена по истории последних свечей на уровне ${fmtPrice(pa.tr.high, dec)} ₽.`);
+              drawTrPill(`Поддержка TR ${fmtPrice(pa.tr.low, dec)}`, tyBot, 'tr_sup',
+                `Нижняя граница диапазона TR построена по истории последних свечей на уровне ${fmtPrice(pa.tr.low, dec)} ₽.`);
+            }
+          }
+
+          // PA & Wyckoff event badges
+          const placed = sharedPlaced;
+          ctx.font = 'bold 10px ui-monospace, SFMono-Regular, Menlo, Consolas, sans-serif';
+          const visEvents = (pa.events || []).filter((ev) => ev.idx >= startIdx && ev.idx < endIdx);
+          for (const ev of visEvents) {
+            const info = PA_INFO[ev.type];
+            if (!info) continue;
+            const localI = ev.idx - startIdx;
+            const c = slice[localI];
+            const cx = xCenter(localI);
+            const tw = ctx.measureText(info.badge).width + 9;
+            const bh = 16;
+            let bx = Math.max(padLeft + 2, Math.min(w - padRight - tw - 2, cx - tw / 2));
+            let by = ev.side === 'below' ? yPrice(c.low) + 6 : yPrice(c.high) - bh - 6;
+
+            // Avoid overlapping previously placed badges
+            for (let tries = 0; tries < 4; tries++) {
+              const hit = placed.some((r) => !(bx + tw + 2 < r.x1 || bx - 2 > r.x2 || by + bh + 2 < r.y1 || by - 2 > r.y2));
+              if (!hit) break;
+              by += ev.side === 'below' ? bh + 3 : -(bh + 3);
+            }
+            if (by < padTop + 1 || by + bh > padTop + priceH - 1) continue;
+            placed.push({ x1: bx, y1: by, x2: bx + tw, y2: by + bh });
+
+            const bg = info.tone === 'bull' ? (isDarkTheme ? 'rgba(6, 78, 59, 0.92)' : 'rgba(209, 250, 229, 0.96)')
+              : info.tone === 'bear' ? (isDarkTheme ? 'rgba(127, 29, 29, 0.92)' : 'rgba(254, 226, 226, 0.96)')
+              : (isDarkTheme ? 'rgba(30, 58, 138, 0.92)' : 'rgba(219, 234, 254, 0.96)');
+            const bd = info.tone === 'bull' ? '#10b981' : info.tone === 'bear' ? '#ef4444' : '#3b82f6';
+            const fg = info.tone === 'bull' ? (isDarkTheme ? '#6ee7b7' : '#065f46')
+              : info.tone === 'bear' ? (isDarkTheme ? '#fca5a5' : '#991b1b')
+              : (isDarkTheme ? '#93c5fd' : '#1e3a8a');
+
+            ctx.fillStyle = bg;
+            ctx.fillRect(bx, by, tw, bh);
+            ctx.strokeStyle = bd;
+            ctx.lineWidth = state.paHoverKey === ev.key ? 1.8 : 1;
+            ctx.strokeRect(bx, by, tw, bh);
+            ctx.fillStyle = fg;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(info.badge, bx + tw / 2, by + bh / 2 + 0.5);
+
+            state.paHitBoxes.push({
+              key: ev.key, kind: 'badge', type: ev.type, label: info.badge, why: ev.why,
+              x1: bx, y1: by, x2: bx + tw, y2: by + bh
+            });
+          }
+
+          // Two-branch scenario projection arrows with Цель 1 / Цель 2 target labels
+          if (pa.projection && endIdx === total && slice.length > 0) {
+            const proj = pa.projection;
+            const lastX = xCenter(slice.length - 1);
+            const availW = (w - padRight) - lastX - 6;
+            if (availW >= 54) {
+              const lastY = yPrice(slice[slice.length - 1].close);
+              const xMid = lastX + availW * 0.42;
+              const xEnd = w - padRight - 8;
+              const clampY = (val) => Math.max(padTop + 16, Math.min(padTop + priceH - 16, yPrice(val)));
+              const yP1 = clampY(proj.primaryTargets.t1.price);
+              const yP2 = clampY(proj.primaryTargets.t2.price);
+              const yA1 = clampY(proj.altTargets.t1.price);
+              const yA2 = clampY(proj.altTargets.t2.price);
+
+              const primColor = proj.dir === 'up' ? '#10b981' : '#ef4444';
+              const altColor = proj.dir === 'up' ? '#f97316' : '#10b981';
+
+              drawPaArrow(lastX + 2, lastY, xEnd, yP2, xMid, yP1, primColor);
+              drawPaArrow(lastX + 2, lastY, xEnd, yA2, xMid, yA1, altColor);
+
+              // Waypoint dots for Цель 1
+              const drawWp = (wx, wy, col) => {
+                ctx.beginPath();
+                ctx.arc(wx, wy, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = col;
+                ctx.fill();
+              };
+              drawWp(xMid, yP1, primColor);
+              drawWp(xMid, yA1, altColor);
+
+              const labelPlaced = [];
+              ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
+              const drawTargetPill = (txt, anchorY, color, hitObj) => {
+                const tw = Math.ceil(ctx.measureText(txt).width + 10);
+                const ph = 16;
+                const pxPill = Math.max(lastX + 4, Math.min(w - padRight - tw - 2, xEnd - tw));
+                let pyPill = Math.max(padTop + 2, Math.min(padTop + priceH - ph - 2, anchorY - ph / 2));
+                const hits = (yy) => labelPlaced.some((r) => !(pxPill + tw + 2 < r.x1 || pxPill - 2 > r.x2 || yy + ph + 2 < r.y1 || yy - 2 > r.y2));
+                if (hits(pyPill)) {
+                  for (let st = 1; st <= 6; st++) {
+                    const up = Math.max(padTop + 2, Math.min(padTop + priceH - ph - 2, pyPill - st * (ph + 2)));
+                    const dn = Math.max(padTop + 2, Math.min(padTop + priceH - ph - 2, pyPill + st * (ph + 2)));
+                    if (!hits(up)) { pyPill = up; break; }
+                    if (!hits(dn)) { pyPill = dn; break; }
+                  }
+                }
+                labelPlaced.push({ x1: pxPill, y1: pyPill, x2: pxPill + tw, y2: pyPill + ph });
+                ctx.fillStyle = isDarkTheme ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.95)';
+                ctx.fillRect(pxPill, pyPill, tw, ph);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = state.paHoverKey === hitObj.key ? 2 : 1.1;
+                ctx.strokeRect(pxPill, pyPill, tw, ph);
+                ctx.fillStyle = color;
+                ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+                ctx.fillText(txt, pxPill + 5, pyPill + ph / 2 + 0.5);
+                state.paHitBoxes.push({ ...hitObj, x1: pxPill, y1: pyPill, x2: pxPill + tw, y2: pyPill + ph });
+              };
+
+              const pT1 = proj.primaryTargets.t1;
+              const pT2 = proj.primaryTargets.t2;
+              const aT1 = proj.altTargets.t1;
+              const aT2 = proj.altTargets.t2;
+              const sPct = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
+
+              // Scenario percentage header pills + Цель 1 / Цель 2 pills
+              drawTargetPill(proj.primaryLabel, yP2 - 14, primColor, { key: 'sc_primary', kind: 'scenario', branch: 'primary', dir: proj.dir, proj, label: proj.primaryLabel });
+              drawTargetPill(`Ц1: ${fmtPrice(pT1.price, dec)} (${sPct(pT1.pct)}) · ${pT1.src}`, yP1, primColor, { key: 'tgt_p1', kind: 'target', titleTag: 'Осн. Цель 1', dir: proj.dir, target: pT1, inv: proj.primaryTargets.invalidation, dec });
+              drawTargetPill(`Ц2: ${fmtPrice(pT2.price, dec)} (${sPct(pT2.pct)}) · ${pT2.src}`, yP2 + 4, primColor, { key: 'tgt_p2', kind: 'target', titleTag: 'Осн. Цель 2', dir: proj.dir, target: pT2, inv: proj.primaryTargets.invalidation, dec });
+
+              const altDir = proj.dir === 'up' ? 'down' : 'up';
+              drawTargetPill(proj.altLabel, yA2 - 14, altColor, { key: 'sc_alt', kind: 'scenario', branch: 'alt', dir: altDir, proj, label: proj.altLabel });
+              drawTargetPill(`Отм. Ц1: ${fmtPrice(aT1.price, dec)} (${sPct(aT1.pct)}) · ${aT1.src}`, yA1, altColor, { key: 'tgt_a1', kind: 'target', titleTag: 'Альт. Цель 1', dir: altDir, target: aT1, inv: proj.altTargets.invalidation, dec });
+              drawTargetPill(`Отм. Ц2: ${fmtPrice(aT2.price, dec)} (${sPct(aT2.pct)}) · ${aT2.src}`, yA2 + 4, altColor, { key: 'tgt_a2', kind: 'target', titleTag: 'Альт. Цель 2', dir: altDir, target: aT2, inv: proj.altTargets.invalidation, dec });
+            }
+          }
+          ctx.restore();
+        }
+
+        // --- Separate Toggleable YTC (Lance Beggs) Layer ---
+        if (state.showYTC && pa && pa.ytc) {
+          const ytc = pa.ytc;
+          const isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light';
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padLeft, padTop, plotW, priceH);
+          ctx.clip();
+
+          // SH / SL Swing points
+          ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+          for (const sw of (ytc.swings || [])) {
+            if (sw.idx < startIdx || sw.idx >= endIdx) continue;
+            const localI = sw.idx - startIdx;
+            const cx = xCenter(localI);
+            const cy = yPrice(sw.price);
+            const isSH = sw.type === 'sh';
+            // Small diamond marker
+            ctx.fillStyle = isSH ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)';
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + (isSH ? -5 : 5));
+            ctx.lineTo(cx + 3.5, cy + (isSH ? -1.5 : 1.5));
+            ctx.lineTo(cx, cy + (isSH ? 2 : -2));
+            ctx.lineTo(cx - 3.5, cy + (isSH ? -1.5 : 1.5));
+            ctx.closePath();
+            ctx.fill();
+
+            const lbl = isSH ? 'SH' : 'SL';
+            const tw = ctx.measureText(lbl).width + 6;
+            const bh = 13;
+            let bx = Math.max(padLeft + 2, Math.min(w - padRight - tw - 2, cx - tw / 2));
+            let by = isSH ? cy - bh - 7 : cy + 7;
+            for (let t = 0; t < 4; t++) {
+              const hit = sharedPlaced.some((r) => !(bx + tw + 2 < r.x1 || bx - 2 > r.x2 || by + bh + 2 < r.y1 || by - 2 > r.y2));
+              if (!hit) break;
+              by += isSH ? -(bh + 2) : (bh + 2);
+            }
+            if (by >= padTop + 1 && by + bh <= padTop + priceH - 1) {
+              sharedPlaced.push({ x1: bx, y1: by, x2: bx + tw, y2: by + bh });
+              ctx.fillStyle = isDarkTheme ? 'rgba(30, 41, 59, 0.88)' : 'rgba(248, 250, 252, 0.92)';
+              ctx.fillRect(bx, by, tw, bh);
+              ctx.strokeStyle = isSH ? '#f43f5e' : '#10b981';
+              ctx.lineWidth = 0.9;
+              ctx.strokeRect(bx, by, tw, bh);
+              ctx.fillStyle = isSH ? '#f43f5e' : '#059669';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText(lbl, bx + tw / 2, by + bh / 2 + 0.5);
+              state.paHitBoxes.push({
+                key: `ytc_${sw.type}_${sw.idx}`, kind: 'badge', type: sw.type, label: lbl,
+                why: `Локальный ${isSH ? 'максимум' : 'минимум'} ${fmtPrice(sw.price, dec)} ₽ (правило 2 свечей слева и справа).`,
+                x1: bx, y1: by, x2: bx + tw, y2: by + bh
+              });
+            }
+          }
+
+          // YTC Setups (TST, BOF, BPB, PB, CPB) neatly dodging PA/Wyckoff badges
+          ctx.font = 'bold 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+          for (const ev of (ytc.events || [])) {
+            if (ev.idx < startIdx || ev.idx >= endIdx) continue;
+            const info = PA_INFO[ev.type];
+            if (!info) continue;
+            const localI = ev.idx - startIdx;
+            const c = slice[localI];
+            const cx = xCenter(localI);
+            const tw = ctx.measureText(info.badge).width + 9;
+            const bh = 16;
+            let bx = Math.max(padLeft + 2, Math.min(w - padRight - tw - 2, cx - tw / 2));
+            let by = ev.side === 'below' ? yPrice(c.low) + 8 : yPrice(c.high) - bh - 8;
+            for (let t = 0; t < 5; t++) {
+              const hit = sharedPlaced.some((r) => !(bx + tw + 2 < r.x1 || bx - 2 > r.x2 || by + bh + 2 < r.y1 || by - 2 > r.y2));
+              if (!hit) break;
+              by += ev.side === 'below' ? (bh + 3) : -(bh + 3);
+            }
+            if (by < padTop + 1 || by + bh > padTop + priceH - 1) continue;
+            sharedPlaced.push({ x1: bx, y1: by, x2: bx + tw, y2: by + bh });
+            ctx.fillStyle = isDarkTheme ? 'rgba(88, 28, 135, 0.90)' : 'rgba(243, 232, 255, 0.96)';
+            ctx.fillRect(bx, by, tw, bh);
+            ctx.strokeStyle = '#a855f7';
+            ctx.lineWidth = state.paHoverKey === ev.key ? 2 : 1;
+            ctx.strokeRect(bx, by, tw, bh);
+            ctx.fillStyle = isDarkTheme ? '#e9d5ff' : '#6b21a8';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(info.badge, bx + tw / 2, by + bh / 2 + 0.5);
+            state.paHitBoxes.push({
+              key: ev.key, kind: 'badge', type: ev.type, label: info.badge, why: ev.why,
+              x1: bx, y1: by, x2: bx + tw, y2: by + bh
+            });
+          }
+
+          // Top-left compact YTC structure & sentiment pill (clickable!)
+          const structTxt = `YTC: ${ytc.structure.label} · ${ytc.sentiment?.cur?.code || 'Mid'} Close`;
+          ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
+          const stW = ctx.measureText(structTxt).width + 12;
+          const stH = 18;
+          const stX = padLeft + 6;
+          const stY = padTop + 6;
+          ctx.fillStyle = isDarkTheme ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.92)';
+          ctx.fillRect(stX, stY, stW, stH);
+          ctx.strokeStyle = '#a855f7';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(stX, stY, stW, stH);
+          ctx.fillStyle = isDarkTheme ? '#d8b4fe' : '#6b21a8';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText(structTxt, stX + 6, stY + stH / 2 + 0.5);
+          state.paHitBoxes.push({
+            key: 'ytc_struct_pill', kind: 'badge', type: 'ytc_struct', label: 'YTC',
+            why: `${ytc.structure.desc} Сентимент свечи: ${ytc.sentiment?.shiftText || '—'}.`,
+            x1: stX, y1: stY, x2: stX + stW, y2: stY + stH
+          });
+
+          // Compact R:R trade plan pill below structure pill (clickable!)
+          if (ytc.plan) {
+            const p = ytc.plan;
+            const planTxt = `План: Стоп ${fmtPrice(p.stop, p.dec)} · Цель ${fmtPrice(p.target, p.dec)} · R:R 1:${p.rr.toFixed(1)}${p.ptvpWarn ? ' · ⚠ ПТВП' : ''}`;
+            const plW = ctx.measureText(planTxt).width + 12;
+            const plY = stY + stH + 4;
+            ctx.fillStyle = p.ptvpWarn
+              ? (isDarkTheme ? 'rgba(120, 53, 15, 0.9)' : 'rgba(254, 243, 199, 0.95)')
+              : (isDarkTheme ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.92)');
+            ctx.fillRect(stX, plY, plW, stH);
+            ctx.strokeStyle = p.ptvpWarn ? '#f59e0b' : '#10b981';
+            ctx.strokeRect(stX, plY, plW, stH);
+            ctx.fillStyle = p.ptvpWarn
+              ? (isDarkTheme ? '#fde68a' : '#92400e')
+              : (isDarkTheme ? '#6ee7b7' : '#065f46');
+            ctx.fillText(planTxt, stX + 6, plY + stH / 2 + 0.5);
+            state.paHitBoxes.push({
+              key: 'ytc_plan_pill', kind: 'badge', type: p.ptvpWarn ? 'ptvp' : 'ytc_plan', label: p.ptvpWarn ? 'ПТВП' : 'R:R',
+              why: `Stop → Target → R:R → Entry: Вход ~${fmtPrice(p.entry, p.dec)} ₽, Стоп ${fmtPrice(p.stop, p.dec)} ₽, Цель ${fmtPrice(p.target, p.dec)} ₽, R:R = 1:${p.rr.toFixed(2)} (${p.quality}).${ytc.ptvp ? ' ' + ytc.ptvp.why : ''}`,
+              x1: stX, y1: plY, x2: stX + plW, y2: plY + stH
+            });
+          }
+
+          ctx.restore();
+        }
+
         // Volume Histogram
         for (let i = 0; i < slice.length; i++) {
           const c = slice[i];
@@ -4485,35 +6206,192 @@
           ctx.fillText(fmtPrice(curPrice, dec), w - padRight + 6, yCur + 0.5);
         }
 
-        // Ruler / Measure Box
+        // Ruler / Measure Box — SL/TP (Risk/Reward) with Future-Space Extrapolation
         if (state.view.ruler) {
           const r = state.view.ruler;
+          const K = Math.max(0.5, Number(state.rulerRR) || 2);
+          const entryPrice = r.price1;
+          const tpPrice = r.price2;
+          const deltaTP = tpPrice - entryPrice;
+          const isLong = deltaTP >= 0;
+          const absTP = Math.abs(deltaTP);
+          const absSL = absTP / K;
+          const slPrice = isLong ? (entryPrice - absSL) : (entryPrice + absSL);
+          const deltaSL = slPrice - entryPrice;
+          const pctTP = entryPrice !== 0 ? (deltaTP / entryPrice) * 100 : 0;
+          const pctSL = entryPrice !== 0 ? (deltaSL / entryPrice) * 100 : 0;
+
           const x1 = xCenter(r.idx1 - startIdx);
           const x2 = xCenter(r.idx2 - startIdx);
-          const y1 = yPrice(r.price1);
-          const y2 = yPrice(r.price2);
-          const rx = Math.min(x1, x2), ry = Math.min(y1, y2);
-          const rw = Math.abs(x2 - x1), rh = Math.abs(y2 - y1);
-          ctx.fillStyle = pal.rulerFill;
-          ctx.fillRect(rx, ry, rw, rh);
-          ctx.strokeStyle = pal.rulerStroke; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
-          ctx.strokeRect(rx, ry, rw, rh);
+          const yEntry = yPrice(entryPrice);
+          const yTP = yPrice(tpPrice);
+          const ySL = yPrice(slPrice);
+
+          const rx = Math.round(Math.min(x1, x2)) + 0.5;
+          const rw = Math.max(2, Math.round(Math.abs(x2 - x1)));
+          const isDarkRuler = document.documentElement.getAttribute('data-theme') !== 'light';
+
+          // Clip TP/SL zones, entry line, diagonal, and anchors cleanly inside plot area
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padLeft, padTop, plotW, priceH);
+          ctx.clip();
+
+          // TP Zone (Green)
+          const tpTop = Math.min(yEntry, yTP);
+          const tpH = Math.max(1, Math.abs(yTP - yEntry));
+          ctx.fillStyle = isDarkRuler ? 'rgba(16, 185, 129, 0.16)' : 'rgba(16, 185, 129, 0.13)';
+          ctx.fillRect(rx, tpTop, rw, tpH);
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(rx, Math.round(yTP) + 0.5);
+          ctx.lineTo(rx + rw, Math.round(yTP) + 0.5);
+          ctx.stroke();
+
+          // SL Zone (Red)
+          const slTop = Math.min(yEntry, ySL);
+          const slH = Math.max(1, Math.abs(ySL - yEntry));
+          ctx.fillStyle = isDarkRuler ? 'rgba(239, 68, 68, 0.16)' : 'rgba(239, 68, 68, 0.13)';
+          ctx.fillRect(rx, slTop, rw, slH);
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(rx, Math.round(ySL) + 0.5);
+          ctx.lineTo(rx + rw, Math.round(ySL) + 0.5);
+          ctx.stroke();
+
+          // Outer dashed frame around combined SL..TP box
+          const boxTop = Math.round(Math.min(yTP, ySL, yEntry)) + 0.5;
+          const boxBot = Math.round(Math.max(yTP, ySL, yEntry)) + 0.5;
+          ctx.strokeStyle = isDarkRuler ? 'rgba(148, 163, 184, 0.55)' : 'rgba(71, 85, 105, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(rx, boxTop, rw, Math.max(1, boxBot - boxTop));
           ctx.setLineDash([]);
 
-          const delta = r.price2 - r.price1;
-          const pct = r.price1 !== 0 ? (delta / r.price1) * 100 : 0;
+          // Entry horizontal line (0)
+          ctx.strokeStyle = isDarkRuler ? '#e2e8f0' : '#0f172a';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(rx, Math.round(yEntry) + 0.5);
+          ctx.lineTo(rx + rw, Math.round(yEntry) + 0.5);
+          ctx.stroke();
+
+          // Diagonal line from Entry start to TP end
+          ctx.strokeStyle = isLong ? '#10b981' : '#ef4444';
+          ctx.lineWidth = 1.35;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(x1, yEntry);
+          ctx.lineTo(x2, yTP);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Start & End anchor dots
+          const drawAnchor = (ax, ay, col) => {
+            ctx.beginPath();
+            ctx.arc(ax, ay, 4, 0, Math.PI * 2);
+            ctx.fillStyle = isDarkRuler ? '#0f172a' : '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = col;
+            ctx.stroke();
+          };
+          drawAnchor(x1, yEntry, isDarkRuler ? '#e2e8f0' : '#0f172a');
+          drawAnchor(x2, yTP, isLong ? '#10b981' : '#ef4444');
+          ctx.restore();
+
+          // Time / Bars extrapolation (handles future slots beyond last loaded candle cleanly)
           const bars = Math.abs(r.idx2 - r.idx1);
-          const sign = delta > 0 ? '+' : '';
-          const txt = `${sign}${fmtPrice(delta, dec)} (${sign}${pct.toFixed(2)}%) · ${bars} бар.`;
-          ctx.font = 'bold 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-          const tw = ctx.measureText(txt).width + 14;
-          const bx = Math.max(padLeft + 4, Math.min(w - padRight - tw - 4, rx + rw / 2 - tw / 2));
-          const by = Math.max(padTop + 4, ry - 28);
-          ctx.fillStyle = pal.hoverTagBg;
-          ctx.fillRect(bx, by, tw, 24);
-          ctx.fillStyle = pal.hoverTagText;
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.fillText(txt, bx + 7, by + 12.5);
+          const maxIdx = Math.max(r.idx1, r.idx2);
+          const futureBars = Math.max(0, maxIdx - (total - 1));
+          const tfSec = (TF_CONFIG[state.tf] && TF_CONFIG[state.tf].sec) ? TF_CONFIG[state.tf].sec : 600;
+          const getBarTs = (idx) => {
+            if (idx >= 0 && idx < total) {
+              const t = Date.parse(String(candles[idx].time || '').replace(' ', 'T'));
+              if (isFinite(t)) return t;
+            }
+            const lastT = total > 0 ? Date.parse(String(candles[total - 1].time || '').replace(' ', 'T')) : NaN;
+            if (isFinite(lastT)) return lastT + (idx - (total - 1)) * tfSec * 1000;
+            return NaN;
+          };
+          const fmtShortDt = (ms) => {
+            if (!isFinite(ms)) return '';
+            const d = new Date(ms);
+            const pad2 = (v) => String(v).padStart(2, '0');
+            return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+          };
+          let timeMeta = `${bars} бар.`;
+          if (futureBars > 0) {
+            const projMs = getBarTs(maxIdx);
+            const dtTxt = fmtShortDt(projMs);
+            timeMeta = `${bars} бар. (+${futureBars} прогн.${dtTxt ? ' · ~' + dtTxt : ''})`;
+          } else if (bars > 0) {
+            const tA = getBarTs(Math.min(r.idx1, r.idx2));
+            const tB = getBarTs(maxIdx);
+            if (isFinite(tA) && isFinite(tB) && tB > tA) {
+              const mins = Math.round((tB - tA) / 60000);
+              if (mins >= 1440) {
+                const dd = Math.floor(mins / 1440);
+                const hh = Math.floor((mins % 1440) / 60);
+                timeMeta += hh > 0 ? ` · ${dd}д ${hh}ч` : ` · ${dd}д`;
+              } else if (mins >= 60) {
+                const hh = Math.floor(mins / 60);
+                const mm = mins % 60;
+                timeMeta += mm > 0 ? ` · ${hh}ч ${mm}м` : ` · ${hh}ч`;
+              } else if (mins > 0) {
+                timeMeta += ` · ${mins}м`;
+              }
+            }
+          }
+
+          // Compact non-overlapping pills clamped strictly inside plot bounds
+          const rrLabel = Number.isInteger(K) ? `1:${K}` : `1:${K.toFixed(1)}`;
+          const sTP = deltaTP >= 0 ? '+' : '';
+          const sSL = deltaSL >= 0 ? '+' : '';
+          const tpTxt = `TP ${fmtPrice(tpPrice, dec)} (${sTP}${fmtPrice(deltaTP, dec)}, ${sTP}${pctTP.toFixed(2)}%)`;
+          const enTxt = `Entry ${fmtPrice(entryPrice, dec)} · ${isLong ? 'Лонг' : 'Шорт'} ${rrLabel}`;
+          const slTxt = `SL ${fmtPrice(slPrice, dec)} (${sSL}${fmtPrice(deltaSL, dec)}, ${sSL}${pctSL.toFixed(2)}%)`;
+
+          const clampedLeft = Math.max(padLeft + 4, Math.min(w - padRight - 140, rx));
+          const pillPlaced = [];
+          const drawRulerPill = (txt, targetY, borderCol, textCol, alignCenter) => {
+            ctx.font = 'bold 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+            const ph = 18;
+            const pw = Math.ceil(ctx.measureText(txt).width + 12);
+            const anchorMid = Math.max(padLeft + pw / 2 + 4, Math.min(w - padRight - pw / 2 - 4, rx + rw / 2));
+            let pxP = alignCenter ? (anchorMid - pw / 2) : clampedLeft;
+            pxP = Math.round(Math.max(padLeft + 4, Math.min(w - padRight - pw - 4, pxP))) + 0.5;
+            let pyP = Math.round(Math.max(padTop + 4, Math.min(padTop + priceH - ph - 4, targetY - ph / 2))) + 0.5;
+            const collides = (cy) => pillPlaced.some((p) => !(pxP + pw + 2 < p.x1 || pxP - 2 > p.x2 || cy + ph + 2 < p.y1 || cy - 2 > p.y2));
+            if (collides(pyP)) {
+              const base = pyP;
+              const dirs = targetY >= yEntry ? [-1, 1] : [1, -1];
+              let found = false;
+              for (let step = 1; step <= 8 && !found; step++) {
+                for (const d of dirs) {
+                  const cand = Math.round(Math.max(padTop + 4, Math.min(padTop + priceH - ph - 4, base + d * step * (ph + 3)))) + 0.5;
+                  if (!collides(cand)) { pyP = cand; found = true; break; }
+                }
+              }
+            }
+            pillPlaced.push({ x1: pxP, y1: pyP, x2: pxP + pw, y2: pyP + ph });
+            ctx.fillStyle = isDarkRuler ? 'rgba(15, 23, 42, 0.94)' : 'rgba(255, 255, 255, 0.96)';
+            ctx.fillRect(pxP, pyP, pw, ph);
+            ctx.strokeStyle = borderCol;
+            ctx.lineWidth = 1.1;
+            ctx.strokeRect(pxP, pyP, pw, ph);
+            ctx.fillStyle = textCol;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(txt, pxP + 6, pyP + ph / 2 + 0.5);
+          };
+
+          drawRulerPill(enTxt, yEntry, isDarkRuler ? '#cbd5e1' : '#334155', isDarkRuler ? '#f8fafc' : '#0f172a', true);
+          drawRulerPill(tpTxt, isLong ? (yTP - 12) : (yTP + 12), '#10b981', isDarkRuler ? '#6ee7b7' : '#047857', true);
+          drawRulerPill(slTxt, isLong ? (ySL + 12) : (ySL - 12), '#ef4444', isDarkRuler ? '#fca5a5' : '#b91c1c', true);
+          drawRulerPill(timeMeta, isLong ? (ySL - 14) : (yTP - 14), isDarkRuler ? '#64748b' : '#94a3b8', isDarkRuler ? '#cbd5e1' : '#334155', true);
         }
 
         // Crosshair & OHLCV Tooltip
@@ -4805,7 +6683,10 @@
         });
         els.fsAutoScaleBtn.classList.toggle('active', state.view.autoY);
         els.fsVwapBtn.classList.toggle('active', state.showVwap);
+        if (els.fsPABtn) els.fsPABtn.classList.toggle('active', state.showPA);
+        if (els.fsYTCBtn) els.fsYTCBtn.classList.toggle('active', state.showYTC);
         els.fsRulerBtn.classList.toggle('active', state.rulerMode);
+        if (els.fsRulerRRSelect) els.fsRulerRRSelect.value = String(state.rulerRR);
         els.fsActionsBtn.classList.toggle('active', state.showActions);
         const isLandscape = window.innerWidth > window.innerHeight;
         const railVisible = isLandscape ? !state.fsZonesCollapsed : state.fsZonesOpen;
@@ -4915,6 +6796,10 @@
         els.showBrokenChk.checked = state.showBroken; els.chipBroken.classList.toggle('on', state.showBroken);
         els.showSmaChk.checked = state.showSma; els.chipSma.classList.toggle('on', state.showSma);
         els.showVwapChk.checked = state.showVwap; els.chipVwap.classList.toggle('on', state.showVwap);
+        if (els.showPAChk) { els.showPAChk.checked = state.showPA; els.chipPA.classList.toggle('on', state.showPA); }
+        if (els.showYTCChk) { els.showYTCChk.checked = state.showYTC; els.chipYTC.classList.toggle('on', state.showYTC); }
+        if (els.rulerRRSelect) els.rulerRRSelect.value = String(state.rulerRR);
+        if (els.fsRulerRRSelect) els.fsRulerRRSelect.value = String(state.rulerRR);
         els.showActionsChk.checked = state.showActions; els.chipActions.classList.toggle('on', state.showActions);
         els.soundChk.checked = state.soundEnabled; els.chipSound.classList.toggle('on', state.soundEnabled);
         if (els.proxyEnabledChk) {
@@ -5033,6 +6918,8 @@
       els.showBrokenChk.addEventListener('change', () => { state.showBroken = els.showBrokenChk.checked; els.chipBroken.classList.toggle('on', state.showBroken); saveSettings(); renderZones(); drawChart(); });
       els.showSmaChk.addEventListener('change', () => { state.showSma = els.showSmaChk.checked; els.chipSma.classList.toggle('on', state.showSma); saveSettings(); drawChart(); });
       els.showVwapChk.addEventListener('change', () => { state.showVwap = els.showVwapChk.checked; els.chipVwap.classList.toggle('on', state.showVwap); saveSettings(); drawChart(); });
+      if (els.showPAChk) els.showPAChk.addEventListener('change', () => { state.showPA = els.showPAChk.checked; els.chipPA.classList.toggle('on', state.showPA); if (!state.showPA && !state.showYTC) hidePaPopup(true); saveSettings(); syncFsControls(); drawChart(); });
+      if (els.showYTCChk) els.showYTCChk.addEventListener('change', () => { state.showYTC = els.showYTCChk.checked; els.chipYTC.classList.toggle('on', state.showYTC); if (!state.showPA && !state.showYTC) hidePaPopup(true); saveSettings(); syncFsControls(); drawChart(); });
       els.showActionsChk.addEventListener('change', () => { state.showActions = els.showActionsChk.checked; els.chipActions.classList.toggle('on', state.showActions); saveSettings(); drawChart(); });
       els.soundChk.addEventListener('change', () => { state.soundEnabled = els.soundChk.checked; els.chipSound.classList.toggle('on', state.soundEnabled); saveSettings(); if (state.soundEnabled) playAlertTone('spike'); });
       els.withTurnoverChk.addEventListener('change', () => { state.withTurnoverOnly = els.withTurnoverChk.checked; els.chipWithTurnover.classList.toggle('on', state.withTurnoverOnly); saveSettings(); renderScreener(); });
@@ -5088,6 +6975,20 @@
         els.chipVwap.classList.toggle('on', state.showVwap);
         saveSettings(); syncFsControls(); drawChart();
       });
+      if (els.fsPABtn) els.fsPABtn.addEventListener('click', () => {
+        state.showPA = !state.showPA;
+        if (els.showPAChk) els.showPAChk.checked = state.showPA;
+        if (els.chipPA) els.chipPA.classList.toggle('on', state.showPA);
+        if (!state.showPA && !state.showYTC) hidePaPopup(true);
+        saveSettings(); syncFsControls(); drawChart();
+      });
+      if (els.fsYTCBtn) els.fsYTCBtn.addEventListener('click', () => {
+        state.showYTC = !state.showYTC;
+        if (els.showYTCChk) els.showYTCChk.checked = state.showYTC;
+        if (els.chipYTC) els.chipYTC.classList.toggle('on', state.showYTC);
+        if (!state.showPA && !state.showYTC) hidePaPopup(true);
+        saveSettings(); syncFsControls(); drawChart();
+      });
       els.fsActionsBtn.addEventListener('click', () => {
         state.showActions = !state.showActions;
         els.showActionsChk.checked = state.showActions;
@@ -5112,6 +7013,62 @@
         requestAnimationFrame(() => drawChart());
         setTimeout(drawChart, 40);
       });
+      function buildLivePaYtcScenarioCard() {
+        const entry = state.candleCache.get(cacheKey(state.activeSecid));
+        if (!entry || !entry.candles.length) return '';
+        const pa = getPaAnalysisCached(entry.candles, entry.zones.filter((z) => state.showBroken || !z.broken));
+        if (!pa || !pa.projection) return '';
+        const pr = pa.projection;
+        const ytc = pa.ytc;
+        const bullPct = pr.dir === 'up' ? pr.primaryProb : pr.altProb;
+        const bearPct = 100 - bullPct;
+        const planHtml = (ytc && ytc.plan) ? `
+          <div class="ytc-plan-grid">
+            <div class="ytc-plan-kv"><span>Структура:</span> <strong>${escapeHtml(ytc.structure.label)}</strong></div>
+            <div class="ytc-plan-kv"><span>Сентимент:</span> <strong>${escapeHtml(ytc.sentiment?.cur?.code || 'Mid')} Close</strong></div>
+            <div class="ytc-plan-kv"><span>Стоп (Stop):</span> <strong>${fmtPrice(ytc.plan.stop, ytc.plan.dec)} ₽</strong></div>
+            <div class="ytc-plan-kv"><span>Цель (Target):</span> <strong>${fmtPrice(ytc.plan.target, ytc.plan.dec)} ₽</strong></div>
+            <div class="ytc-plan-kv"><span>Риск/Прибыль:</span> <strong>R:R 1:${ytc.plan.rr.toFixed(1)}</strong></div>
+            <div class="ytc-plan-kv"><span>Ориентир:</span> <strong>${escapeHtml(ytc.plan.setupLabel)}</strong></div>
+          </div>
+          ${ytc.ptvp ? `<div class="ytc-warn-line">⚠ <strong>ПТВП:</strong> ${escapeHtml(ytc.ptvp.why)}</div>` : ''}
+        ` : '';
+        return `
+          <div class="ytc-plan-card">
+            <div class="ytc-plan-head">
+              <span>Вероятность (PA/Вайкофф + YTC)</span>
+              <span>${pr.primaryProb}% / ${pr.altProb}%</span>
+            </div>
+            <div class="ytc-prob-bar">
+              <div class="ytc-prob-seg-bull" style="width:${bullPct}%;"></div>
+              <div class="ytc-prob-seg-bear" style="width:${bearPct}%;"></div>
+            </div>
+            <div class="pa-target-box">
+              <div class="pa-target-head ${pr.dir === 'up' ? 'bull' : 'bear'}">
+                <span>Основной: ${pr.dir === 'up' ? 'Вверх ↑' : 'Вниз ↓'}</span>
+                <span>${pr.primaryProb}%</span>
+              </div>
+              <div class="pa-target-row"><span><strong>Цель 1:</strong> ${fmtPrice(pr.primaryTargets.t1.price, pr.dec)} ₽ (${pr.primaryTargets.t1.pct >= 0 ? '+' : ''}${pr.primaryTargets.t1.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.primaryTargets.t1.src)}</span></div>
+              <div class="pa-target-row"><span><strong>Цель 2:</strong> ${fmtPrice(pr.primaryTargets.t2.price, pr.dec)} ₽ (${pr.primaryTargets.t2.pct >= 0 ? '+' : ''}${pr.primaryTargets.t2.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.primaryTargets.t2.src)}</span></div>
+              <div class="pa-target-inv"><strong>Отмена / SL:</strong> ${escapeHtml(pr.primaryTargets.invalidation.note)}</div>
+            </div>
+            <div class="pa-target-box">
+              <div class="pa-target-head ${pr.dir === 'up' ? 'bear' : 'bull'}">
+                <span>Альтернатива: ${pr.dir === 'up' ? 'Вниз ↓' : 'Вверх ↑'}</span>
+                <span>${pr.altProb}%</span>
+              </div>
+              <div class="pa-target-row"><span><strong>Цель 1:</strong> ${fmtPrice(pr.altTargets.t1.price, pr.dec)} ₽ (${pr.altTargets.t1.pct >= 0 ? '+' : ''}${pr.altTargets.t1.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.altTargets.t1.src)}</span></div>
+              <div class="pa-target-row"><span><strong>Цель 2:</strong> ${fmtPrice(pr.altTargets.t2.price, pr.dec)} ₽ (${pr.altTargets.t2.pct >= 0 ? '+' : ''}${pr.altTargets.t2.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.altTargets.t2.src)}</span></div>
+              <div class="pa-target-inv"><strong>Отмена / SL:</strong> ${escapeHtml(pr.altTargets.invalidation.note)}</div>
+            </div>
+            <div class="pa-factor-list" style="margin-top:6px;">
+              ${pr.factors.map((f) => `<div class="pa-factor-row"><span>${escapeHtml(f.text)}</span><span class="pa-factor-val ${f.cls}">${escapeHtml(f.val)}</span></div>`).join('')}
+            </div>
+            ${planHtml}
+          </div>
+        `;
+      }
+
       function renderScenariosPane() {
         if (!els.fsScenariosPicker || !els.fsScenariosBody) return;
         const entry = state.candleCache.get(cacheKey(state.activeSecid));
@@ -5129,7 +7086,7 @@
 
         if (!items.length) {
           els.fsScenariosPicker.innerHTML = '';
-          els.fsScenariosBody.innerHTML = `<div class="empty-state">Загрузите данные графика, чтобы увидеть подробные 4-шаговые сценарии по событиям и зонам POI.</div>`;
+          els.fsScenariosBody.innerHTML = `${buildLivePaYtcScenarioCard()}<div class="empty-state">Загрузите данные графика, чтобы увидеть подробные 4-шаговые сценарии по событиям и зонам POI.</div>`;
           return;
         }
 
@@ -5163,7 +7120,7 @@
         if (cur.type === 'alert') {
           const a = cur.data;
           const tone = a.kind === 'break' ? 'tone-warn' : a.kind === 'enter' ? 'tone-bull' : 'tone-warn';
-          els.fsScenariosBody.innerHTML = `
+          els.fsScenariosBody.innerHTML = `${buildLivePaYtcScenarioCard()}
             <div class="scen-card ${tone}">
               <div class="scen-card-title">${a.secid} · ${a.title}</div>
               <div class="scen-card-sub">${a.detail} · ${a.time}</div>
@@ -5186,7 +7143,7 @@
           const dec = getDecimals(state.activeSecid, z.mid || 100);
           const rec = z.rec || getZoneRecommendation(z, zones, null);
           const distSign = z.distPct > 0 ? '+' : '';
-          els.fsScenariosBody.innerHTML = `
+          els.fsScenariosBody.innerHTML = `${buildLivePaYtcScenarioCard()}
             <div class="scen-card tone-${rec.tone}">
               <div class="scen-card-title">→ ${rec.short}</div>
               <div class="scen-card-sub">${fmtPrice(z.low, dec)}–${fmtPrice(z.high, dec)} ${unit} (${distSign}${z.distPct.toFixed(2)}%) · Пик ${z.maxRatio.toFixed(1)}× · Касаний: ${z.touches}</div>
@@ -5219,6 +7176,17 @@
         });
       });
       els.rulerBtn.addEventListener('click', () => setRulerMode(!state.rulerMode));
+      function applyRulerRR(val) {
+        const num = Number(val);
+        if (!isFinite(num) || num < 0.5 || num > 10) return;
+        state.rulerRR = num;
+        if (els.rulerRRSelect) els.rulerRRSelect.value = String(num);
+        if (els.fsRulerRRSelect) els.fsRulerRRSelect.value = String(num);
+        saveSettings();
+        if (state.view.ruler) drawChart();
+      }
+      if (els.rulerRRSelect) els.rulerRRSelect.addEventListener('change', () => applyRulerRR(els.rulerRRSelect.value));
+      if (els.fsRulerRRSelect) els.fsRulerRRSelect.addEventListener('change', () => applyRulerRR(els.fsRulerRRSelect.value));
       els.autoScaleBtn.addEventListener('click', () => {
         state.view.autoY = true; state.view.manualPMin = null; state.view.manualPMax = null;
         els.autoScaleBtn.classList.add('active'); drawChart();
@@ -5252,17 +7220,29 @@
         const entry = state.candleCache.get(cacheKey(state.activeSecid));
         if (!entry || !entry.candles.length) return null;
         const rect = els.chartStage.getBoundingClientRect();
-        const { padLeft, padTop, plotW, priceH } = getChartLayout(rect.width, rect.height);
+        const g = state.view.lastChartGeom;
+        const fallback = getChartLayout(rect.width, rect.height);
+        const padLeft = g ? g.padLeft : fallback.padLeft;
+        const padTop = g ? g.padTop : fallback.padTop;
+        const plotW = g ? g.plotW : fallback.plotW;
+        const priceH = g ? g.priceH : fallback.priceH;
+        const total = entry.candles.length;
+        const startIdx = g ? g.startIdx : Math.max(0, total - Math.max(16, Math.min(total, Math.round(state.view.visibleCount))));
+        const sliceLen = g ? g.sliceLen : Math.max(1, total - startIdx);
+        const barStep = g ? g.barStep : Math.max(1, plotW / Math.max(1, sliceLen));
+        const pMin = g ? g.pMin : state.view.lastPMin;
+        const pMax = g ? g.pMax : state.view.lastPMax;
+
         const px = clientX - rect.left;
         const py = clientY - rect.top;
-        const total = entry.candles.length;
-        const vis = Math.max(16, Math.min(total, Math.round(state.view.visibleCount)));
-        const endIdx = total - Math.round(state.view.offset);
-        const startIdx = Math.max(0, endIdx - vis);
-        const localIdx = Math.max(0, Math.min(vis - 1, Math.floor(((px - padLeft) / Math.max(1, plotW)) * vis)));
-        const priceRange = Math.max(1e-8, state.view.lastPMax - state.view.lastPMin);
-        const price = state.view.lastPMin + (1 - (py - padTop) / Math.max(1, priceH)) * priceRange;
-        return { idx: startIdx + localIdx, price, px, py, rect };
+        const clampedPy = Math.max(padTop, Math.min(padTop + priceH, py));
+        const rawLocal = Math.floor((px - padLeft) / Math.max(1e-6, barStep));
+        const maxVisibleLocal = Math.max(0, Math.floor((plotW - 1) / Math.max(1e-6, barStep)));
+        const localIdx = Math.max(0, Math.min(maxVisibleLocal, rawLocal));
+        const idx = Math.max(0, startIdx + localIdx);
+        const priceRange = Math.max(1e-8, pMax - pMin);
+        const price = pMin + (1 - (clampedPy - padTop) / Math.max(1, priceH)) * priceRange;
+        return { idx, price, px, py: clampedPy, rect };
       }
 
       // Pointer + Touch Pinch-to-Zoom + Right Price Axis Scaling + Ruler
@@ -5340,9 +7320,23 @@
         state.view.isHovering = true;
 
         if (!state.view.isDragging) {
-          els.chartStage.style.cursor = state.view.pointerX > rect.width - padRight
-            ? 'ns-resize'
-            : (state.rulerMode ? 'cell' : 'crosshair');
+          const paHit = ((state.showPA || state.showYTC) && e.pointerType === 'mouse' && !e.target.closest('.chart-pa-popup'))
+            ? hitTestPa(state.view.pointerX, state.view.pointerY)
+            : null;
+          if (paHit) {
+            els.chartStage.style.cursor = 'pointer';
+            if (!state.paPinned && state.paHoverKey !== paHit.key) {
+              state.paHoverKey = paHit.key;
+              showPaPopup(paHit, state.view.pointerX, state.view.pointerY, false);
+            }
+          } else {
+            els.chartStage.style.cursor = state.view.pointerX > rect.width - padRight
+              ? 'ns-resize'
+              : (state.rulerMode ? 'cell' : 'crosshair');
+            if (!state.paPinned && state.paHoverKey && !e.target.closest('.chart-pa-popup')) {
+              hidePaPopup(false);
+            }
+          }
           drawChart();
           return;
         }
@@ -5388,11 +7382,22 @@
         state.view.dragMode = 'none';
         els.chartStage.style.cursor = state.rulerMode ? 'cell' : 'crosshair';
 
-        // Clean tap/click on a POI zone label or band opens the floating scenario popup
-        if (wasSingle && wasPan && movedDist < 6 && !e.target.closest('.chart-zone-popup') && !e.target.closest('.fs-zones-drawer')) {
+        // Clean tap/click on a PA/Wyckoff badge, TR label, scenario pill, or POI zone opens its popup
+        if (wasSingle && wasPan && movedDist < 6 && !e.target.closest('.chart-zone-popup') && !e.target.closest('.chart-pa-popup') && !e.target.closest('.fs-zones-drawer')) {
           const rect = els.chartStage.getBoundingClientRect();
           const px = e.clientX - rect.left;
           const py = e.clientY - rect.top;
+          if (state.showPA || state.showYTC) {
+            const paTap = hitTestPa(px, py);
+            if (paTap) {
+              state.popupZoneId = null;
+              renderZonePopup();
+              showPaPopup(paTap, px, py, true);
+              drawChart();
+              return;
+            }
+          }
+          if (state.activePaHit) hidePaPopup(true);
           let hit = null;
           for (let i = state.zoneHitBoxes.length - 1; i >= 0; i--) {
             const b = state.zoneHitBoxes[i];

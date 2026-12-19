@@ -1257,6 +1257,29 @@
     .pa-target-src { color: var(--text-muted, var(--muted)); font-size: 10.5px; }
     .pa-target-inv { margin-top: 3px; padding-top: 3px; border-top: 1px dashed var(--border); font-size: 10.8px; color: var(--text-muted, var(--muted)); }
 
+    
+    /* --- SMC / Smart Money Layer & 3-Scenario Focus Chips --- */
+    .pa-pop-badge.smc { background: rgba(20, 184, 166, 0.18); color: #14b8a6; border: 1px solid rgba(20, 184, 166, 0.45); }
+    .pa-badge-sample.smc { background: rgba(20, 184, 166, 0.18); color: #14b8a6; border: 1px solid rgba(20, 184, 166, 0.45); }
+    .smc-focus-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 6px; }
+    .smc-focus-chip {
+      padding: 3px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted, var(--muted));
+      cursor: pointer; line-height: 1.2;
+    }
+    .smc-focus-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .smc-prob-seg-bounce { background: #10b981; }
+    .smc-prob-seg-breakout { background: #3b82f6; }
+    .smc-prob-seg-fakeout { background: #f59e0b; }
+    .smc-scen-item {
+      margin-top: 5px; padding: 6px 8px; border-radius: 7px;
+      border: 1px solid var(--border); background: rgba(148, 163, 184, 0.06);
+      font-size: 11.4px; line-height: 1.38; cursor: pointer;
+    }
+    .smc-scen-item.primary { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+    .smc-scen-item.focused { box-shadow: 0 0 0 1.5px var(--accent); }
+    .smc-scen-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 2px; }
+
     /* --- YTC (Lance Beggs) Overlay & Live Pattern Probability Card --- */
     .pa-pop-badge.ytc { background: rgba(168, 85, 247, 0.18); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.45); }
     .pa-pop-badge.warn { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.45); }
@@ -1654,6 +1677,13 @@
           <button type="button" class="help-dot" aria-label="Справка: YTC (Беггс)"
             data-tip-title="YTC (Ланс Беггс)"
             data-tip="Отдельный слой: точки свинга SH/SL, структура рынка (тренд или боковик по правилу 4 точек), 5 сетапов (TST, BOF, BPB, PB, CPB), сентимент закрытия свечей и план Stop → Target → R:R → Entry с предупреждением ПТВП. Подписи разводятся со слоем PA / Вайкофф.">?</button>
+          <label class="toggle-chip on" id="chipSMC" title="След крупного игрока (SMC): ABS (поглощение), LSW (сбор ликвидности), CHoCH/BOS (слом/продолжение структуры), FVG (дисбаланс)">
+            <input type="checkbox" id="showSMCChk" checked />
+            Крупный игрок
+          </label>
+          <button type="button" class="help-dot" aria-label="Справка: Крупный игрок (SMC)"
+            data-tip-title="Крупный игрок / SMC"
+            data-tip="Отдельный слой формаций крупного игрока: ABS (поглощение объёмом), LSW (сбор стопов/ликвидности), CHoCH/BOS (смена характера / пробой структуры) и FVG (импульсный дисбаланс). Нажмите на любую метку или зону, чтобы узнать логику крупного игрока.">?</button>
           <button id="rulerBtn" class="btn btn-xs" title="Режим линейки (также Shift + перетаскивание)">📏 Линейка</button>
           <select id="rulerRRSelect" class="ruler-rr-select" aria-label="Пропорция SL:TP" title="Пропорция SL:TP (1:2 означает, что цель TP в 2 раза больше стопа SL)">
             <option value="1">1:1</option>
@@ -1713,6 +1743,7 @@
         <button type="button" id="fsVwapBtn" class="fs-btn active" title="Показать/скрыть VWAP">VWAP</button>
         <button type="button" id="fsPABtn" class="fs-btn active" title="Показать/скрыть PA, Вайкофф и сценарии">PA / Вайкофф</button>
         <button type="button" id="fsYTCBtn" class="fs-btn active" title="Показать/скрыть слой YTC (Беггс)">YTC (Беггс)</button>
+        <button type="button" id="fsSMCBtn" class="fs-btn active" title="Показать/скрыть слой Крупный игрок (SMC)">SMC</button>
         <button type="button" id="fsRulerBtn" class="fs-btn" title="Линейка">📏</button>
         <select id="fsRulerRRSelect" class="fs-ruler-rr-select" aria-label="Пропорция SL:TP" title="Пропорция SL:TP (1:2 означает, что цель TP в 2 раза больше стопа SL)">
           <option value="1">1:1</option>
@@ -1937,6 +1968,7 @@
         <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="calcs">Как работают расчёты</button>
         <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="pa">PA и Вайкофф</button>
         <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="ytc">YTC (Беггс)</button>
+        <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="smc">Крупный игрок (SMC)</button>
       </div>
       <div class="modal-body">
         <!-- Tab 1: Glossary -->
@@ -2159,6 +2191,45 @@
             <p>Обе ветки сценария (основной + альтернатива) всегда дают в сумме ровно <strong>100%</strong>, а основной честно ограничен диапазоном <strong>35%–78%</strong>. Старт от <strong>50%</strong>, дальше прозрачно суммируются: активные паттерны <strong>PA/Вайкофф</strong> (Pin, Погл., ЛП, Spring/UT, SOS/SOW, ST), сетапы <strong>YTC</strong> (TST, BOF, BPB, PB, CPB), <strong>сентимент закрытия</strong>, <strong>структура SH/SL и VWAP</strong>, <strong>сила объёма</strong>, <strong>свежесть POI</strong> и штраф за <strong>ПТВП</strong>. Точный вклад каждого фактора показан в карточке сценария на графике и во вкладке <strong>«Сценарии»</strong>.</p>
           </div>
         </div>
+
+        <!-- Tab 6: Smart Money / Large Player Beginner Theory -->
+        <div class="help-panel" data-help-panel="smc">
+          <div class="disclaimer-bar">
+            <strong>Логика крупного игрока:</strong> большой капитал нельзя купить или продать одной кнопкой — это мгновенно сдвинет цену против себя. Поэтому крупные участники ищут <strong>ликвидность</strong> (стопы толпы), молча <strong>поглощают</strong> встречные заявки и оставляют следы в виде <strong>дисбалансов (FVG)</strong> и <strong>сломов структуры (CHoCH/BOS)</strong>. Все метки — ориентир по истории, <strong>не ИИР</strong>.
+          </div>
+
+          <div class="guide-card">
+            <h3>Четыре ключевые формации «следа крупного игрока»</h3>
+            <div class="pa-theory-grid">
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample smc">ABS</span> Поглощение объёмом (Absorption)</div>
+                Аномально высокий объём (Vol/Avg ≥ 1.6×) при узком теле/спреде свечи у границы <strong>TR</strong> или зоны <strong>POI</strong>. <em>Смысл:</em> толпа активно бьёт в рынок, но крупный игрок молча «впитывает» весь объём лимитными заявками, готовя разворот или паузу.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample smc">LSW</span> Сбор ликвидности (Liquidity Sweep)</div>
+                Короткий прокол за значимый <strong>SH/SL</strong> с длинной тенью и закрытием обратно. <em>Смысл:</em> вынос стопов нетерпеливых участников даёт крупному игроку встречные заявки для набора позиции перед основным движением.
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample smc">CHoCH</span><span class="pa-badge-sample smc">BOS</span> Слом / продолжение структуры</div>
+                <strong>CHoCH</strong> (Change of Character) — первый уверенный пробой и закрепление за противоположным SH/SL, ранний намёк на смену тренда. <strong>BOS</strong> (Break of Structure) — обновление SH/SL в сторону уже действующего тренда (подтверждение силы).
+              </div>
+              <div class="pa-theory-card">
+                <div class="pa-theory-head"><span class="pa-badge-sample smc">FVG</span> Дисбаланс / импульсный пробел</div>
+                Трёхсвечная зона резкого импульса, где цена пролетела слишком быстро и не успела проторговаться. <em>Смысл:</em> рынок часто возвращается в эту полоску «заполнить пробел» перед продолжением движения.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <h3>Три ломаных сценария движения цены (в сумме всегда 100%)</h3>
+            <ol>
+              <li><strong>Отскок от уровня:</strong> подход к опоре (<code>POI</code> / <code>TR</code> / <code>SH-SL</code> / <code>VWAP</code>) → пауза/реакция → разворот → Цель 1 → Цель 2.</li>
+              <li><strong>Пробой с ретестом:</strong> уверенный выход за границу (<code>SOS</code>/<code>SOW</code>/<code>BOS</code>) → спокойный откат/ретест (<code>BPB</code>) → продолжение до Цели 1 / Цели 2.</li>
+              <li><strong>Ложный пробой с возвратом:</strong> вынос стопов (<code>LSW</code>/<code>Spring</code>/<code>UT</code>/<code>BOF</code>) → резкий возврат внутрь диапазона → движение к противоположной границе.</li>
+            </ol>
+            <p>Нажмите на любой маркер остановки/ретеста на ломаной линии, чтобы узнать, <em>почему</em> цена может здесь затормозить и <em>что именно</em> ждать новичку для подтверждения.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2267,6 +2338,8 @@
         showVwap: true,
         showPA: true,
         showYTC: true,
+        showSMC: true,
+        focusedScenario: 'all',
         showActions: true,
         soundEnabled: false,
         theme: 'auto',
@@ -2403,6 +2476,8 @@
         chipPA: $('chipPA'),
         showYTCChk: $('showYTCChk'),
         chipYTC: $('chipYTC'),
+        showSMCChk: $('showSMCChk'),
+        chipSMC: $('chipSMC'),
         chartPaPopup: $('chartPaPopup'),
         showActionsChk: $('showActionsChk'),
         soundChk: $('soundChk'),
@@ -2427,6 +2502,7 @@
         fsVwapBtn: $('fsVwapBtn'),
         fsPABtn: $('fsPABtn'),
         fsYTCBtn: $('fsYTCBtn'),
+        fsSMCBtn: $('fsSMCBtn'),
         fsRulerBtn: $('fsRulerBtn'),
         fsRulerRRSelect: $('fsRulerRRSelect'),
         fsActionsBtn: $('fsActionsBtn'),
@@ -2520,6 +2596,7 @@
           if (typeof saved.showVwap === 'boolean') state.showVwap = saved.showVwap;
           if (typeof saved.showPA === 'boolean') state.showPA = saved.showPA;
           if (typeof saved.showYTC === 'boolean') state.showYTC = saved.showYTC;
+          if (typeof saved.showSMC === 'boolean') state.showSMC = saved.showSMC;
           if (typeof saved.rulerRR === 'number' && isFinite(saved.rulerRR) && saved.rulerRR >= 0.5 && saved.rulerRR <= 10) state.rulerRR = saved.rulerRR;
           if (typeof saved.showActions === 'boolean') state.showActions = saved.showActions;
           if (typeof saved.corsProxyEnabled === 'boolean') state.corsProxyEnabled = saved.corsProxyEnabled;
@@ -2538,7 +2615,7 @@
             boardKey: state.boardKey, activeSecid: state.activeSecid, tf: state.tf,
             threshold: state.threshold, lookback: state.lookback, zoneMode: state.zoneMode,
             tolerancePct: state.tolerancePct, showBroken: state.showBroken, showSma: state.showSma,
-            showVwap: state.showVwap, showPA: state.showPA, showYTC: state.showYTC, rulerRR: state.rulerRR, showActions: state.showActions, soundEnabled: state.soundEnabled,
+            showVwap: state.showVwap, showPA: state.showPA, showYTC: state.showYTC, showSMC: state.showSMC, rulerRR: state.rulerRR, showActions: state.showActions, soundEnabled: state.soundEnabled,
             corsProxyEnabled: state.corsProxyEnabled, corsProxyUrl: state.corsProxyUrl,
             theme: state.theme, refreshMs: state.refreshMs, withTurnoverOnly: state.withTurnoverOnly,
             scanTopN: state.scanTopN
@@ -2764,7 +2841,13 @@
         { cat: 'zones', term: 'CPB', exp: 'Complex Pullback (Сложный откат)', desc: 'Сетап YTC: двухволновый откат (A–B–C) в тренде, снимающий ранние стопы перед продолжением движения.' },
         { cat: 'tech', term: 'ПТВП', exp: 'Погоня за прорывом (ловушка)', desc: 'Предупреждение YTC против входа на сильно вытянутой свече вдали от уровня/VWAP — лучше дождаться отката BPB или PB.' },
         { cat: 'tech', term: 'R:R', exp: 'Risk / Reward (Риск к прибыли)', desc: 'Отношение потенциальной прибыли до цели к риску до стопа (например, 1:2.0). Логика YTC: Stop → Target → R:R → Entry.' },
-        { cat: 'data', term: 'High/Mid/Low Close', exp: 'Сентимент закрытия свечи', desc: 'Оценка, где закрылась свеча внутри своего диапазона: верхняя треть (High — сила покупателей), середина (Mid — пауза), нижняя (Low — сила продавцов).' }
+        { cat: 'data', term: 'High/Mid/Low Close', exp: 'Сентимент закрытия свечи', desc: 'Оценка, где закрылась свеча внутри своего диапазона: верхняя треть (High — сила покупателей), середина (Mid — пауза), нижняя (Low — сила продавцов).' },
+        // След крупного игрока (SMC)
+        { cat: 'zones', term: 'ABS', exp: 'Absorption — Поглощение объёмом', desc: 'Высокий объём при узком теле/спреде свечи у границы TR или зоны POI: крупный игрок молча впитывает встречные заявки толпы.' },
+        { cat: 'zones', term: 'LSW', exp: 'Liquidity Sweep — Сбор ликвидности', desc: 'Короткий прокол за SH/SL с длинной тенью и закрытием обратно — сбор стопов перед движением.' },
+        { cat: 'zones', term: 'CHoCH', exp: 'Change of Character — Смена характера', desc: 'Первый уверенный пробой и закрепление за противоположным опорным SH/SL: ранний сигнал возможного разворота тренда.' },
+        { cat: 'zones', term: 'BOS', exp: 'Break of Structure — Пробой структуры', desc: 'Уверенное закрепление за SH/SL в сторону текущего тренда: подтверждение продолжения движения.' },
+        { cat: 'zones', term: 'FVG', exp: 'Fair Value Gap — Импульсный дисбаланс', desc: 'Трёхсвечная зона резкого импульса (пробел между тенями 1-й и 3-й свечи), к которой цена часто возвращается на тест.' }
       ];
 
       const PLAYBOOK_ITEMS = [
@@ -4806,6 +4889,56 @@
           badge: 'R:R', tone: 'ytc', title: 'План сделки: Stop → Target → R:R → Entry',
           meaning: 'Сначала задаётся точка отмены (Stop), затем ближайшая цель (Target), считается соотношение риск/прибыль (R:R), и только потом оценивается вход.',
           next: 'Комфортный ориентир — R:R от 1:1.5 и выше при отсутствии предупреждения ПТВП.'
+        },
+        abs_bull: {
+          badge: 'ABS↑', tone: 'smc', title: 'Поглощение продаж (Absorption)',
+          meaning: 'Аномальный объём при узком теле/спреде свечи у нижней границы TR или поддержки POI. Крупный игрок молча выкупает панические продажи, не давая цене падать дальше.',
+          next: 'Ждите подтверждения (зелёная свеча, Пин↑ или выход выше максимума ABS). Отмена — уверенное закрытие ниже минимума бара поглощения.'
+        },
+        abs_bear: {
+          badge: 'ABS↓', tone: 'smc', title: 'Поглощение покупок (Absorption)',
+          meaning: 'Аномальный объём при узком теле/спреде свечи у верхней границы TR или сопротивления POI. Крупный игрок раздаёт позицию в покупки толпы, сдерживая рост.',
+          next: 'Ждите слабости покупателей (красная свеча, Пин↓ или пробой вниз). Отмена — закрепление выше максимума бара поглощения.'
+        },
+        lsw_bull: {
+          badge: 'LSW↑', tone: 'smc', title: 'Сбор ликвидности снизу (Liquidity Sweep)',
+          meaning: 'Короткий прокол ниже значимого SL с длинной нижней тенью и закрытием обратно выше. За SL стояли стопы покупателей — крупный игрок собрал эту ликвидность для набора лонга.',
+          next: 'Ищите подтверждение возврата вверх (High Close / BOS / BPB). Отмена — повторный уход и закрепление ниже минимума выноса.'
+        },
+        lsw_bear: {
+          badge: 'LSW↓', tone: 'smc', title: 'Сбор ликвидности сверху (Liquidity Sweep)',
+          meaning: 'Короткий прокол выше значимого SH с длинной верхней тенью и закрытием обратно ниже. За SH сработали стопы продавцов, дав крупному игроку объём для шорта.',
+          next: 'Ищите подтверждение давления вниз (Low Close / CHoCH). Отмена — уверенное закрепление выше максимума выноса.'
+        },
+        choch_bull: {
+          badge: 'CHoCH↑', tone: 'smc', title: 'Смена характера вверх (CHoCH)',
+          meaning: 'Первый уверенный пробой и закрепление выше предыдущего SH после снижения. Ранний сигнал, что продавец больше не удерживает структуру.',
+          next: 'После CHoCH часто бывает откат к зоне FVG или пробитому SH — оттуда спокойнее искать вход, чем догонять. Отмена — обновление последнего SL.'
+        },
+        choch_bear: {
+          badge: 'CHoCH↓', tone: 'smc', title: 'Смена характера вниз (CHoCH)',
+          meaning: 'Первый уверенный пробой и закрепление ниже предыдущего SL после роста. Ранний намёк на переход инициативы к продавцам.',
+          next: 'Часто следует слабый откат к FVG/пробитому SL. Отмена — закрепление выше последнего SH.'
+        },
+        bos_bull: {
+          badge: 'BOS↑', tone: 'smc', title: 'Пробой структуры вверх (BOS)',
+          meaning: 'Уверенное закрепление выше очередного SH в восходящем тренде. Крупный игрок подтверждает продолжение интереса к покупкам.',
+          next: 'Опорный сигнал продолжения тренда; комфортный вход — на откате (PB/BPB/FVG). Отмена — слом последнего SL.'
+        },
+        bos_bear: {
+          badge: 'BOS↓', tone: 'smc', title: 'Пробой структуры вниз (BOS)',
+          meaning: 'Уверенное закрепление ниже очередного SL в нисходящем тренде. Продавцы подтверждают продолжение давления.',
+          next: 'Откат вверх к FVG или пробитому SL часто даёт тест. Отмена — закрепление выше последнего SH.'
+        },
+        fvg_bull: {
+          badge: 'FVG↑', tone: 'smc', title: 'Бычий дисбаланс (Fair Value Gap)',
+          meaning: 'Трёхсвечная зона резкого импульса вверх: цена так быстро улетела, что между вершиной 1-й свечи и дном 3-й остался неторгованный пробел.',
+          next: 'Крупный игрок часто даёт цене вернуться в этот «карман» на тест и добор. Отмена — уверенное закрытие ниже нижней границы FVG.'
+        },
+        fvg_bear: {
+          badge: 'FVG↓', tone: 'smc', title: 'Медвежий дисбаланс (Fair Value Gap)',
+          meaning: 'Трёхсвечная зона резкого падения: между дном 1-й свечи и вершиной 3-й остался импульсный пробел без проторговки.',
+          next: 'При отскоке вверх зона часто выступает сопротивлением для теста. Отмена — уверенное закрытие выше верхней границы FVG.'
         }
       };
 
@@ -5045,9 +5178,10 @@
 
         const avgR = avgRange[n - 1] || 1;
         const ytc = analyzeYTC(candles, zones, { events: filtered, tr, avgR });
-        // Compute two-branch heuristic scenario projection using BOTH PA/Wyckoff and YTC patterns
-        const projection = computeScenarioProjection(candles, zones, { events: filtered, tr, avgR }, ytc);
-        return { events: filtered, tr, ytc, projection };
+        const smc = analyzeSMC(candles, zones, { events: filtered, tr, avgR }, ytc);
+        // Compute 3-scenario zigzag projections using PA/Wyckoff, YTC, AND Smart Money (SMC)
+        const projection = computeScenarioProjection(candles, zones, { events: filtered, tr, avgR }, ytc, smc);
+        return { events: filtered, tr, ytc, smc, projection };
       }
 
 
@@ -5253,7 +5387,123 @@
         return { swings: swings.slice(-14), events: kept, structure, plan, ptvp, sentiment };
       }
 
-      function computeScenarioProjection(candles, zones, paData, ytcData) {
+
+      function analyzeSMC(candles, zones, paData, ytcData) {
+        const events = [];
+        const fvgs = [];
+        if (!candles || candles.length < 18) return { events, fvgs };
+
+        const n = candles.length;
+        const dec = getDecimals(state.activeSecid, candles[n - 1].close);
+        const avgR = Math.max(paData?.avgR || 0, candles[n - 1].close * 0.0025);
+        const activeZones = (zones || []).filter((z) => !z.broken);
+        const shs = (ytcData?.swings || []).filter((s) => s.type === 'sh');
+        const sls = (ytcData?.swings || []).filter((s) => s.type === 'sl');
+        const tr = paData?.tr;
+        const startScan = Math.max(3, n - 45);
+
+        // 1. ABS (Absorption), LSW (Liquidity Sweep), CHoCH / BOS
+        let lastStructDir = ytcData?.structure?.code === 'down' ? 'down' : 'up';
+        for (let i = startScan; i < n; i++) {
+          const c = candles[i];
+          const rng = Math.max(1e-9, c.high - c.low);
+          const body = Math.abs(c.close - c.open);
+          const volR = Number(c.volRatio) || 1;
+          const lwPct = (Math.min(c.open, c.close) - c.low) / rng;
+          const uwPct = (c.high - Math.max(c.open, c.close)) / rng;
+
+          // ABS: high volume + narrow body/spread near TR boundary or POI zone
+          const nearLowEdge = (tr && Math.abs(c.low - tr.low) <= avgR * 0.85) || activeZones.some((z) => z.side === 'support' && c.low <= z.high + avgR * 0.25 && c.high >= z.low - avgR * 0.25);
+          const nearHighEdge = (tr && Math.abs(c.high - tr.high) <= avgR * 0.85) || activeZones.some((z) => z.side === 'resistance' && c.high >= z.low - avgR * 0.25 && c.low <= z.high + avgR * 0.25);
+          if (volR >= 1.55 && (rng <= avgR * 1.15 || body <= rng * 0.42)) {
+            if (nearLowEdge) {
+              events.push({
+                key: `smc_abs_bull_${i}`, idx: i, type: 'abs_bull', side: 'below', priority: 10,
+                why: `Объём Vol/Avg ${volR.toFixed(2)}× при сжатом спреде (${fmtPrice(rng, dec)} ₽) у поддержки. Крупный игрок поглощает продажи лимитными заявками.`
+              });
+              continue;
+            }
+            if (nearHighEdge) {
+              events.push({
+                key: `smc_abs_bear_${i}`, idx: i, type: 'abs_bear', side: 'above', priority: 10,
+                why: `Объём Vol/Avg ${volR.toFixed(2)}× при сжатом спреде (${fmtPrice(rng, dec)} ₽) у сопротивления. Крупный игрок поглощает покупки.`
+              });
+              continue;
+            }
+          }
+
+          // LSW: Liquidity Sweep beyond prior SH/SL with long wick and close back inside
+          const pSL = [...sls].reverse().find((s) => s.idx < i - 1);
+          const pSH = [...shs].reverse().find((s) => s.idx < i - 1);
+          if (pSL && c.low < pSL.price && c.close > pSL.price && lwPct >= 0.45) {
+            events.push({
+              key: `smc_lsw_bull_${i}`, idx: i, type: 'lsw_bull', side: 'below', priority: 12,
+              why: `Прокол SL ${fmtPrice(pSL.price, dec)} ₽ (мин. ${fmtPrice(c.low, dec)}), нижняя тень ${(lwPct * 100).toFixed(0)}%, возврат закрытия на ${fmtPrice(c.close, dec)} — сбор стопов снизу.`
+            });
+            continue;
+          }
+          if (pSH && c.high > pSH.price && c.close < pSH.price && uwPct >= 0.45) {
+            events.push({
+              key: `smc_lsw_bear_${i}`, idx: i, type: 'lsw_bear', side: 'above', priority: 12,
+              why: `Прокол SH ${fmtPrice(pSH.price, dec)} ₽ (макс. ${fmtPrice(c.high, dec)}), верхняя тень ${(uwPct * 100).toFixed(0)}%, возврат закрытия на ${fmtPrice(c.close, dec)} — сбор стопов сверху.`
+            });
+            continue;
+          }
+
+          // CHoCH / BOS: decisive close beyond recent SH/SL
+          if (i >= n - 26) {
+            const prevC = candles[i - 1];
+            if (pSH && c.close > pSH.price && prevC.close <= pSH.price) {
+              const isChoch = lastStructDir === 'down';
+              lastStructDir = 'up';
+              events.push({
+                key: `smc_${isChoch ? 'choch' : 'bos'}_bull_${i}`, idx: i,
+                type: isChoch ? 'choch_bull' : 'bos_bull', side: 'above', priority: 11,
+                why: `Закрепление (${fmtPrice(c.close, dec)} ₽) выше SH (${fmtPrice(pSH.price, dec)} ₽) — ${isChoch ? 'ранняя смена характера (CHoCH)' : 'подтверждение восходящего тренда (BOS)'}.`
+              });
+            } else if (pSL && c.close < pSL.price && prevC.close >= pSL.price) {
+              const isChoch = lastStructDir === 'up';
+              lastStructDir = 'down';
+              events.push({
+                key: `smc_${isChoch ? 'choch' : 'bos'}_bear_${i}`, idx: i,
+                type: isChoch ? 'choch_bear' : 'bos_bear', side: 'below', priority: 11,
+                why: `Закрепление (${fmtPrice(c.close, dec)} ₽) ниже SL (${fmtPrice(pSL.price, dec)} ₽) — ${isChoch ? 'ранняя смена характера (CHoCH)' : 'подтверждение нисходящего тренда (BOS)'}.`
+              });
+            }
+          }
+        }
+
+        // Thin repeated identical SMC badges (min gap 7 bars)
+        const sortedEv = events.sort((a, b) => a.idx - b.idx);
+        const kept = [];
+        const lastByType = new Map();
+        for (const ev of sortedEv) {
+          const prevIdx = lastByType.has(ev.type) ? lastByType.get(ev.type) : -999;
+          if (ev.idx - prevIdx < 7) continue;
+          kept.push(ev);
+          lastByType.set(ev.type, ev.idx);
+        }
+
+        // 2. FVG (Fair Value Gap — 3-candle impulse imbalance), keep up to 3 latest active gaps
+        const minGap = Math.max(avgR * 0.35, candles[n - 1].close * 0.0018);
+        for (let i = Math.max(2, n - 40); i < n; i++) {
+          const c1 = candles[i - 2], c3 = candles[i];
+          if (c3.low - c1.high >= minGap) {
+            const filled = candles.slice(i + 1).some((b) => b.low <= c1.high);
+            if (!filled) {
+              fvgs.push({ key: `fvg_bull_${i}`, idx: i - 1, dir: 'up', low: c1.high, high: c3.low, type: 'fvg_bull' });
+            }
+          } else if (c1.low - c3.high >= minGap) {
+            const filled = candles.slice(i + 1).some((b) => b.high >= c1.low);
+            if (!filled) {
+              fvgs.push({ key: `fvg_bear_${i}`, idx: i - 1, dir: 'down', low: c3.high, high: c1.low, type: 'fvg_bear' });
+            }
+          }
+        }
+        return { events: kept.slice(-8), fvgs: fvgs.slice(-3) };
+      }
+
+      function computeScenarioProjection(candles, zones, paData, ytcData, smcData) {
         const n = candles.length;
         if (n < 10) return null;
         const last = candles[n - 1];
@@ -5439,22 +5689,90 @@
           ? { t1: dnT1, t2: dnT2, invalidation: dnInvalid }
           : { t1: upT1, t2: upT2, invalidation: upInvalid };
 
-        const primaryTarget = primaryTargets.t2.price;
-        const altTarget = altTargets.t2.price;
+        // Incorporate SMC (Smart Money) signals into directional score & factor breakdown
+        const recentSMC = (smcData?.events || []).filter((e) => e.idx >= n - 14);
+        const lastSMC = [...recentSMC].reverse()[0];
+        if (lastSMC) {
+          const bull = lastSMC.type.endsWith('bull');
+          const wt = lastSMC.type.startsWith('lsw') || lastSMC.type.startsWith('choch') ? 7 : 6;
+          addF(bull ? wt : -wt, `SMC: ${PA_INFO[lastSMC.type].badge} (${bull ? 'вверх' : 'вниз'})`);
+        }
+        const fvgNear = (smcData?.fvgs || [])[smcData.fvgs.length - 1];
+
+        // Compute weights for 3 distinct trajectory scenarios (sum === 100% strictly!)
+        const hasBounceSig = recentPA.some((e) => e.type.startsWith('pin') || e.type.startsWith('eng'))
+          || recentYTC.some((e) => e.type.startsWith('tst') || e.type.startsWith('pb') || e.type.startsWith('cpb'))
+          || recentSMC.some((e) => e.type.startsWith('abs'));
+        const hasBreakoutSig = recentPA.some((e) => e.type === 'sos' || e.type === 'sow')
+          || recentYTC.some((e) => e.type.startsWith('bpb'))
+          || recentSMC.some((e) => e.type.startsWith('bos') || e.type.startsWith('choch'));
+        const hasFakeoutSig = recentPA.some((e) => e.type === 'spring' || e.type === 'ut' || e.type.startsWith('lp'))
+          || recentYTC.some((e) => e.type.startsWith('bof'))
+          || recentSMC.some((e) => e.type.startsWith('lsw'));
+
+        let wBounce = 34 + (hasBounceSig ? 14 : 0) + (ytcData?.structure?.code === 'sideways' ? 6 : 0);
+        let wBreakout = 30 + (hasBreakoutSig ? 16 : 0) + (maxVolR >= 1.8 ? 6 : 0) - (ptvpPenalty ? 7 : 0);
+        let wFakeout = 24 + (hasFakeoutSig ? 18 : 0) + (ptvpPenalty ? 8 : 0);
+        wBounce = Math.max(12, wBounce);
+        wBreakout = Math.max(12, wBreakout);
+        wFakeout = Math.max(12, wFakeout);
+        const wSum = wBounce + wBreakout + wFakeout;
+        let pBounce = Math.round((wBounce / wSum) * 100);
+        let pBreakout = Math.round((wBreakout / wSum) * 100);
+        let pFakeout = 100 - pBounce - pBreakout;
+        if (pFakeout < 8) { pBounce -= (8 - pFakeout); pFakeout = 8; }
+
+        const bDir = dir;
+        const fDir = dir === 'up' ? 'down' : 'up';
+        const mkBranch = (id, title, shortLbl, bD, prob, color, tgts, waypoints) => ({
+          id, title, shortLbl, dir: bD, prob, color, targets: tgts, waypoints
+        });
+
+        const upTg = { t1: upT1, t2: upT2, invalidation: upInvalid };
+        const dnTg = { t1: dnT1, t2: dnT2, invalidation: dnInvalid };
+        const bTg = bDir === 'up' ? upTg : dnTg;
+        const brTg = bDir === 'up' ? upTg : dnTg;
+        const fTg = fDir === 'up' ? upTg : dnTg;
+        const supName = fvgNear && fvgNear.dir === 'up' ? 'FVG/POI' : (paData?.tr ? 'TR/POI' : 'SH/SL');
+
+        const scenarios3 = [
+          mkBranch('bounce', 'Отскок от уровня', 'Отскок', bDir, pBounce, '#10b981', bTg, [
+            { code: 'П', xFrac: 0.22, price: last.close + (bDir === 'up' ? -step * 0.45 : step * 0.45), title: 'Пауза / реакция у опоры', why: `Подход к ближайшей опоре (${supName}, ${fmtPrice(bTg.invalidation.price, dec)} ₽) для теста реакции.`, confirm: `Ждите свечу подтверждения (Пин, Погл., ABS или ${bDir === 'up' ? 'High' : 'Low'} Close).` },
+            { code: 'Р', xFrac: 0.45, price: last.close + (bDir === 'up' ? step * 0.5 : -step * 0.5), title: 'Подтверждение разворота', why: `Отскок от опоры возвращает инициативу в сторону ${bDir === 'up' ? 'покупателей' : 'продавцов'}.`, confirm: 'Закрепление выше/ниже предыдущей свечи на растущем объёме.' },
+            { code: 'Ц1', xFrac: 0.72, price: bTg.t1.price, title: `Цель 1 (${bTg.t1.src})`, why: bTg.t1.note, confirm: 'Фиксация части или оценка замедления импульса.' },
+            { code: 'Ц2', xFrac: 1.0, price: bTg.t2.price, title: `Цель 2 (${bTg.t2.src})`, why: bTg.t2.note, confirm: 'Полная отработка ветки отскока.' }
+          ]),
+          mkBranch('breakout', 'Пробой с ретестом', 'Пробой', bDir, pBreakout, '#3b82f6', brTg, [
+            { code: 'Пр', xFrac: 0.25, price: brTg.t1.price + (bDir === 'up' ? step * 0.25 : -step * 0.25), title: 'Выход за границу (SOS/SOW/BOS)', why: `Импульсный пробой уровня ${brTg.t1.src} (${fmtPrice(brTg.t1.price, dec)} ₽) на повышенном объёме.`, confirm: 'Уверенное закрытие тела свечи ЗА уровнем, без длинного хвоста назад.' },
+            { code: 'РТ', xFrac: 0.48, price: brTg.t1.price, title: 'Откат / ретест (BPB)', why: 'Краткий возврат к пробитому уровню — проверка, стал ли он новой опорой.', confirm: 'Слабый объём на откате и отбой в сторону пробоя (не догонять ПТВП).' },
+            { code: 'Ц1', xFrac: 0.74, price: (brTg.t1.price + brTg.t2.price) / 2, title: 'Ускорение (промежуточная цель)', why: 'Подтверждение удержания ретеста и продолжение тренда.', confirm: 'Обновление локального экстремума пробойного импульса.' },
+            { code: 'Ц2', xFrac: 1.0, price: brTg.t2.price, title: `Цель 2 (${brTg.t2.src})`, why: brTg.t2.note, confirm: 'Основная цель сценария пробоя с ретестом.' }
+          ]),
+          mkBranch('fakeout', 'Ложный пробой с возвратом', 'Ложный', fDir, pFakeout, '#f59e0b', fTg, [
+            { code: 'В', xFrac: 0.24, price: fTg.invalidation.price + (fDir === 'up' ? -step * 0.35 : step * 0.35), title: 'Вынос стопов (LSW / BOF / Spring / UT)', why: `Короткий прокол за границу ${fTg.invalidation.src} для сбора ликвидности толпы.`, confirm: 'Длинный хвост выноса и всплеск объёма без закрепления за уровнем.' },
+            { code: 'О', xFrac: 0.48, price: last.close, title: 'Резкий возврат внутрь диапазона', why: 'Ловушка захлопнулась — участники пробоя вынуждены закрывать позиции.', confirm: `Закрытие свечи обратно внутри TR/POI (${fDir === 'up' ? 'High' : 'Low'} Close).` },
+            { code: 'Ц1', xFrac: 0.74, price: fTg.t1.price, title: `Цель 1 (${fTg.t1.src})`, why: fTg.t1.note, confirm: 'Движение к середине/противоположной границе.' },
+            { code: 'Ц2', xFrac: 1.0, price: fTg.t2.price, title: `Цель 2 (${fTg.t2.src})`, why: fTg.t2.note, confirm: 'Полная отработка ложного пробоя.' }
+          ])
+        ];
+        scenarios3.sort((a, b) => b.prob - a.prob);
+        const topScen = scenarios3[0];
+
         return {
-          dir,
-          primaryProb,
-          altProb,
-          primaryTarget,
-          altTarget,
-          primaryTargets,
-          altTargets,
-          primaryPct: primaryTargets.t2.pct,
-          altPct: altTargets.t2.pct,
-          primaryLabel: `Основной ${primaryProb}% ${dir === 'up' ? '↑' : '↓'}`,
-          altLabel: `Отмена ${altProb}% ${dir === 'up' ? '↓' : '↑'}`,
+          dir: topScen.dir,
+          primaryProb: topScen.prob,
+          altProb: 100 - topScen.prob,
+          primaryTarget: topScen.targets.t2.price,
+          altTarget: scenarios3[1].targets.t2.price,
+          primaryTargets: topScen.targets,
+          altTargets: scenarios3[1].targets,
+          primaryPct: topScen.targets.t2.pct,
+          altPct: scenarios3[1].targets.t2.pct,
+          primaryLabel: `${topScen.shortLbl} ${topScen.prob}%`,
+          altLabel: `${scenarios3[1].shortLbl} ${scenarios3[1].prob}%`,
+          scenarios3,
           factors,
-          disclaimer: 'Эвристическая оценка по PA/Вайкофф, YTC, сентименту и объёму. Вероятностный ориентир, не гарантия и не ИИР.',
+          disclaimer: 'Эвристическая оценка по PA/Вайкофф, YTC, SMC (крупный игрок), сентименту и объёму. Не гарантия и не ИИР.',
           dec
         };
       }
@@ -5475,7 +5793,29 @@
         if (pin) state.paPinned = true;
 
         let html = '';
-        if (hit.kind === 'target') {
+        if (hit.kind === 'waypoint') {
+          const sc = hit.sc;
+          const wp = hit.wp;
+          html = `
+            <div class="pa-pop-head">
+              <div class="pa-pop-title-wrap">
+                <span class="pa-pop-badge" style="border:1px solid ${sc.color};color:${sc.color};">${escapeHtml(sc.shortLbl)} · ${escapeHtml(wp.code)}</span>
+                <span class="pa-pop-title">${escapeHtml(wp.title)}</span>
+              </div>
+              <button type="button" class="czp-close" id="paPopCloseBtn" aria-label="Закрыть">×</button>
+            </div>
+            <div>Ориентир цены: <strong>${fmtPrice(wp.price, hit.dec)} ₽</strong> (сценарий <strong>${escapeHtml(sc.title)} — ${sc.prob}%</strong>).</div>
+            <div class="pa-pop-sec">
+              <div class="pa-pop-label">Почему здесь возможна остановка / реакция</div>
+              <div>${escapeHtml(wp.why)}</div>
+            </div>
+            <div class="pa-pop-sec">
+              <div class="pa-pop-label">Что должен увидеть новичок для подтверждения</div>
+              <div>${escapeHtml(wp.confirm)}</div>
+            </div>
+            <div class="pa-pop-disclaimer">Эвристический узел траектории, не гарантия и не ИИР.</div>
+          `;
+        } else if (hit.kind === 'target') {
           const badgeTone = hit.dir === 'up' ? 'bull' : 'bear';
           const t = hit.target;
           const sign = t.delta >= 0 ? '+' : '';
@@ -5824,7 +6164,7 @@
 
         // --- PA / Wyckoff Overlay & Two-Branch Scenario Projection ---
         const sharedPlaced = [];
-        const pa = (state.showPA || state.showYTC) ? getPaAnalysisCached(candles, zones) : null;
+        const pa = (state.showPA || state.showYTC || state.showSMC) ? getPaAnalysisCached(candles, zones) : null;
         if (state.showPA && pa) {
           const isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light';
           ctx.save();
@@ -5922,44 +6262,85 @@
             });
           }
 
-          // Two-branch scenario projection arrows with Цель 1 / Цель 2 target labels
-          if (pa.projection && endIdx === total && slice.length > 0) {
+          // Three distinct zigzag scenario trajectories (sum === 100%) with interactive waypoint markers
+          if (pa.projection && pa.projection.scenarios3 && endIdx === total && slice.length > 0) {
             const proj = pa.projection;
             const lastX = xCenter(slice.length - 1);
-            const availW = (w - padRight) - lastX - 6;
+            const availW = (w - padRight) - lastX - 8;
             if (availW >= 54) {
               const lastY = yPrice(slice[slice.length - 1].close);
-              const xMid = lastX + availW * 0.42;
-              const xEnd = w - padRight - 8;
-              const clampY = (val) => Math.max(padTop + 16, Math.min(padTop + priceH - 16, yPrice(val)));
-              const yP1 = clampY(proj.primaryTargets.t1.price);
-              const yP2 = clampY(proj.primaryTargets.t2.price);
-              const yA1 = clampY(proj.altTargets.t1.price);
-              const yA2 = clampY(proj.altTargets.t2.price);
-
-              const primColor = proj.dir === 'up' ? '#10b981' : '#ef4444';
-              const altColor = proj.dir === 'up' ? '#f97316' : '#10b981';
-
-              drawPaArrow(lastX + 2, lastY, xEnd, yP2, xMid, yP1, primColor);
-              drawPaArrow(lastX + 2, lastY, xEnd, yA2, xMid, yA1, altColor);
-
-              // Waypoint dots for Цель 1
-              const drawWp = (wx, wy, col) => {
-                ctx.beginPath();
-                ctx.arc(wx, wy, 3.2, 0, Math.PI * 2);
-                ctx.fillStyle = col;
-                ctx.fill();
-              };
-              drawWp(xMid, yP1, primColor);
-              drawWp(xMid, yA1, altColor);
-
+              const clampY = (val) => Math.max(padTop + 14, Math.min(padTop + priceH - 14, yPrice(val)));
               const labelPlaced = [];
-              ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
-              const drawTargetPill = (txt, anchorY, color, hitObj) => {
+              const focus = state.focusedScenario || 'all';
+
+              // Draw alternatives first so primary/focused sits cleanly on top
+              const ordered = [...proj.scenarios3].reverse();
+              for (const sc of ordered) {
+                const isPrimary = sc.id === proj.scenarios3[0].id;
+                const isFocused = focus === 'all' ? isPrimary : (focus === sc.id);
+                const alpha = focus === 'all' ? (isPrimary ? 1.0 : 0.42) : (isFocused ? 1.0 : 0.18);
+                const lw = isFocused ? 2.2 : 1.25;
+
+                const pts = [{ x: lastX + 2, y: lastY, wp: null }];
+                for (const wp of sc.waypoints) {
+                  pts.push({ x: lastX + availW * wp.xFrac, y: clampY(wp.price), wp });
+                }
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = sc.color;
+                ctx.lineWidth = lw;
+                ctx.setLineDash(isFocused ? [5, 3] : [3, 4]);
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x, pts[k].y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Arrowhead at end
+                const a1 = pts[pts.length - 2], a2 = pts[pts.length - 1];
+                const ang = Math.atan2(a2.y - a1.y, a2.x - a1.x);
+                ctx.fillStyle = sc.color;
+                ctx.beginPath();
+                ctx.moveTo(a2.x, a2.y);
+                ctx.lineTo(a2.x - 7 * Math.cos(ang - 0.45), a2.y - 7 * Math.sin(ang - 0.45));
+                ctx.lineTo(a2.x - 7 * Math.cos(ang + 0.45), a2.y - 7 * Math.sin(ang + 0.45));
+                ctx.closePath();
+                ctx.fill();
+
+                // Waypoint markers on key pause/reversal/retest/target nodes (clickable!)
+                for (let k = 1; k < pts.length; k++) {
+                  const pt = pts[k];
+                  const isKeyNode = isFocused || k === pts.length - 1;
+                  if (!isKeyNode && focus === 'all') continue;
+                  ctx.beginPath();
+                  ctx.arc(pt.x, pt.y, isFocused ? 4.2 : 3.0, 0, Math.PI * 2);
+                  ctx.fillStyle = isDarkTheme ? '#0f172a' : '#ffffff';
+                  ctx.fill();
+                  ctx.lineWidth = 1.6;
+                  ctx.strokeStyle = sc.color;
+                  ctx.stroke();
+
+                  if (isFocused) {
+                    ctx.font = 'bold 8.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+                    ctx.fillStyle = sc.color;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'bottom';
+                    ctx.fillText(pt.wp.code, pt.x, pt.y - 5.5);
+                  }
+                  state.paHitBoxes.push({
+                    key: `wp_${sc.id}_${k}`, kind: 'waypoint', sc, wp: pt.wp, dec,
+                    x1: pt.x - 7, y1: pt.y - 7, x2: pt.x + 7, y2: pt.y + 7
+                  });
+                }
+
+                // Compact end pill with scenario short name + %
+                const txt = `${sc.shortLbl} ${sc.prob}% ${sc.dir === 'up' ? '↑' : '↓'}`;
+                ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
                 const tw = Math.ceil(ctx.measureText(txt).width + 10);
                 const ph = 16;
-                const pxPill = Math.max(lastX + 4, Math.min(w - padRight - tw - 2, xEnd - tw));
-                let pyPill = Math.max(padTop + 2, Math.min(padTop + priceH - ph - 2, anchorY - ph / 2));
+                const pxPill = Math.max(lastX + 4, Math.min(w - padRight - tw - 2, a2.x - tw));
+                let pyPill = Math.max(padTop + 2, Math.min(padTop + priceH - ph - 2, a2.y - ph / 2));
                 const hits = (yy) => labelPlaced.some((r) => !(pxPill + tw + 2 < r.x1 || pxPill - 2 > r.x2 || yy + ph + 2 < r.y1 || yy - 2 > r.y2));
                 if (hits(pyPill)) {
                   for (let st = 1; st <= 6; st++) {
@@ -5970,32 +6351,23 @@
                   }
                 }
                 labelPlaced.push({ x1: pxPill, y1: pyPill, x2: pxPill + tw, y2: pyPill + ph });
-                ctx.fillStyle = isDarkTheme ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.95)';
+                ctx.fillStyle = isDarkTheme ? 'rgba(15, 23, 42, 0.94)' : 'rgba(255, 255, 255, 0.96)';
                 ctx.fillRect(pxPill, pyPill, tw, ph);
-                ctx.strokeStyle = color;
-                ctx.lineWidth = state.paHoverKey === hitObj.key ? 2 : 1.1;
+                ctx.strokeStyle = sc.color;
+                ctx.lineWidth = isFocused ? 1.5 : 1;
                 ctx.strokeRect(pxPill, pyPill, tw, ph);
-                ctx.fillStyle = color;
-                ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+                ctx.fillStyle = sc.color;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
                 ctx.fillText(txt, pxPill + 5, pyPill + ph / 2 + 0.5);
-                state.paHitBoxes.push({ ...hitObj, x1: pxPill, y1: pyPill, x2: pxPill + tw, y2: pyPill + ph });
-              };
+                ctx.restore();
 
-              const pT1 = proj.primaryTargets.t1;
-              const pT2 = proj.primaryTargets.t2;
-              const aT1 = proj.altTargets.t1;
-              const aT2 = proj.altTargets.t2;
-              const sPct = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
-
-              // Scenario percentage header pills + Цель 1 / Цель 2 pills
-              drawTargetPill(proj.primaryLabel, yP2 - 14, primColor, { key: 'sc_primary', kind: 'scenario', branch: 'primary', dir: proj.dir, proj, label: proj.primaryLabel });
-              drawTargetPill(`Ц1: ${fmtPrice(pT1.price, dec)} (${sPct(pT1.pct)}) · ${pT1.src}`, yP1, primColor, { key: 'tgt_p1', kind: 'target', titleTag: 'Осн. Цель 1', dir: proj.dir, target: pT1, inv: proj.primaryTargets.invalidation, dec });
-              drawTargetPill(`Ц2: ${fmtPrice(pT2.price, dec)} (${sPct(pT2.pct)}) · ${pT2.src}`, yP2 + 4, primColor, { key: 'tgt_p2', kind: 'target', titleTag: 'Осн. Цель 2', dir: proj.dir, target: pT2, inv: proj.primaryTargets.invalidation, dec });
-
-              const altDir = proj.dir === 'up' ? 'down' : 'up';
-              drawTargetPill(proj.altLabel, yA2 - 14, altColor, { key: 'sc_alt', kind: 'scenario', branch: 'alt', dir: altDir, proj, label: proj.altLabel });
-              drawTargetPill(`Отм. Ц1: ${fmtPrice(aT1.price, dec)} (${sPct(aT1.pct)}) · ${aT1.src}`, yA1, altColor, { key: 'tgt_a1', kind: 'target', titleTag: 'Альт. Цель 1', dir: altDir, target: aT1, inv: proj.altTargets.invalidation, dec });
-              drawTargetPill(`Отм. Ц2: ${fmtPrice(aT2.price, dec)} (${sPct(aT2.pct)}) · ${aT2.src}`, yA2 + 4, altColor, { key: 'tgt_a2', kind: 'target', titleTag: 'Альт. Цель 2', dir: altDir, target: aT2, inv: proj.altTargets.invalidation, dec });
+                state.paHitBoxes.push({
+                  key: `sc_${sc.id}`, kind: 'scenario', branch: isPrimary ? 'primary' : 'alt',
+                  dir: sc.dir, proj, label: txt, sc,
+                  x1: pxPill, y1: pyPill, x2: pxPill + tw, y2: pyPill + ph
+                });
+              }
             }
           }
           ctx.restore();
@@ -6134,6 +6506,82 @@
             });
           }
 
+          ctx.restore();
+        }
+
+        // --- Separate Toggleable Smart Money / Large Player (SMC) Layer ---
+        if (state.showSMC && pa && pa.smc) {
+          const smc = pa.smc;
+          const isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light';
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padLeft, padTop, plotW, priceH);
+          ctx.clip();
+
+          // FVG semi-transparent imbalance zones
+          for (const g of (smc.fvgs || [])) {
+            const gx1 = Math.max(padLeft, xCenter(g.idx - startIdx));
+            const gx2 = Math.min(w - padRight, xCenter(slice.length - 1) + barStep * 2.0);
+            const gyTop = yPrice(g.high);
+            const gyBot = yPrice(g.low);
+            if (gx2 > gx1 && gyBot > gyTop) {
+              ctx.fillStyle = g.dir === 'up'
+                ? (isDarkTheme ? 'rgba(20, 184, 166, 0.11)' : 'rgba(20, 184, 166, 0.12)')
+                : (isDarkTheme ? 'rgba(244, 63, 94, 0.10)' : 'rgba(244, 63, 94, 0.11)');
+              ctx.fillRect(gx1, gyTop, gx2 - gx1, Math.max(2, gyBot - gyTop));
+              ctx.strokeStyle = g.dir === 'up' ? 'rgba(20, 184, 166, 0.45)' : 'rgba(244, 63, 94, 0.45)';
+              ctx.lineWidth = 0.9;
+              ctx.setLineDash([3, 3]);
+              ctx.strokeRect(gx1, gyTop, gx2 - gx1, Math.max(2, gyBot - gyTop));
+              ctx.setLineDash([]);
+
+              const lbl = g.dir === 'up' ? 'FVG↑' : 'FVG↓';
+              ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+              const tw = ctx.measureText(lbl).width + 6;
+              ctx.fillStyle = g.dir === 'up' ? (isDarkTheme ? '#5eead4' : '#0f766e') : (isDarkTheme ? '#fda4af' : '#be123c');
+              ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+              ctx.fillText(lbl, gx1 + 3, gyTop + 2);
+              state.paHitBoxes.push({
+                key: g.key, kind: 'badge', type: g.type, label: lbl,
+                why: `Импульсный пробел ${fmtPrice(g.low, dec)}–${fmtPrice(g.high, dec)} ₽ между свечами. Цена часто возвращается сюда на тест.`,
+                x1: gx1, y1: gyTop, x2: Math.max(gx1 + tw, gx2), y2: Math.max(gyTop + 14, gyBot)
+              });
+            }
+          }
+
+          // ABS / LSW / CHoCH / BOS badges neatly dodging PA & YTC badges
+          ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+          for (const ev of (smc.events || [])) {
+            if (ev.idx < startIdx || ev.idx >= endIdx) continue;
+            const info = PA_INFO[ev.type];
+            if (!info) continue;
+            const localI = ev.idx - startIdx;
+            const c = slice[localI];
+            const cx = xCenter(localI);
+            const tw = ctx.measureText(info.badge).width + 8;
+            const bh = 15;
+            let bx = Math.max(padLeft + 2, Math.min(w - padRight - tw - 2, cx - tw / 2));
+            let by = ev.side === 'below' ? yPrice(c.low) + 9 : yPrice(c.high) - bh - 9;
+            for (let t = 0; t < 6; t++) {
+              const hit = sharedPlaced.some((r) => !(bx + tw + 2 < r.x1 || bx - 2 > r.x2 || by + bh + 2 < r.y1 || by - 2 > r.y2));
+              if (!hit) break;
+              by += ev.side === 'below' ? (bh + 3) : -(bh + 3);
+            }
+            if (by < padTop + 1 || by + bh > padTop + priceH - 1) continue;
+            sharedPlaced.push({ x1: bx, y1: by, x2: bx + tw, y2: by + bh });
+            ctx.fillStyle = isDarkTheme ? 'rgba(17, 94, 89, 0.92)' : 'rgba(204, 251, 241, 0.96)';
+            ctx.fillRect(bx, by, tw, bh);
+            ctx.strokeStyle = '#14b8a6';
+            ctx.lineWidth = state.paHoverKey === ev.key ? 2 : 1;
+            ctx.strokeRect(bx, by, tw, bh);
+            ctx.fillStyle = isDarkTheme ? '#99f6e4' : '#115e59';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(info.badge, bx + tw / 2, by + bh / 2 + 0.5);
+            state.paHitBoxes.push({
+              key: ev.key, kind: 'badge', type: ev.type, label: info.badge, why: ev.why,
+              x1: bx, y1: by, x2: bx + tw, y2: by + bh
+            });
+          }
           ctx.restore();
         }
 
@@ -6685,6 +7133,7 @@
         els.fsVwapBtn.classList.toggle('active', state.showVwap);
         if (els.fsPABtn) els.fsPABtn.classList.toggle('active', state.showPA);
         if (els.fsYTCBtn) els.fsYTCBtn.classList.toggle('active', state.showYTC);
+        if (els.fsSMCBtn) els.fsSMCBtn.classList.toggle('active', state.showSMC);
         els.fsRulerBtn.classList.toggle('active', state.rulerMode);
         if (els.fsRulerRRSelect) els.fsRulerRRSelect.value = String(state.rulerRR);
         els.fsActionsBtn.classList.toggle('active', state.showActions);
@@ -6798,6 +7247,7 @@
         els.showVwapChk.checked = state.showVwap; els.chipVwap.classList.toggle('on', state.showVwap);
         if (els.showPAChk) { els.showPAChk.checked = state.showPA; els.chipPA.classList.toggle('on', state.showPA); }
         if (els.showYTCChk) { els.showYTCChk.checked = state.showYTC; els.chipYTC.classList.toggle('on', state.showYTC); }
+        if (els.showSMCChk) { els.showSMCChk.checked = state.showSMC; els.chipSMC.classList.toggle('on', state.showSMC); }
         if (els.rulerRRSelect) els.rulerRRSelect.value = String(state.rulerRR);
         if (els.fsRulerRRSelect) els.fsRulerRRSelect.value = String(state.rulerRR);
         els.showActionsChk.checked = state.showActions; els.chipActions.classList.toggle('on', state.showActions);
@@ -6919,7 +7369,8 @@
       els.showSmaChk.addEventListener('change', () => { state.showSma = els.showSmaChk.checked; els.chipSma.classList.toggle('on', state.showSma); saveSettings(); drawChart(); });
       els.showVwapChk.addEventListener('change', () => { state.showVwap = els.showVwapChk.checked; els.chipVwap.classList.toggle('on', state.showVwap); saveSettings(); drawChart(); });
       if (els.showPAChk) els.showPAChk.addEventListener('change', () => { state.showPA = els.showPAChk.checked; els.chipPA.classList.toggle('on', state.showPA); if (!state.showPA && !state.showYTC) hidePaPopup(true); saveSettings(); syncFsControls(); drawChart(); });
-      if (els.showYTCChk) els.showYTCChk.addEventListener('change', () => { state.showYTC = els.showYTCChk.checked; els.chipYTC.classList.toggle('on', state.showYTC); if (!state.showPA && !state.showYTC) hidePaPopup(true); saveSettings(); syncFsControls(); drawChart(); });
+      if (els.showYTCChk) els.showYTCChk.addEventListener('change', () => { state.showYTC = els.showYTCChk.checked; els.chipYTC.classList.toggle('on', state.showYTC); if (!state.showPA && !state.showYTC && !state.showSMC) hidePaPopup(true); saveSettings(); syncFsControls(); drawChart(); });
+      if (els.showSMCChk) els.showSMCChk.addEventListener('change', () => { state.showSMC = els.showSMCChk.checked; els.chipSMC.classList.toggle('on', state.showSMC); if (!state.showPA && !state.showYTC && !state.showSMC) hidePaPopup(true); saveSettings(); syncFsControls(); drawChart(); });
       els.showActionsChk.addEventListener('change', () => { state.showActions = els.showActionsChk.checked; els.chipActions.classList.toggle('on', state.showActions); saveSettings(); drawChart(); });
       els.soundChk.addEventListener('change', () => { state.soundEnabled = els.soundChk.checked; els.chipSound.classList.toggle('on', state.soundEnabled); saveSettings(); if (state.soundEnabled) playAlertTone('spike'); });
       els.withTurnoverChk.addEventListener('change', () => { state.withTurnoverOnly = els.withTurnoverChk.checked; els.chipWithTurnover.classList.toggle('on', state.withTurnoverOnly); saveSettings(); renderScreener(); });
@@ -6986,7 +7437,14 @@
         state.showYTC = !state.showYTC;
         if (els.showYTCChk) els.showYTCChk.checked = state.showYTC;
         if (els.chipYTC) els.chipYTC.classList.toggle('on', state.showYTC);
-        if (!state.showPA && !state.showYTC) hidePaPopup(true);
+        if (!state.showPA && !state.showYTC && !state.showSMC) hidePaPopup(true);
+        saveSettings(); syncFsControls(); drawChart();
+      });
+      if (els.fsSMCBtn) els.fsSMCBtn.addEventListener('click', () => {
+        state.showSMC = !state.showSMC;
+        if (els.showSMCChk) els.showSMCChk.checked = state.showSMC;
+        if (els.chipSMC) els.chipSMC.classList.toggle('on', state.showSMC);
+        if (!state.showPA && !state.showYTC && !state.showSMC) hidePaPopup(true);
         saveSettings(); syncFsControls(); drawChart();
       });
       els.fsActionsBtn.addEventListener('click', () => {
@@ -7017,11 +7475,21 @@
         const entry = state.candleCache.get(cacheKey(state.activeSecid));
         if (!entry || !entry.candles.length) return '';
         const pa = getPaAnalysisCached(entry.candles, entry.zones.filter((z) => state.showBroken || !z.broken));
-        if (!pa || !pa.projection) return '';
+        if (!pa || !pa.projection || !pa.projection.scenarios3) return '';
         const pr = pa.projection;
         const ytc = pa.ytc;
-        const bullPct = pr.dir === 'up' ? pr.primaryProb : pr.altProb;
-        const bearPct = 100 - bullPct;
+        const focus = state.focusedScenario || 'all';
+        const segCol = (id) => id === 'bounce' ? 'smc-prob-seg-bounce' : id === 'breakout' ? 'smc-prob-seg-breakout' : 'smc-prob-seg-fakeout';
+        const scensHtml = pr.scenarios3.map((sc, idx) => `
+          <div class="smc-scen-item ${idx === 0 ? 'primary' : ''} ${focus === sc.id ? 'focused' : ''}" data-scen-focus="${sc.id}">
+            <div class="smc-scen-head">
+              <span style="color:${sc.color};">${idx === 0 ? '★ ' : ''}${escapeHtml(sc.title)} (${sc.dir === 'up' ? '↑' : '↓'})</span>
+              <span>${sc.prob}%</span>
+            </div>
+            <div class="pa-target-row"><span><strong>Ц1:</strong> ${fmtPrice(sc.targets.t1.price, pr.dec)} (${sc.targets.t1.pct >= 0 ? '+' : ''}${sc.targets.t1.pct.toFixed(1)}%) · <strong>Ц2:</strong> ${fmtPrice(sc.targets.t2.price, pr.dec)} (${sc.targets.t2.pct >= 0 ? '+' : ''}${sc.targets.t2.pct.toFixed(1)}%)</span></div>
+            <div class="pa-target-src">Отмена / SL: ${escapeHtml(sc.targets.invalidation.note)}</div>
+          </div>
+        `).join('');
         const planHtml = (ytc && ytc.plan) ? `
           <div class="ytc-plan-grid">
             <div class="ytc-plan-kv"><span>Структура:</span> <strong>${escapeHtml(ytc.structure.label)}</strong></div>
@@ -7036,31 +7504,17 @@
         return `
           <div class="ytc-plan-card">
             <div class="ytc-plan-head">
-              <span>Вероятность (PA/Вайкофф + YTC)</span>
-              <span>${pr.primaryProb}% / ${pr.altProb}%</span>
+              <span>3 сценария (в сумме 100%)</span>
+              <span>${pr.scenarios3.map((s) => `${s.prob}%`).join(' / ')}</span>
             </div>
             <div class="ytc-prob-bar">
-              <div class="ytc-prob-seg-bull" style="width:${bullPct}%;"></div>
-              <div class="ytc-prob-seg-bear" style="width:${bearPct}%;"></div>
+              ${pr.scenarios3.map((s) => `<div class="${segCol(s.id)}" style="width:${s.prob}%;"></div>`).join('')}
             </div>
-            <div class="pa-target-box">
-              <div class="pa-target-head ${pr.dir === 'up' ? 'bull' : 'bear'}">
-                <span>Основной: ${pr.dir === 'up' ? 'Вверх ↑' : 'Вниз ↓'}</span>
-                <span>${pr.primaryProb}%</span>
-              </div>
-              <div class="pa-target-row"><span><strong>Цель 1:</strong> ${fmtPrice(pr.primaryTargets.t1.price, pr.dec)} ₽ (${pr.primaryTargets.t1.pct >= 0 ? '+' : ''}${pr.primaryTargets.t1.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.primaryTargets.t1.src)}</span></div>
-              <div class="pa-target-row"><span><strong>Цель 2:</strong> ${fmtPrice(pr.primaryTargets.t2.price, pr.dec)} ₽ (${pr.primaryTargets.t2.pct >= 0 ? '+' : ''}${pr.primaryTargets.t2.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.primaryTargets.t2.src)}</span></div>
-              <div class="pa-target-inv"><strong>Отмена / SL:</strong> ${escapeHtml(pr.primaryTargets.invalidation.note)}</div>
+            <div class="smc-focus-row">
+              <button type="button" class="smc-focus-chip ${focus === 'all' ? 'active' : ''}" data-scen-focus="all">Все</button>
+              ${pr.scenarios3.map((s) => `<button type="button" class="smc-focus-chip ${focus === s.id ? 'active' : ''}" data-scen-focus="${s.id}">${escapeHtml(s.shortLbl)} ${s.prob}%</button>`).join('')}
             </div>
-            <div class="pa-target-box">
-              <div class="pa-target-head ${pr.dir === 'up' ? 'bear' : 'bull'}">
-                <span>Альтернатива: ${pr.dir === 'up' ? 'Вниз ↓' : 'Вверх ↑'}</span>
-                <span>${pr.altProb}%</span>
-              </div>
-              <div class="pa-target-row"><span><strong>Цель 1:</strong> ${fmtPrice(pr.altTargets.t1.price, pr.dec)} ₽ (${pr.altTargets.t1.pct >= 0 ? '+' : ''}${pr.altTargets.t1.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.altTargets.t1.src)}</span></div>
-              <div class="pa-target-row"><span><strong>Цель 2:</strong> ${fmtPrice(pr.altTargets.t2.price, pr.dec)} ₽ (${pr.altTargets.t2.pct >= 0 ? '+' : ''}${pr.altTargets.t2.pct.toFixed(2)}%)</span><span class="pa-target-src">${escapeHtml(pr.altTargets.t2.src)}</span></div>
-              <div class="pa-target-inv"><strong>Отмена / SL:</strong> ${escapeHtml(pr.altTargets.invalidation.note)}</div>
-            </div>
+            ${scensHtml}
             <div class="pa-factor-list" style="margin-top:6px;">
               ${pr.factors.map((f) => `<div class="pa-factor-row"><span>${escapeHtml(f.text)}</span><span class="pa-factor-val ${f.cls}">${escapeHtml(f.val)}</span></div>`).join('')}
             </div>
@@ -7068,6 +7522,15 @@
           </div>
         `;
       }
+
+      document.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-scen-focus]');
+        if (!chip) return;
+        const val = chip.getAttribute('data-scen-focus');
+        state.focusedScenario = (state.focusedScenario === val && val !== 'all') ? 'all' : val;
+        if (typeof renderScenariosPane === 'function') renderScenariosPane();
+        drawChart();
+      });
 
       function renderScenariosPane() {
         if (!els.fsScenariosPicker || !els.fsScenariosBody) return;
@@ -7320,7 +7783,7 @@
         state.view.isHovering = true;
 
         if (!state.view.isDragging) {
-          const paHit = ((state.showPA || state.showYTC) && e.pointerType === 'mouse' && !e.target.closest('.chart-pa-popup'))
+          const paHit = ((state.showPA || state.showYTC || state.showSMC) && e.pointerType === 'mouse' && !e.target.closest('.chart-pa-popup'))
             ? hitTestPa(state.view.pointerX, state.view.pointerY)
             : null;
           if (paHit) {
@@ -7387,7 +7850,7 @@
           const rect = els.chartStage.getBoundingClientRect();
           const px = e.clientX - rect.left;
           const py = e.clientY - rect.top;
-          if (state.showPA || state.showYTC) {
+          if (state.showPA || state.showYTC || state.showSMC) {
             const paTap = hitTestPa(px, py);
             if (paTap) {
               state.popupZoneId = null;
